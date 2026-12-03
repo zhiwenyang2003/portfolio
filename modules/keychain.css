@@ -115,6 +115,7 @@ body:not([data-view="board"]) .keychain-card { pointer-events: none; }
   font-size: 14px;
 }
 .keychain-card.has-image .keychain-card-placeholder { display: none; }
+.keychain-card-placeholder[hidden] { display: none; }
 .keychain-close {
   position: absolute;
   right: -12px;

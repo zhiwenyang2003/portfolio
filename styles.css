@@ -58,6 +58,12 @@ body[data-view="project"] .badge-button, body[data-view="project"] .badge-button
 .project.is-hovered .card-normal, .project.is-hovered .number-normal { opacity: 0; }
 .chat-icon { left: 88%; top: 80%; width: 6%; height: 10%; z-index: 3; }
 .hover-arrow { left: 25%; top: 37%; width: 13%; height: 10%; z-index: 5; opacity: 0; pointer-events: none; transition: opacity var(--time) var(--ease), left var(--time) var(--ease), top var(--time) var(--ease); }
+.hover-arrow.is-loading-label { visibility: hidden !important; }
+.project-content.is-image-loading { visibility: hidden !important; }
+body[data-view="board"] .board-stage > :is(.chat-icon, .qa-stack) { pointer-events: auto; z-index: 2; }
+body[data-view="board"] .board-stage > .chat-icon:hover,
+body[data-view="board"] .board-stage > .chat-icon:focus-visible { z-index: 4; }
+body[data-view="board"] .board-stage > .qa-stack.is-hovered { z-index: 5; }
 .board[data-hover="about"] .hover-arrow, .board[data-hover="project"] .hover-arrow { opacity: 1; }
 .board[data-hover="project"] .hover-arrow { left: 43%; top: 41%; }
 .back-nav { left: 0; top: 22%; width: 10%; height: 72%; z-index: 7; opacity: 0; pointer-events: none; transition: opacity var(--time) var(--ease); }

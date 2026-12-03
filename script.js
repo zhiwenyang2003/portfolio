@@ -6,8 +6,16 @@ const resume = document.querySelector('#resume-detail');
 const detail = document.querySelector('#project-detail');
 const qaDetail = document.querySelector('#qa-detail');
 const content = document.querySelector('#project-content');
+let contentRequest = 0;
 const stage = document.querySelector('.board-stage');
 const arrow = document.querySelector('.hover-arrow');
+const hoverImages = ['hover-about.png', ...Array.from({ length: 6 }, (_, i) => `hover-project-${i + 1}.png`)];
+const hoverImageCache = new Map(hoverImages.map(file => {
+  const src = `assets/images/shared/${file}`;
+  const image = new Image();
+  image.src = src;
+  return [src, image];
+}));
 let view = 'intro';
 let hovered = null;
 let touchStartY = null;
@@ -37,7 +45,21 @@ window.popoutStage.onTurn = direction => turnPage(direction);
 function renderPage() {
   const id = detail.dataset.project || '1';
   const pages = window.PORTFOLIO_PAGES[id];
-  content.src = pages[pageIndex];
+  const source = pages[pageIndex];
+  const request = ++contentRequest;
+  content.classList.add('is-image-loading');
+  const image = new Image();
+  image.onload = () => {
+    if (request !== contentRequest) return;
+    content.src = source;
+    content.classList.remove('is-image-loading');
+  };
+  image.onerror = () => {
+    if (request !== contentRequest) return;
+    content.src = source;
+    content.classList.remove('is-image-loading');
+  };
+  image.src = source;
   content.alt = `项目 ${id} 第 ${pageIndex + 1} 页说明图`;
   content.dataset.placeholder = content.alt;
   const placeholder = content.nextElementSibling;
@@ -141,6 +163,7 @@ function enterBoard() {
 function clearHover() {
   hovered = null;
   board.dataset.hover = '';
+  arrow.classList.add('is-loading-label');
   projects.forEach(project => project.classList.remove('is-hovered'));
   document.querySelector('#qa-trigger').classList.remove('is-hovered');
 }
@@ -149,9 +172,11 @@ function hoverTarget(type, target) {
   if (view !== 'board') return;
   clearHover();
   hovered = target;
-  arrow.src = type === 'about'
+  const source = type === 'about'
     ? 'assets/images/shared/hover-about.png'
     : `assets/images/shared/hover-project-${target.dataset.project}.png`;
+  arrow.classList.add('is-loading-label');
+  arrow.src = source;
   arrow.title = `图片文件：${arrow.getAttribute('src')}`;
   const tagLabel = type === 'about' ? '工牌悬停标签' : `项目 ${target.dataset.project} 悬停标签`;
   arrow.dataset.placeholder = tagLabel;
@@ -159,6 +184,10 @@ function hoverTarget(type, target) {
   board.dataset.hover = type;
   if (type === 'project') target.classList.add('is-hovered');
   positionArrow();
+  const cached = hoverImageCache.get(source);
+  if (cached?.complete && cached.naturalWidth && arrow.complete && arrow.naturalWidth) {
+    arrow.classList.remove('is-loading-label');
+  }
 }
 
 function pressAndOpen(target, next, projectNumber) {
@@ -310,7 +339,7 @@ document.querySelectorAll('img.art').forEach(img => {
     label.style.transform = getComputedStyle(img).transform;
   }
   function syncImage() {
-    const missing = !img.complete || img.naturalWidth === 0;
+    const missing = img.complete && img.naturalWidth === 0;
     img.classList.toggle('asset-missing', missing);
     img.style.visibility = missing ? 'hidden' : '';
     label.hidden = !missing || !label.textContent;
@@ -318,7 +347,10 @@ document.querySelectorAll('img.art').forEach(img => {
   }
   img.addEventListener('load', syncImage);
   img.addEventListener('error', syncImage);
-  if (img === arrow) img.addEventListener('load', positionArrow);
+  if (img === arrow) img.addEventListener('load', () => {
+    positionArrow();
+    if (hovered) arrow.classList.remove('is-loading-label');
+  });
   window.addEventListener('resize', positionLabel);
   window.addEventListener('image-layout', positionLabel);
   new ResizeObserver(positionLabel).observe(img);

@@ -108,14 +108,21 @@ const KEYCHAIN_CONFIG = {
   cardImage.className = 'keychain-card-image';
   const cardPlaceholder = document.createElement('span');
   cardPlaceholder.className = 'keychain-card-placeholder';
+  cardPlaceholder.hidden = true;
   const closeButton = document.createElement('button');
   closeButton.className = 'keychain-close';
   closeButton.type = 'button';
   closeButton.setAttribute('aria-label', '关闭挂链卡片');
   closeButton.textContent = '×';
   card.append(cardImage, cardPlaceholder, closeButton);
-  cardImage.addEventListener('load', () => card.classList.add('has-image'));
-  cardImage.addEventListener('error', () => card.classList.remove('has-image'));
+  cardImage.addEventListener('load', () => {
+    card.classList.add('has-image');
+    cardPlaceholder.hidden = true;
+  });
+  cardImage.addEventListener('error', () => {
+    card.classList.remove('has-image');
+    cardPlaceholder.hidden = false;
+  });
   root.append(picture, card);
   mount.append(root);
 
@@ -140,6 +147,7 @@ const KEYCHAIN_CONFIG = {
   const fillCard = group => {
     const data = config.groups[group];
     card.classList.remove('has-image');
+    cardPlaceholder.hidden = true;
     cardPlaceholder.textContent = `${data.label} · 小卡片图片占位`;
     cardImage.alt = `${data.label}的小卡片`;
     cardImage.src = data.cardImage;

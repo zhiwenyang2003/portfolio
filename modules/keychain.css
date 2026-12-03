@@ -1,0 +1,139 @@
+/* 挂链位置/大小在 keychain.js 的 KEYCHAIN_CONFIG 调整。 */
+#keychain-mount { position: absolute; inset: 0; z-index: 2; pointer-events: none; }
+.keychain {
+  position: absolute;
+  right: var(--keychain-right);
+  bottom: var(--keychain-bottom);
+  width: var(--keychain-width);
+  aspect-ratio: 1115 / 1635;
+  pointer-events: none;
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 260ms ease, visibility 260ms;
+}
+/* 弹出详情/卡片时保留挂链视觉，由画板遮罩统一压暗。 */
+body[data-view="intro"] .keychain { opacity: 0; visibility: hidden; pointer-events: none; }
+body:not([data-view="board"]) .keychain-hit,
+body:not([data-view="board"]) .keychain-card { pointer-events: none; }
+.keychain::before {
+  content: "";
+  position: absolute;
+  inset: -8%;
+  z-index: 0;
+  background: radial-gradient(ellipse, rgba(18, 17, 26, .2), transparent 70%);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 260ms ease;
+}
+.keychain.is-focused::before { opacity: 1; }
+.keychain-picture { position: absolute; inset: 0; z-index: 1; }
+.keychain-base, .keychain-piece, .keychain-piece img, .keychain-hit {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.keychain-base, .keychain-piece img { display: block; object-fit: contain; }
+.keychain-base { transition: filter 260ms ease; }
+.keychain.is-focused .keychain-base { filter: brightness(var(--keychain-dim)); }
+.keychain-piece, .keychain-cutout {
+  z-index: 2;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 240ms ease, filter 240ms ease, transform 240ms ease;
+}
+.keychain-piece { transform-origin: 50% 37%; }
+.keychain-cutout { position: absolute; height: auto; display: block; visibility: hidden; }
+.keychain-cutout.is-loaded { visibility: visible; }
+.keychain-piece[data-group="beads"] { transform-origin: 38% 44%; }
+.keychain-piece[data-group="reading"] { transform-origin: 49% 63%; }
+.keychain-piece[data-group="racket"] { transform-origin: 73% 35%; }
+.keychain[data-focus="beads"] :is(.keychain-piece, .keychain-cutout.is-loaded)[data-group="beads"] {
+  opacity: 1;
+  animation: keychain-beads 1.45s ease-in-out infinite alternate;
+}
+.keychain[data-focus="reading"] :is(.keychain-piece, .keychain-cutout.is-loaded)[data-group="reading"] {
+  opacity: 1;
+  animation: keychain-reading 1.6s ease-in-out infinite alternate;
+}
+.keychain[data-focus="racket"] :is(.keychain-piece, .keychain-cutout.is-loaded)[data-group="racket"] {
+  opacity: 1;
+  transform: scale(var(--keychain-racket-scale));
+  filter: drop-shadow(0 5px 5px rgba(37, 14, 29, .27));
+}
+.keychain[data-pressed="beads"] :is(.keychain-piece, .keychain-cutout)[data-group="beads"],
+.keychain[data-pressed="reading"] :is(.keychain-piece, .keychain-cutout)[data-group="reading"],
+.keychain[data-pressed="racket"] :is(.keychain-piece, .keychain-cutout)[data-group="racket"] {
+  animation: none;
+  transform: scale(.96);
+}
+.keychain-hit {
+  z-index: 3;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  pointer-events: auto;
+  touch-action: manipulation;
+}
+.keychain-hit:focus-visible { outline: 2px solid #fff; outline-offset: -2px; }
+@keyframes keychain-beads {
+  from { transform: translateY(0) rotate(calc(0deg - var(--keychain-swing))); }
+  to { transform: translateY(calc(0px - var(--keychain-lift))) rotate(var(--keychain-swing)); }
+}
+@keyframes keychain-reading {
+  from { transform: rotate(calc(0deg - var(--keychain-swing))); }
+  to { transform: rotate(var(--keychain-swing)); }
+}
+.keychain-card {
+  position: absolute;
+  z-index: 4;
+  right: calc(100% + var(--keychain-card-gap));
+  bottom: var(--keychain-card-bottom);
+  width: var(--keychain-card-width);
+  box-shadow: none;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translate(10px, 8px) scale(.96);
+  transition: opacity 260ms ease, transform 260ms cubic-bezier(.22, 1, .36, 1), visibility 260ms;
+}
+.keychain.is-open .keychain-card { opacity: 1; visibility: visible; pointer-events: auto; transform: none; }
+.keychain.is-open .keychain-card.is-switching { opacity: .55; transform: translateY(4px); }
+.keychain-card-image { display: none; width: 100%; height: auto; }
+.keychain-card.has-image .keychain-card-image { display: block; }
+.keychain-card-placeholder {
+  display: grid;
+  place-items: center;
+  min-height: 155px;
+  aspect-ratio: 4 / 3;
+  padding: 24px;
+  border: 1px dashed #b47c8e;
+  background: rgba(255, 250, 248, .97);
+  color: #6f4a5a;
+  text-align: center;
+  font-size: 14px;
+}
+.keychain-card.has-image .keychain-card-placeholder { display: none; }
+.keychain-close {
+  position: absolute;
+  right: -12px;
+  top: -12px;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: #46313d;
+  color: #fff;
+  font-size: 25px;
+  cursor: pointer;
+}
+@media (max-width: 700px) {
+  .keychain { width: min(29vw, 33vh); }
+  .keychain-card { width: min(48vw, 280px); right: calc(100% + 6px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .keychain-piece, .keychain-cutout { animation: none !important; }
+  .keychain *, .keychain::before { transition-duration: .01ms !important; }
+}

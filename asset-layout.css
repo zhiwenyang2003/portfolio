@@ -1,0 +1,66 @@
+/* Placement for the supplied artwork. Images already contain the board-view angles.
+   Homepage rotation is the difference between the two sketches, not a second full tilt. */
+.image-placeholder[hidden] { display: none !important; }
+.art { object-fit: contain; }
+
+/* Homepage, using the numbered reference: 6 / 1 / 3 / 4 / 5 / 2. */
+.intro-stage > .scrap {
+  height: auto;
+  aspect-ratio: auto;
+  object-fit: contain;
+  transform: translate(-50%, -50%) rotate(var(--intro-correction));
+  z-index: 1;
+}
+.scrap-1 { left: 24.4%; top: 28%; width: min(17vw, 36vh); --intro-correction: 1deg; }
+.scrap-2 { left: 65%; top: 20%; width: min(19vw, 40vh); --intro-correction: -7deg; }
+.scrap-3 { left: 86%; top: 42%; width: min(24vw, 48vh); --intro-correction: 12deg; }
+.scrap-4 { left: 20%; top: 64%; width: min(23vw, 46vh); --intro-correction: -21deg; }
+.scrap-5 { left: 40.5%; top: 82%; width: min(18vw, 32vh); --intro-correction: 3deg; }
+.scrap-6 { left: 70%; top: 82%; width: min(19vw, 34vh); --intro-correction: 7deg; }
+.intro-frame {
+  left: 50.5%; top: 48%; width: min(65vw, 138vh); height: auto;
+  aspect-ratio: 6596 / 3092; transform: translate(-50%, -50%); z-index: 2;
+  pointer-events: none;
+}
+.intro-title {
+  left: 53.5%; top: 50%; width: min(36vw, 76vh); height: auto;
+  aspect-ratio: 3937 / 1319; transform: translate(-50%, -50%); z-index: 3;
+}
+.intro-badge {
+  left: 36.5%; top: 0; width: min(12vw, 25vh); height: auto;
+  aspect-ratio: 1524 / 2237; transform: none; z-index: 3;
+}
+.scroll-hint { z-index: 4; }
+
+/* Board artwork is already tilted in the PNGs. Keep this pose in every detail state. */
+.project { --tilt: 0deg; transform: none; }
+.project:hover, .project:focus-visible, .project.is-hovered { transform: translateY(-4px); }
+.project.is-pressed { transform: translateY(-4px) scale(.97); }
+.project-1 { aspect-ratio: 1624 / 1200; }
+.project-2 { aspect-ratio: 1867 / 1417; }
+.project-3 { aspect-ratio: 1780 / 899; }
+.project-4 { aspect-ratio: 1663 / 981; }
+.project-5 { aspect-ratio: 1823 / 1713; }
+.project-6 { width: 15%; aspect-ratio: 1523 / 1717; }
+.badge-button { aspect-ratio: 1524 / 2237; transform: none; }
+.badge-button:hover, .badge-button:focus-visible, .board[data-hover="about"] .badge-button { transform: translateY(-4px); }
+.badge-button.is-pressed, .board[data-hover="about"] .badge-button.is-pressed { transform: translateY(-4px) scale(.97); }
+body[data-view="resume"] .badge-button, body[data-view="project"] .badge-button,
+body[data-view="project"] .badge-button:hover { transform: none; }
+.project .number-normal { width: 4.7vw; height: auto; aspect-ratio: auto; transform: none; }
+.project-1 .number-normal, .project-2 .number-normal { top: -12%; }
+.project-3 .number-normal { top: 50%; }
+.project-4 .number-normal { top: 55%; }
+.project-5 .number-normal { top: -5%; }
+.project-6 .number-normal { top: 70%; }
+
+/* Use each label's own aspect ratio; no stretching into the old generic arrow rectangle. */
+.hover-arrow, .board[data-hover="project"] .hover-arrow { height: auto; aspect-ratio: auto; }
+.back-nav { width: min(36vw, 55.8vh); left: 0; transform: translateX(-66.6667%); }
+.back-nav > .art { object-fit: contain; transform: rotate(2deg); }
+/* 简历整图用 left/top/width 自由定位；height:auto 保持图片原始比例。 */
+.resume-detail .resume-full { left: 18%; top: 0%; width: 67%; height: auto; object-fit: contain; transform: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
+}

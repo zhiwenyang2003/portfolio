@@ -1,0 +1,58 @@
+此文件为旧版清单。当前完整清单请看同目录的《图片素材总清单.md》，其中已加入八组画板装饰、详情底板和夹子、挂链图片槽位及所有现有动效资源。
+
+图片根目录：G:\ChatGPT\portfolio vibe coding\portfolio-site-2\assets\images\
+所有文件名区分大小写。透明贴纸建议用 PNG，保留图内造型；图片放入后刷新网页即可显示。不要放到旧站 portfolio-site。
+
+一、全局背景
+felt-bg.png                            所有页面共用的毛毡板背景（已放入）
+
+二、启动页面 intro/
+intro/pinned-red-thread-frame.png       红毛线与图钉合图
+intro/portfolio-letters.png             Portfolio 拼贴字
+intro/id-badge.png                      开场工牌
+intro/scroll-hint.png                   下滑提示
+intro/project-1-intro.png               项目 1，右上
+intro/project-2-intro.png               项目 2，右下
+intro/project-3-intro.png               项目 3，右侧横卡
+intro/project-4-intro.png               项目 4，左下横卡
+intro/project-5-intro.png               项目 5，下方偏左
+intro/project-6-intro.png               项目 6，左上竖卡
+
+三、下滑后的主画板
+shared/id-badge.png                     工牌
+shared/left-navigation-card.png         左侧导航栏整图
+shared/double-chat.png                  右下角双对话框
+projects/project-1-intro.png ～ project-6-intro.png   六张项目卡片，每个项目一张
+numbers/number-1.png ～ number-6.png     六张数字贴纸，每个项目一张
+shared/hover-about.png                  工牌悬停标签
+shared/hover-project-1.png ～ hover-project-6.png     六张项目悬停标签
+注：工牌不再叠加单独的 About Me 撕纸标签；项目卡和编号也不分常态/高亮图片。
+悬停时网页只给其余内容加半透明灰色遮罩，标签在目标旁出现。
+
+四、简历与普通项目详情
+resume/resume-full.png                  简历完整合图
+detail/paper-board.png                  项目详情纸质展板
+detail/page-up.png                      详情页上一页按钮（右侧指示点之一）
+detail/page-down.png                    详情页下一页按钮（右侧指示点之一）
+detail/project-N-page-M.png             项目 N 的第 M 页；例如 detail/project-2-page-4.png
+项目页数及特殊页码见根目录 projects.js；当前特殊页为项目3第5页、项目2第8页、项目1第13页、项目6第2页。
+
+五、动效大屏共用的按钮图片
+interactive-controls/previous.png      动效大屏右上角“上一页”完整按钮图
+interactive-controls/collapse.png      动效大屏右上角“收起”完整按钮图
+interactive-controls/next.png          动效大屏右上角“下一页”完整按钮图
+detail/open-interactive.png             收起后在纸面上显示的“重新展开”按钮图
+这四张目前可暂不放入：网页保留可点击的文字按钮；同名图片放入后自动替换。
+建议导出透明底，图片内包含完整的按钮外形及文字。按钮视觉大小在 modules/popout-fullscreen-stage.css 的 .control-image 调整。
+
+六、已接入的动效内容素材
+assets/images/dali-embroidery/1.png ～ 13.png                大荔刺绣书籍项目，项目6第2页（原图完整显示）
+以下三组单独放在 assets/interactives/，不是 assets/images/：
+kongkong/cover.png、back-cover.png、page-01.webp ～ page-28.webp   空空书页
+bencao/atlas-background.png、各植物名称-final.png / -detail-*.png   本草图鉴
+potala/ 中的各手机界面、地图、楼层图片                       布达拉宫模拟
+替换时沿用现有文件名、尺寸与目录。
+
+七、手动调大小和位置
+启动页卡片及工牌、主画板卡片及工牌、六个数字、七个悬停标签：统一修改根目录 manual-layout.css。
+具体说明见根目录 README.md 的“手动微调”一节。

@@ -1,0 +1,183 @@
+/* 手动调位置和大小：以后优先修改这个文件，保存后刷新浏览器。
+   left 增大 = 向右；top 增大 = 向下；width 增大 = 放大。
+   图片高度自动按比例变化，不必单独修改 height。
+   1vw = 浏览器页面宽度的 1%，1vh = 页面高度的 1%。
+*/
+
+/* 一、下滑后的主画板：left/top 相对于整个页面，定位图片框左上角。 */
+.badge-button { left: 2.5%; top: -1%; width: 20%; }
+.project-1 { left: 22%; top: 9%; width: 20%; }
+.project-2 { left: 44%; top: 17.5%; width: 24%; }
+.project-3 { left: 68%; top: 0%; width: 24%; }
+.project-4 { left: 21%; top: 45%; width: 22%; }
+.project-5 { left: 43%; top: 55%; width: 25%; }
+.project-6 { left: 70%; top: 26%; width: 19%; }
+
+/* 主画板图片框的宽高比例（宽 / 高）。只有新图的画布比例与旧图不同时才改。
+   例如项目 1 的原图若是 1600×1000，改成 aspect-ratio: 1600 / 1000。
+   工牌同理；图片仍用 contain 等比显示，不会被拉伸。
+*/
+.badge-button { aspect-ratio: 1524 / 2237; }
+.project-1 { aspect-ratio: 1624 / 1200; }
+.project-2 { aspect-ratio: 1867 / 1417; }
+.project-3 { aspect-ratio: 1780 / 899; }
+.project-4 { aspect-ratio: 1663 / 981; }
+.project-5 { aspect-ratio: 1823 / 1713; }
+.project-6 { aspect-ratio: 1523 / 1717; }
+
+/* 二、项目编号：left/top 相对于所属项目卡片，负数表示移出卡片左侧或上侧。
+   修改卡片位置时，编号会一起移动；这里只控制编号相对卡片的位置。
+*/
+.project-1 .number-normal { left: -12%; top: -12%; width: 4.7vw; }
+.project-2 .number-normal { left: -3%; top: -5%; width: 5.5vw; }
+.project-3 .number-normal { left: -8%; top: 15%; width: 5.5vw; }
+.project-4 .number-normal { left: 85%; top: 55%; width: 5.5vw; }
+.project-5 .number-normal { left: 15%; top: 10%; width: 4.7vw; }
+.project-6 .number-normal { left: 44%; top: 73%; width: 5.2vw; }
+
+/* 三、悬停标签：每个目标可以单独调整。
+   --label-width：标签占整个页面的宽度。
+   --label-x：标签左边缘相对目标卡片左侧的位置；100% 表示卡片右侧。
+   --label-y：标签上边缘相对目标卡片顶部的位置；50% 表示卡片高度的一半。
+   可使用负数移到左侧/上侧；接近页面边界时自动限制，避免标签出屏。
+*/
+.badge-button { --label-width: 13vw; --label-x: 91%; --label-y: 76%; }
+.project-1 { --label-width: 13vw; --label-x: 91%; --label-y: 76%; }
+.project-2 { --label-width: 13vw; --label-x: 70%; --label-y: 70%; }
+.project-3 { --label-width: 13vw; --label-x: 91%; --label-y: 76%; }
+.project-4 { --label-width: 13vw; --label-x: 70%; --label-y: -25%; }
+.project-5 { --label-width: 13vw; --label-x: 70%; --label-y: -15%; }
+.project-6 { --label-width: 13vw; --label-x: 91%; --label-y: 76%; }
+
+/* 四、首页：卡片位置用 left/top，大小只改 width 百分比；高度按图片原比例自动计算。 */
+.intro-badge { left: 33%; top: -2%; width: 13.7%; height: auto; aspect-ratio: 1524 / 2237; }
+.intro-stage .scrap-1 { /* 项目6：左上 */ left: 24.4%; top: 28%; width: 20%; height: auto; aspect-ratio: 190 / 270; --intro-correction: 1deg; }
+.intro-stage .scrap-2 { /* 项目1：上方偏右 */ left: 64%; top: 18%; width: 23.5%; height: auto; aspect-ratio: 274 / 174; --intro-correction: -7deg; }
+.intro-stage .scrap-3 { /* 项目3：右侧 */ left: 83%; top: 37%; width: 46%; height: auto; aspect-ratio: 343 / 95; --intro-correction: 12deg; }
+.intro-stage .scrap-4 { /* 项目4：左下 */ left: 20%; top: 64%; width: 55%; height: auto; aspect-ratio: 330 / 90; --intro-correction: -21deg; }
+.intro-stage .scrap-5 { /* 项目5：下方偏左 */ left: 40.5%; top: 79.5%; width: 26%; height: auto; aspect-ratio: 250 / 220; --intro-correction: 3deg; }
+.intro-stage .scrap-6 { /* 项目2：右下 */ left: 70%; top: 82%; width: 28%; height: auto; aspect-ratio: 274 / 174; --intro-correction: 15deg; }
+
+/* 五、导航栏：默认藏住三分之二；悬停或键盘聚焦后自动展开。
+   width 控制整体大小，scale(.95) 在此基础上缩小 5%。top 控制上下位置。
+*/
+.back-nav {
+  left: 0; top: 19%; width: 36%; height: auto; aspect-ratio: 0.98 / 1;
+  transform: translateX(-80%);
+  transition: transform 480ms cubic-bezier(.18,.75,.25,1), opacity 300ms var(--ease);
+  will-change: transform;
+}
+.back-nav:hover, .back-nav:focus-visible { transform: translateX(0); }
+.back-nav > .art {
+  /* 草图中的轻微顺时针倾斜；可修改 2deg 调整角度。 */
+  transform: rotate(5deg);
+  transform-origin: center;
+}
+
+/* 六、导航热区由 script.js 按原图像素及 object-fit 留白计算。
+   若更换导航图片，请在 updateNav() 中校准 Home 中心、行距和圆点 x。
+   以下百分比仅在图片尚未加载时作后备定位。
+*/
+.back-nav {
+  /* 原图 2709×3544：Home 圆点中心 y≈1290，行距≈177。 */
+  --nav-row-start: 36.4%;
+  --nav-dot-left: 29.4%;
+  --nav-dot-size: calc(1.15vw + 9px); /* 活动圆点：在原尺寸上增加 9px。 */
+  position: absolute;
+  overflow: visible;
+}
+.nav-row {
+  position: absolute;
+  z-index: 2;
+  left: 17%; width: 77%; height: 4.8%;
+  top: calc(var(--nav-row-start) + var(--row-offset) - 2.4%);
+  border: 0; padding: 0; background: transparent;
+  cursor: pointer;
+}
+.nav-row:hover { background: rgba(95, 79, 156, .1); }
+.nav-row:focus-visible { outline: 2px solid #5b4a96; }
+.nav-row-home { --row-offset: 0%; }
+.nav-row-project-1 { --row-offset: 5%; }
+.nav-row-project-2 { --row-offset: 10%; }
+.nav-row-project-3 { --row-offset: 15%; }
+.nav-row-project-4 { --row-offset: 20%; }
+.nav-row-project-5 { --row-offset: 25%; }
+.nav-row-project-6 { --row-offset: 30%; }
+.nav-row-resume { --row-offset: 35%; }
+.nav-current-dot {
+  position: absolute; z-index: 2;
+  left: var(--dot-x, var(--nav-dot-left));
+  top: calc(var(--active-y, var(--nav-row-start)) - 2px);
+  width: var(--nav-dot-size); height: var(--nav-dot-size);
+  display: grid; place-items: center;
+  transform: translate(-50%, -50%);
+  color: #554797; font-size: var(--nav-dot-size); line-height: 1;
+  pointer-events: none;
+  transition: top 300ms var(--ease);
+}
+/* 盖住导航原图上预绘的 Home 实心圆，让状态由当前页控制。 */
+.back-nav::before {
+  content: ""; position: absolute; z-index: 1;
+  left: var(--dot-x, var(--nav-dot-left)); top: var(--home-y, var(--nav-row-start));
+  box-sizing: border-box;
+  width: var(--home-ring-size, 1vw); height: var(--home-ring-size, 1vw);
+  transform: translate(-50%, -50%);
+  border-radius: 50%; background: #f5f7ff; border: 1px solid #483d99;
+  pointer-events: none;
+}
+/* 图片、热点和圆点一起倾斜，保证点击位置始终与图片上的行对齐。 */
+.back-nav { transform: translateX(-80%) rotate(5deg) scale(.95); transform-origin: left center; }
+.back-nav:hover, .back-nav:focus-within { transform: translateX(-3%) rotate(5deg) scale(.95); }
+.back-nav > .art { transform: none; }
+
+/* 右下角联系方式图标：为挂链腾出空间；left 越小越靠左。 */
+.chat-icon { left: 74%; }
+.chat-icon { position:absolute; padding:0; border:0; background:none; cursor:pointer; }
+.chat-icon > .art { width:100%; height:auto; }
+.board[data-hover="contact"] .shade { opacity:1; }
+.board[data-hover="contact"] .chat-icon { z-index:4; }
+body:not([data-view="board"]) .chat-icon { pointer-events:none; }
+body[data-view="contact"] .shade { opacity:1; }
+body[data-view="contact"] .contact-detail { opacity:1; visibility:visible; transform:none; pointer-events:auto; }
+/* 联系卡片：只改 width 等比缩放；left/top 控制位置。 */
+.contact-card { position:absolute; left:60%; top:58%; width:20%; }
+.contact-detail .contact-card > .art { position:relative; width:100%; height:auto; }
+.contact-card > .image-placeholder { min-height:140px; background:#f4f2f8; }
+
+/* 七、主画板的八组装饰：按参考草图放置，left/top/width 可独立微调。 */
+.board-decor { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
+.board-decoration { position: absolute; }
+.board-decoration > .art { width: 100%; height: 100%; object-fit: contain; }
+.board-decoration > .image-placeholder {
+  display: grid; place-items: center; padding: 4px;
+  border: 1px dashed #705d50; background: #eee9dfc9;
+  color: #544840; font-size: clamp(9px, .9vw, 15px);
+}
+.decor-voyage { left: 36%; top: 0%; width: 10%; aspect-ratio: 1.25; }
+.decor-coffee-camera { left: 47%; top: 0%; width: 15%; aspect-ratio: 2.2; }
+.decor-travel { left: 90%; top: 21%; width: 13%; aspect-ratio: 1.1; }
+.decor-books { left: 69%; top: 26%; width: 9%; aspect-ratio: 1.1; }
+.decor-stamp { left: 38%; top: 40%; width: 6%; aspect-ratio: 1; }
+.decor-blue-tape { left: 17%; top: 43%; width: 10%; aspect-ratio: 1.9; }
+.decor-silver-tape { left: 65%; top: 60%; width: 10%; aspect-ratio: 2; }
+.decor-adventure { left: 25%; top: 65%; width: 18%; aspect-ratio: .78; }
+
+/* 八、详情页图层：底板 → 当前页说明图 → 左侧夹子。 */
+.project-detail .project-paper, .project-paper + .image-placeholder { z-index: 0; }
+.project-detail .project-page { z-index: 1; }
+.project-detail .clipboard-clip {
+  left: 6.5%; top: 30%; width: 20%; height: 35%;
+  object-fit: contain; z-index: 4; pointer-events: none;
+  filter: drop-shadow(3px 5px 5px rgba(25, 18, 12, .42));
+}
+.clipboard-clip + .image-placeholder {
+  z-index: 4; border: 1px dashed #696d70;
+  background: #dce0e3d9; color: #30373b;
+  font-size: clamp(9px, .9vw, 15px);
+}
+.project-detail .page-controls { z-index: 3; }
+.page-button .button-hover-image { opacity: 0; pointer-events: none; }
+.page-button:hover:not(:disabled) .button-hover-image:not(.asset-missing),
+.page-button:focus-visible:not(:disabled) .button-hover-image:not(.asset-missing) { opacity: 1; }
+.page-button:hover:not(:disabled):has(.button-hover-image:not(.asset-missing)) > .art:first-child,
+.page-button:focus-visible:not(:disabled):has(.button-hover-image:not(.asset-missing)) > .art:first-child { opacity: 0; }

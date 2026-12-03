@@ -1,0 +1,326 @@
+const body = document.body;
+const board = document.querySelector('.board');
+const about = document.querySelector('#about-trigger');
+const projects = [...document.querySelectorAll('.project')];
+const resume = document.querySelector('#resume-detail');
+const detail = document.querySelector('#project-detail');
+const qaDetail = document.querySelector('#qa-detail');
+const content = document.querySelector('#project-content');
+const stage = document.querySelector('.board-stage');
+const arrow = document.querySelector('.hover-arrow');
+let view = 'intro';
+let hovered = null;
+let touchStartY = null;
+let lastNavigation = 0;
+let pageIndex = 0;
+let pageBusy = false;
+let pageTimer;
+const pageFrame = document.querySelector('#project-page');
+const previousPage = document.querySelector('#previous-page');
+const nextPage = document.querySelector('#next-page');
+const specialReopen = document.querySelector('#special-reopen');
+let specialTimer;
+
+function currentSpecialKey() {
+  return Object.keys(window.SPECIAL_PAGE_CONFIG).find(key =>
+    window.SPECIAL_PROJECTS[key] === Number(detail.dataset.project) &&
+    window.SPECIAL_PAGE_CONFIG[key] === pageIndex + 1);
+}
+
+function openCurrentSpecial() {
+  const key = currentSpecialKey();
+  if (view === 'project' && key) window.popoutStage.open(key, pageFrame.getBoundingClientRect());
+}
+specialReopen.addEventListener('click', openCurrentSpecial);
+window.popoutStage.onTurn = direction => turnPage(direction);
+
+function renderPage() {
+  const id = detail.dataset.project || '1';
+  const pages = window.PORTFOLIO_PAGES[id];
+  content.src = pages[pageIndex];
+  content.alt = `项目 ${id} 第 ${pageIndex + 1} 页说明图`;
+  content.dataset.placeholder = content.alt;
+  const placeholder = content.nextElementSibling;
+  if (placeholder?.classList.contains('image-placeholder')) placeholder.textContent = content.alt;
+  specialReopen.hidden = !currentSpecialKey();
+  previousPage.disabled = pageIndex === 0;
+  nextPage.disabled = pageIndex === pages.length - 1;
+  document.querySelector('#page-status').textContent = `${content.alt}，共 ${pages.length} 页`;
+}
+
+async function turnPage(direction) {
+  if (view !== 'project' || pageBusy) return;
+  const pages = window.PORTFOLIO_PAGES[detail.dataset.project];
+  const next = pageIndex + direction;
+  if (next < 0 || next >= pages.length) return;
+  pageBusy = true;
+  clearTimeout(specialTimer);
+  if (window.popoutStage.isOpen) await window.popoutStage.close(pageFrame.getBoundingClientRect());
+  pageFrame.style.setProperty('--page-shift', `${-direction * 10}px`);
+  pageFrame.classList.add('page-leaving');
+  pageTimer = setTimeout(() => {
+    pageIndex = next;
+    renderPage();
+    pageFrame.classList.remove('page-leaving');
+    pageFrame.style.setProperty('--page-enter', `${direction * 10}px`);
+    pageFrame.classList.add('page-entering');
+    pageTimer = setTimeout(() => {
+      pageFrame.classList.remove('page-entering');
+      pageBusy = false;
+      if (currentSpecialKey()) specialTimer = setTimeout(openCurrentSpecial, 70);
+    }, 260);
+  }, 260);
+}
+previousPage.addEventListener('click', () => turnPage(-1));
+nextPage.addEventListener('click', () => turnPage(1));
+stage.addEventListener('click', event => {
+  if (!['project', 'resume', 'qa', 'contact'].includes(view) || window.popoutStage.isOpen) return;
+  if (event.target.closest('#site-nav, .page-controls, .special-reopen')) return;
+  setView('board');
+});
+
+// 简历中的兴趣卡片和 Q&A 等交互内容应阻止点击事件冒泡，空白处点击则返回画板。
+
+async function setView(next) {
+  clearTimeout(specialTimer);
+  if (next !== 'project' && window.popoutStage.isOpen) await window.popoutStage.close(pageFrame.getBoundingClientRect());
+  clearTimeout(pageTimer);
+  pageBusy = false;
+  pageFrame.classList.remove('page-leaving', 'page-entering');
+  clearHover();
+  view = next;
+  lastNavigation = performance.now();
+  body.dataset.view = next;
+  updateNav();
+  resume.setAttribute('aria-hidden', String(next !== 'resume'));
+  detail.setAttribute('aria-hidden', String(next !== 'project'));
+  qaDetail.setAttribute('aria-hidden', String(next !== 'qa'));
+  document.querySelector('#contact-detail').setAttribute('aria-hidden', String(next !== 'contact'));
+  if (next === 'board') clearHover();
+}
+window.setPortfolioView = setView;
+const contactTrigger = document.querySelector('#contact-trigger');
+function focusContact() {
+  if (view !== 'board') return;
+  clearHover();
+  board.dataset.hover = 'contact';
+}
+function blurContact() {
+  if (board.dataset.hover === 'contact') clearHover();
+}
+contactTrigger.addEventListener('pointerenter', focusContact);
+contactTrigger.addEventListener('pointerleave', blurContact);
+contactTrigger.addEventListener('focus', focusContact);
+contactTrigger.addEventListener('blur', blurContact);
+document.querySelector('#contact-trigger').addEventListener('click', event => {
+  event.stopPropagation();
+  if (view === 'board') setView('contact');
+});
+document.querySelector('.contact-card').addEventListener('click', event => event.stopPropagation());
+
+function positionArrow() {
+  if (!hovered) return;
+  // Coordinates belong to the full viewport stage, not a fixed center position.
+  const settings = getComputedStyle(hovered);
+  const labelX = parseFloat(settings.getPropertyValue('--label-x')) / 100;
+  const labelY = parseFloat(settings.getPropertyValue('--label-y')) / 100;
+  arrow.style.width = settings.getPropertyValue('--label-width').trim() || '13vw';
+  const x = hovered.offsetLeft + hovered.offsetWidth * (Number.isFinite(labelX) ? labelX : .91);
+  const y = hovered.offsetTop + hovered.offsetHeight * (Number.isFinite(labelY) ? labelY : .76);
+  arrow.style.left = `${Math.max(0, Math.min(x, stage.clientWidth - arrow.offsetWidth - 12))}px`;
+  arrow.style.top = `${Math.max(0, Math.min(y, stage.clientHeight - arrow.offsetHeight - 12))}px`;
+  window.dispatchEvent(new Event('image-layout'));
+}
+window.addEventListener('resize', positionArrow);
+
+function enterBoard() {
+  if (view !== 'intro') return;
+  setView('board');
+}
+
+function clearHover() {
+  hovered = null;
+  board.dataset.hover = '';
+  projects.forEach(project => project.classList.remove('is-hovered'));
+  document.querySelector('#qa-trigger').classList.remove('is-hovered');
+}
+
+function hoverTarget(type, target) {
+  if (view !== 'board') return;
+  clearHover();
+  hovered = target;
+  arrow.src = type === 'about'
+    ? 'assets/images/shared/hover-about.png'
+    : `assets/images/shared/hover-project-${target.dataset.project}.png`;
+  arrow.title = `图片文件：${arrow.getAttribute('src')}`;
+  const tagLabel = type === 'about' ? '工牌悬停标签' : `项目 ${target.dataset.project} 悬停标签`;
+  arrow.dataset.placeholder = tagLabel;
+  if (arrow.nextElementSibling?.classList.contains('image-placeholder')) arrow.nextElementSibling.textContent = tagLabel;
+  board.dataset.hover = type;
+  if (type === 'project') target.classList.add('is-hovered');
+  positionArrow();
+}
+
+function pressAndOpen(target, next, projectNumber) {
+  if (view !== 'board') return;
+  target.classList.add('is-pressed');
+  window.setTimeout(() => {
+    target.classList.remove('is-pressed');
+    if (view !== 'board') return;
+    if (next === 'project') {
+      detail.dataset.project = projectNumber;
+      pageIndex = 0;
+      renderPage();
+    }
+    clearHover();
+    setView(next);
+  }, 90);
+}
+
+document.querySelector('#enter-board').addEventListener('click', enterBoard);
+window.addEventListener('wheel', event => {
+  if (view === 'contact') { event.preventDefault(); return; }
+  if (view === 'qa') {
+    event.preventDefault();
+    const paper = document.querySelector('#qa-paper');
+    const delta = event.deltaMode === 1 ? event.deltaY * 16 : event.deltaMode === 2 ? event.deltaY * paper.clientHeight : event.deltaY;
+    paper.scrollTop += delta;
+    return;
+  }
+  if (window.popoutStage.isOpen) return;
+  if (view === 'project') {
+    event.preventDefault();
+    if (performance.now() - lastNavigation >= 400 && Math.abs(event.deltaY) > 8) {
+      turnPage(event.deltaY > 0 ? 1 : -1);
+      lastNavigation = performance.now();
+    }
+    return;
+  }
+  if (performance.now() - lastNavigation < 400) return;
+  if (view === 'intro' && event.deltaY > 8) {
+    event.preventDefault();
+    enterBoard();
+  } else if (view !== 'intro' && event.deltaY < -8) {
+    event.preventDefault();
+    setView('intro');
+  }
+}, { passive: false });
+window.addEventListener('touchstart', event => { touchStartY = event.touches[0]?.clientY ?? null; }, { passive: true });
+window.addEventListener('touchend', event => {
+  if (view === 'contact') { touchStartY = null; return; }
+  if (view === 'qa') { touchStartY = null; return; }
+  if (window.popoutStage.isOpen) { touchStartY = null; return; }
+  const endY = event.changedTouches[0]?.clientY;
+  if (view === 'project' && touchStartY != null && endY != null) {
+    if (Math.abs(touchStartY - endY) > 35) turnPage(touchStartY > endY ? 1 : -1);
+    touchStartY = null;
+    return;
+  }
+  if (view === 'intro' && touchStartY != null && endY != null && touchStartY - endY > 35) enterBoard();
+  else if (view !== 'intro' && touchStartY != null && endY != null && endY - touchStartY > 35) setView('intro');
+  touchStartY = null;
+}, { passive: true });
+window.addEventListener('keydown', event => {
+  if (window.popoutStage.isOpen) {
+    if (event.key === 'Escape') { event.preventDefault(); window.popoutStage.close(); return; }
+    if (['ArrowDown', 'PageDown', 'ArrowUp', 'PageUp'].includes(event.key)) {
+      event.preventDefault(); turnPage(['ArrowDown', 'PageDown'].includes(event.key) ? 1 : -1); return;
+    }
+    return;
+  }
+  if (view === 'project' && ['ArrowDown', 'PageDown', 'ArrowUp', 'PageUp'].includes(event.key)) {
+    event.preventDefault();
+    turnPage(['ArrowDown', 'PageDown'].includes(event.key) ? 1 : -1);
+    return;
+  }
+  if (view === 'intro' && ['ArrowDown', 'PageDown', ' '].includes(event.key)) { event.preventDefault(); enterBoard(); }
+  if (event.key === 'Escape' && ['resume', 'project', 'qa', 'contact'].includes(view)) setView('board');
+  if (view !== 'intro' && ['ArrowUp', 'PageUp', 'Home'].includes(event.key)) { event.preventDefault(); setView('intro'); }
+});
+
+about.addEventListener('pointerenter', () => hoverTarget('about', about));
+about.addEventListener('pointerleave', () => { if (hovered === about) clearHover(); });
+about.addEventListener('focus', () => hoverTarget('about', about));
+about.addEventListener('blur', () => { if (hovered === about) clearHover(); });
+about.addEventListener('click', () => pressAndOpen(about, 'resume'));
+projects.forEach(project => {
+  project.addEventListener('pointerenter', () => hoverTarget('project', project));
+  project.addEventListener('pointerleave', () => { if (hovered === project) clearHover(); });
+  project.addEventListener('focus', () => hoverTarget('project', project));
+  project.addEventListener('blur', () => { if (hovered === project) clearHover(); });
+  project.addEventListener('click', () => pressAndOpen(project, 'project', project.dataset.project));
+});
+function updateNav() {
+  const active = view === 'project' ? `project-${detail.dataset.project}` : view === 'resume' ? 'resume' : 'home';
+  const nav = document.querySelector('#site-nav');
+  const image = nav.querySelector('img');
+  if (image.naturalWidth && image.naturalHeight) {
+    // 热区按原图像素定位，自动计入 object-fit: contain 的上下留白。
+    // 调图时只需校准 Home 中心 1290、行距 177、圆点 x=795。
+    const width = Math.min(image.clientWidth, image.clientHeight * image.naturalWidth / image.naturalHeight);
+    const height = width * image.naturalHeight / image.naturalWidth;
+    const offsetX = (image.clientWidth - width) / 2;
+    const offsetY = (image.clientHeight - height) / 2;
+    const rowHeight = height * 177 / 3544;
+    nav.querySelectorAll('.nav-row').forEach((row, index) => {
+      const centerY = offsetY + height * (1290 + index * 177) / 3544;
+      row.style.left = `${offsetX + width * .17}px`;
+      row.style.width = `${width * .80}px`;
+      row.style.top = `${centerY - rowHeight / 2}px`;
+      row.style.height = `${rowHeight}px`;
+    });
+    nav.style.setProperty('--dot-x', `${offsetX + width * 795 / 2709}px`);
+    nav.style.setProperty('--home-y', `${offsetY + height * 1290 / 3544}px`);
+    nav.style.setProperty('--home-ring-size', `${width * 78 / 2709}px`);
+  }
+  nav.dataset.active = active;
+  nav.querySelectorAll('.nav-row').forEach(row => {
+    if (row.dataset.nav === active) row.setAttribute('aria-current', 'page');
+    else row.removeAttribute('aria-current');
+  });
+  const activeRow = nav.querySelector(`.nav-row[data-nav="${active}"]`);
+  if (activeRow) nav.style.setProperty('--active-y', `${activeRow.offsetTop + activeRow.offsetHeight / 2}px`);
+}
+document.querySelectorAll('.nav-row').forEach(row => row.addEventListener('click', () => {
+  const target = row.dataset.nav;
+  if (target === 'home') { setView('board'); return; }
+  if (target === 'resume') { setView('resume'); return; }
+  detail.dataset.project = target.split('-')[1];
+  pageIndex = 0;
+  renderPage();
+  setView('project');
+}));
+updateNav();
+window.addEventListener('resize', updateNav);
+document.querySelector('#site-nav img').addEventListener('load', updateNav);
+
+// Keep every image slot in the DOM. When an asset is added later, it replaces its placeholder automatically.
+document.querySelectorAll('img.art').forEach(img => {
+  const label = document.createElement('span');
+  label.className = 'image-placeholder';
+  label.textContent = img.dataset.placeholder || '';
+  img.title = `图片文件：${img.getAttribute('src')}`;
+  label.setAttribute('aria-hidden', 'true');
+  img.insertAdjacentElement('afterend', label);
+  function positionLabel() {
+    label.style.left = `${img.offsetLeft}px`;
+    label.style.top = `${img.offsetTop}px`;
+    label.style.width = `${img.offsetWidth}px`;
+    label.style.height = `${img.offsetHeight}px`;
+    label.style.transform = getComputedStyle(img).transform;
+  }
+  function syncImage() {
+    const missing = !img.complete || img.naturalWidth === 0;
+    img.classList.toggle('asset-missing', missing);
+    img.style.visibility = missing ? 'hidden' : '';
+    label.hidden = !missing || !label.textContent;
+    positionLabel();
+  }
+  img.addEventListener('load', syncImage);
+  img.addEventListener('error', syncImage);
+  if (img === arrow) img.addEventListener('load', positionArrow);
+  window.addEventListener('resize', positionLabel);
+  window.addEventListener('image-layout', positionLabel);
+  new ResizeObserver(positionLabel).observe(img);
+  syncImage();
+});

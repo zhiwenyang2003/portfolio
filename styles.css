@@ -1,0 +1,221 @@
+:root { --ease: cubic-bezier(.22,1,.36,1); --time: 300ms; --ink: #342d2a; }
+* { box-sizing: border-box; }
+html, body { margin: 0; width: 100%; min-height: 100%; }
+body { overflow: hidden; font-family: Arial, "Microsoft YaHei", sans-serif; color: var(--ink); }
+button { font: inherit; }
+.site { position: relative; width: 100vw; height: 100vh; min-height: 540px; isolation: isolate; overflow: hidden; }
+.felt-background { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -1; }
+.scene { position: absolute; inset: 0; transition: opacity var(--time) var(--ease), transform var(--time) var(--ease), visibility var(--time); }
+.intro-stage, .board-stage { position: absolute; width: min(100vw, 177.78vh); height: min(100vh, 56.25vw); left: 50%; top: 50%; transform: translate(-50%, -50%); }
+.intro { opacity: 1; visibility: visible; }
+.board { opacity: 0; visibility: hidden; transform: translateY(18px); }
+body:not([data-view="intro"]) .intro { opacity: 0; visibility: hidden; transform: translateY(-18px); pointer-events: none; }
+body:not([data-view="intro"]) .board { opacity: 1; visibility: visible; transform: translateY(0); }
+.art { display: block; width: 100%; height: 100%; object-fit: contain; }
+.art.asset-missing { visibility: hidden; }
+.intro-stage > .art, .board-stage > .art { position: absolute; }
+.intro-frame { left: 14%; top: 22%; width: 72%; height: 60%; }
+.intro-title { left: 35%; top: 43%; width: 35%; height: 17%; }
+.intro-badge { left: 37%; top: 0; width: 13%; height: 38%; transform: rotate(-7deg); }
+.scrap { background: #ece6da; box-shadow: 0 7px 16px #30201740; }
+.scrap-1 { left: 18%; top: 12%; width: 13%; height: 36%; transform: rotate(7deg); }
+.scrap-2 { left: 56%; top: 11%; width: 19%; height: 24%; transform: rotate(-3deg); }
+.scrap-3 { left: 74%; top: 36%; width: 22%; height: 16%; transform: rotate(9deg); }
+.scrap-4 { left: 10%; top: 56%; width: 23%; height: 13%; transform: rotate(-15deg); }
+.scrap-5 { left: 34%; top: 72%; width: 18%; height: 20%; transform: rotate(-13deg); }
+.scrap-6 { left: 63%; top: 72%; width: 19%; height: 23%; transform: rotate(4deg); }
+.scroll-hint { position: absolute; bottom: 2.5%; left: 50%; transform: translateX(-50%); padding: .7em 1.2em; border: 0; border-radius: 99px; color: #fff; background: #592820d9; cursor: pointer; white-space: nowrap; box-shadow: 0 6px 20px #2c13083b; }
+.scroll-hint span { margin-left: .5em; }
+.board-stage { overflow: hidden; }
+.shade { position: absolute; inset: 0; z-index: 2; background: #302e30a1; opacity: 0; pointer-events: none; transition: opacity var(--time) var(--ease); }
+.board[data-hover="about"] .shade, .board[data-hover="project"] .shade, body[data-view="resume"] .shade, body[data-view="project"] .shade { opacity: 1; }
+.badge-button, .project, .back-nav { position: absolute; padding: 0; border: 0; background: none; cursor: pointer; }
+.badge-button { left: 5%; top: 1%; width: 17%; height: 48%; z-index: 4; transform-origin: center; transition: transform var(--time) var(--ease); }
+.badge-button:hover, .badge-button:focus-visible { transform: translateY(-4px); }
+.badge-button.is-pressed { transform: scale(.97); }
+body[data-view="project"] .badge-button, body[data-view="project"] .badge-button:hover { transform: none; }
+.about-label { position: absolute; left: 25%; top: 75%; width: 80%; height: 18%; }
+.projects { position: absolute; inset: 0; z-index: 3; transition: opacity var(--time) var(--ease); }
+.project { width: 22%; height: 26%; transition: transform var(--time) var(--ease), filter var(--time) var(--ease); }
+.project:hover, .project:focus-visible { transform: translateY(-4px); }
+.project.is-pressed { transform: scale(.97); }
+.project-1 { left: 24%; top: 13%; transform: rotate(4deg); }
+.project-2 { left: 45%; top: 28%; transform: rotate(-3deg); }
+.project-3 { left: 67%; top: 12%; transform: rotate(-3deg); }
+.project-4 { left: 16%; top: 57%; width: 24%; height: 17%; transform: rotate(6deg); }
+.project-5 { left: 49%; top: 63%; width: 18%; height: 26%; transform: rotate(-18deg); }
+.project-6 { left: 70%; top: 40%; width: 15%; height: 35%; transform: rotate(7deg); }
+.project:hover, .project:focus-visible, .project.is-hovered { transform: translateY(-4px) rotate(0); z-index: 5; }
+.project > .art { position: absolute; }
+.card-normal, .card-active { inset: 0; background: #d6d0c8; box-shadow: 0 6px 13px #29181336; transition: opacity var(--time) var(--ease); }
+.card-active { opacity: 0; background: #fff; }
+.number-normal, .number-active { left: -12%; top: -16%; width: 28%; height: 44%; border-radius: 50%; background: #888782; color: #111; transition: opacity var(--time) var(--ease); }
+.number-active { opacity: 0; background: #ffd1dc; }
+.project-4 .number-normal, .project-4 .number-active { left: 73%; top: 60%; width: 24%; height: 75%; }
+.project-5 .number-normal, .project-5 .number-active { left: -13%; top: -13%; width: 34%; height: 42%; }
+.project-6 .number-normal, .project-6 .number-active { left: 66%; top: 77%; width: 42%; height: 31%; }
+.project.is-hovered .card-active, .project.is-hovered .number-active { opacity: 1; }
+.project.is-hovered .card-normal, .project.is-hovered .number-normal { opacity: 0; }
+.chat-icon { left: 88%; top: 80%; width: 6%; height: 10%; z-index: 3; }
+.hover-arrow { left: 25%; top: 37%; width: 13%; height: 10%; z-index: 5; opacity: 0; pointer-events: none; transition: opacity var(--time) var(--ease), left var(--time) var(--ease), top var(--time) var(--ease); }
+.board[data-hover="about"] .hover-arrow, .board[data-hover="project"] .hover-arrow { opacity: 1; }
+.board[data-hover="project"] .hover-arrow { left: 43%; top: 41%; }
+.back-nav { left: 0; top: 22%; width: 10%; height: 72%; z-index: 7; opacity: 0; pointer-events: none; transition: opacity var(--time) var(--ease); }
+.board[data-hover="about"] .back-nav, .board[data-hover="project"] .back-nav, body[data-view="resume"] .back-nav, body[data-view="project"] .back-nav { opacity: 1; }
+body[data-view="resume"] .back-nav, body[data-view="project"] .back-nav { pointer-events: auto; }
+.detail { position: absolute; inset: 0; z-index: 6; opacity: 0; visibility: hidden; transform: translateY(14px) scale(.98); pointer-events: none; transition: opacity var(--time) var(--ease), transform var(--time) var(--ease), visibility var(--time); }
+.detail .art { position: absolute; }
+body[data-view="resume"] .resume-detail, body[data-view="project"] .project-detail { opacity: 1; visibility: visible; transform: translateY(0) scale(1); pointer-events: auto; }
+body[data-view="resume"] .projects, body[data-view="project"] .projects { pointer-events: none; }
+.resume-paper { left: 31%; top: 22%; width: 61%; height: 68%; background: #f7f5f1; box-shadow: 0 14px 28px #21181055; transform: rotate(-2deg); }
+.resume-portrait { left: 27%; top: 8%; width: 24%; height: 61%; background: #f3f0e8; box-shadow: 0 8px 20px #21181055; transform: rotate(-7deg); }
+.resume-info { left: 28%; top: 63%; width: 25%; height: 25%; background: #ffe668; box-shadow: 0 5px 10px #2118103d; }
+.resume-awards { left: 53%; top: 33%; width: 25%; height: 29%; background: #fff; }
+.resume-name { left: 77%; top: 24%; width: 15%; height: 17%; background: #fff; transform: rotate(7deg); }
+.resume-skills { left: 55%; top: 66%; width: 29%; height: 19%; background: #f5ecdc; transform: rotate(-3deg); }
+.project-paper { left: 20%; top: 8%; width: 69%; height: 84%; background: #9b8067; border: 12px solid #8e735c; border-radius: 12px; box-shadow: 0 12px 24px #21181055; }
+.project-content { left: 24%; top: 15%; width: 61%; height: 67%; background: #fff; }
+.detail-dots { left: 90%; top: 53%; width: 5%; height: 12%; }
+.art.asset-missing { visibility: visible; object-fit: contain; font-size: 0; }
+.art.asset-missing::before { content: attr(data-placeholder); }
+/* A missing image stays an image element; the caption is supplied by its labeled wrapper below. */
+.art-target:has(> .art.asset-missing)::after, .intro-stage > .art.asset-missing::after, .board-stage > .art.asset-missing::after, .detail > .art.asset-missing::after { content: attr(data-placeholder); }
+.badge-button:has(> .art.asset-missing)::after { content: "工牌 / About Me"; }
+.project:has(> .card-normal.asset-missing)::after { content: "项目 " attr(data-project); }
+.art-target::after { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; font-weight: 700; font-size: clamp(12px, 1.5vw, 23px); color: #51453f; pointer-events: none; }
+.project::after { background: #ffffff33; }
+.badge-button::after { background: #f5f1e9cc; width: 74%; height: 75%; left: 13%; top: 16%; border: 5px solid #f7f5ef; box-shadow: 0 6px 17px #2a1b1266; transform: rotate(-7deg); }
+.intro-title.asset-missing { background: #f5e4a8; border-radius: 8px; }
+.intro-title.asset-missing::after { content: "Portfolio"; position: absolute; inset: 0; display: grid; place-items: center; font-size: clamp(34px, 7vw, 110px); font-weight: 900; color: #a6382e; letter-spacing: -.06em; }
+.intro-frame.asset-missing { border: 6px solid #d72f24; clip-path: polygon(3% 32%,21% 45%,22% 4%,42% 25%,58% 0,67% 26%,94% 18%,87% 46%,100% 58%,86% 68%,90% 93%,69% 82%,56% 100%,41% 83%,19% 93%,24% 66%,0 57%,18% 47%); }
+.intro-badge.asset-missing { background: #f6f3ed; border: 8px solid #fff; box-shadow: 0 7px 18px #2b160e55; }
+.intro-badge.asset-missing::after { content: "工牌图片"; display: grid; place-items: center; height: 100%; font-weight: 700; }
+.chat-icon.asset-missing::after, .hover-arrow.asset-missing::after, .back-nav:has(.asset-missing)::after, .detail .asset-missing::after { content: attr(data-placeholder); position: absolute; inset: 0; display: grid; place-items: center; text-align: center; font-weight: 700; background: #f8f4ebcf; color: #51453f; }
+.hover-arrow.asset-missing::after { background: #a31819; color: white; }
+.back-nav:has(.asset-missing)::after { content: "返回画板"; position: absolute; inset: 0; display: grid; place-items: center; writing-mode: vertical-rl; background: #342d2a; color: white; font-weight: 700; }
+.number-normal.asset-missing::after, .number-active.asset-missing::after { content: attr(data-placeholder); position: absolute; inset: 0; display: grid; place-items: center; font-size: clamp(22px, 4vw, 65px); font-weight: 900; }
+.card-normal.asset-missing::after, .card-active.asset-missing::after, .about-label.asset-missing::after { content: ""; }
+.project.is-hovered .card-active.asset-missing { background: #fff; }
+@media (max-width: 800px) { .site { min-height: 0; } .intro-stage, .board-stage { width: 100vw; height: 100vh; } .project { min-width: 19%; } .badge-button { width: 24%; } .project-1 { left: 29%; } .project-4 { left: 20%; } .project-paper { left: 19%; width: 72%; } .resume-paper { left: 28%; width: 65%; } .art-target::after { font-size: 12px; } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; } }
+.image-placeholder { position: absolute; display: grid; place-items: center; text-align: center; padding: .3em; overflow: hidden; font-size: clamp(10px, 1.5vw, 24px); font-weight: 700; color: #4b403b; pointer-events: none; }
+.image-placeholder[hidden] { display: none; }
+.intro-title + .image-placeholder { color: #a6382e; font-size: clamp(25px, 5vw, 75px); font-weight: 900; }
+.intro-frame + .image-placeholder, .scrap + .image-placeholder { display: none; }
+.badge-button > .image-placeholder:first-of-type { background: #f8f5eccc; border: 6px solid #f9f6f1; box-shadow: 0 8px 16px #2b160e45; }
+.about-label + .image-placeholder { color: #1767a5; background: #f5f7f5; font-size: clamp(10px, 1.8vw, 25px); }
+.card-normal + .image-placeholder, .card-active + .image-placeholder { background: #d4d1cc; }
+.card-active + .image-placeholder { background: #fff; opacity: 0; }
+.project.is-hovered .card-normal + .image-placeholder { opacity: 0; }
+.project.is-hovered .card-active + .image-placeholder { opacity: 1; }
+.number-normal + .image-placeholder, .number-active + .image-placeholder { border-radius: 50%; background: #888782; color: #111; font-size: clamp(20px, 3.5vw, 58px); }
+.number-active + .image-placeholder { background: #ffd1dc; opacity: 0; }
+.project.is-hovered .number-normal + .image-placeholder { opacity: 0; }
+.project.is-hovered .number-active + .image-placeholder { opacity: 1; }
+.hover-arrow + .image-placeholder { background: #a31819; color: white; }
+.back-nav .image-placeholder { background: #352d2a; color: white; writing-mode: vertical-rl; }
+.detail .image-placeholder { background: #f8f6f1b8; }
+.resume-info + .image-placeholder { background: #ffe668; }
+.resume-name + .image-placeholder { background: #fff; }
+.intro-frame + .image-placeholder { display: grid; border: 3px dashed #b94332; color: #a6382e; background: #fff4e42b; }
+.intro-badge + .image-placeholder { background: #f8f5ec; box-shadow: 0 7px 18px #2b160e55; }
+.resume-paper + .image-placeholder { background: #f7f5f1; box-shadow: 0 14px 28px #21181055; }
+.resume-portrait + .image-placeholder { background: #f3f0e8; box-shadow: 0 8px 20px #21181055; }
+.project-paper + .image-placeholder { background: #9b8067; color: white; box-shadow: 0 12px 24px #21181055; }
+.project-content + .image-placeholder { background: #fff; }
+/* Keep the highlighted item above the dimming layer, without moving the badge. */
+.projects { z-index: auto; }
+.project, .badge-button, .chat-icon { z-index: 1; }
+.shade { z-index: 3; }
+.project.is-hovered { z-index: 4; }
+.board[data-hover="about"] .badge-button { z-index: 4; transform: translateY(-4px); }
+.board[data-hover="about"] .badge-button.is-pressed, .project.is-pressed { transform: scale(.97); }
+.detail { z-index: 6; }
+.back-nav { z-index: 7; }
+.hover-arrow + .image-placeholder { opacity: 0; z-index: 5; transition: opacity var(--time) var(--ease); }
+.board[data-hover="about"] .hover-arrow + .image-placeholder, .board[data-hover="project"] .hover-arrow + .image-placeholder { opacity: 1; }
+.image-placeholder { transition: opacity var(--time) var(--ease); }
+body[data-view="resume"] .badge-button, body[data-view="project"] .badge-button { transform: none; pointer-events: none; }
+.art-target::after { display: none !important; }
+
+/* Full viewport composition. Card aspect ratios are measured from the supplied sketch. */
+.site { height: 100dvh; min-height: 0; }
+.intro-stage, .board-stage { inset: 0; width: 100%; height: 100%; transform: none; }
+.projects { pointer-events: none; }
+.project { pointer-events: auto; min-width: 0; height: auto; transform: rotate(var(--tilt, 0deg)); }
+.project-1 { left: 24%; top: 13%; width: 18.2%; aspect-ratio: 263 / 165; --tilt: 4deg; }
+.project-2 { left: 45.5%; top: 29%; width: 18.2%; aspect-ratio: 263 / 165; --tilt: -3deg; }
+.project-3 { left: 68%; top: 13%; width: 23%; aspect-ratio: 332 / 91; --tilt: -3deg; }
+.project-4 { left: 15%; top: 58%; width: 22%; aspect-ratio: 319 / 85; --tilt: 6deg; }
+.project-5 { left: 49%; top: 63%; width: 17%; aspect-ratio: 250 / 220; --tilt: -16deg; }
+.project-6 { left: 71%; top: 35%; width: 13%; aspect-ratio: 184 / 258; --tilt: 6deg; }
+.project:hover, .project:focus-visible, .project.is-hovered { transform: translateY(-4px) rotate(var(--tilt)); }
+.project.is-pressed { transform: translateY(-4px) rotate(var(--tilt)) scale(.97); }
+.badge-button { left: 6%; top: 0; width: 15%; height: auto; aspect-ratio: 215 / 360; }
+.about-label { left: 30%; top: 82%; width: 73%; height: auto; aspect-ratio: 158 / 45; }
+.about-label + .image-placeholder { white-space: nowrap; font-size: clamp(10px, 1.6vw, 28px); }
+.project .number-normal, .project .number-active { width: 6.65vw; height: auto; aspect-ratio: 1; left: -12%; top: -23%; }
+.project-3 .number-normal, .project-3 .number-active { left: -15%; top: 55%; }
+.project-4 .number-normal, .project-4 .number-active { left: 76%; top: 45%; }
+.project-5 .number-normal, .project-5 .number-active { left: -10%; top: -6%; }
+.project-6 .number-normal, .project-6 .number-active { left: 60%; top: 76%; }
+.back-nav { left: -10%; top: 19%; width: 15%; height: 73%; }
+.back-nav > .art { object-fit: fill; }
+.back-nav:has(.asset-missing)::after { display: none; }
+.back-nav .image-placeholder { padding-left: 66.6667%; font-size: clamp(10px, 1.25vw, 21px); }
+.hover-arrow, .board[data-hover="project"] .hover-arrow { left: 0; top: 0; width: 13%; height: auto; aspect-ratio: 187 / 73; transition: opacity var(--time) var(--ease); }
+.chat-icon { left: 88%; top: 80%; width: 6%; height: auto; aspect-ratio: 85 / 80; }
+.intro-badge { width: 10%; height: auto; aspect-ratio: 150 / 250; }
+.scrap { height: auto; }
+.scrap-1 { aspect-ratio: 190 / 270; }
+.scrap-2 { aspect-ratio: 274 / 174; }
+.scrap-3 { aspect-ratio: 343 / 95; }
+.scrap-4 { aspect-ratio: 330 / 90; }
+.scrap-5 { aspect-ratio: 250 / 220; }
+.scrap-6 { aspect-ratio: 274 / 174; }
+.scrap + .image-placeholder { display: grid; background: #d9d9d9; color: #666; }
+
+/* Center the project board in the viewport, including its content area. */
+.project-detail .project-paper { left: 15.5%; top: 8%; width: 69%; height: 84%; }
+.project-detail .project-content { left: 19.5%; top: 16.5%; width: 61%; height: 67%; }
+.project-detail .detail-dots { left: 85.5%; }
+
+/* All artwork is supplied by img files. No CSS artwork is added behind loaded assets. */
+.art { background: transparent; border: 0; border-radius: 0; box-shadow: none; }
+.art.asset-missing { border: 0; clip-path: none; }
+.art::before, .art::after { content: none !important; }
+.image-placeholder { outline: 1px dashed #74665c80; }
+.chat-icon + .image-placeholder { background: #f7f5efbb; font-size: clamp(10px, 1vw, 18px); }
+.scroll-hint { width: 16%; height: 5%; padding: 0; background: none; border-radius: 0; box-shadow: none; }
+.scroll-hint .image-placeholder { background: #f7f5efbb; font-size: clamp(10px, 1vw, 18px); }
+body:not([data-view="intro"]) .back-nav { opacity: 1; pointer-events: auto; }
+.back-nav > .art { transform: rotate(2deg); }
+.badge-button { transform: rotate(-7deg); transform-origin: 50% 0; }
+.badge-button:hover, .badge-button:focus-visible, .board[data-hover="about"] .badge-button { transform: translateY(-4px) rotate(-7deg); }
+.badge-button.is-pressed, .board[data-hover="about"] .badge-button.is-pressed { transform: translateY(-4px) rotate(-7deg) scale(.97); }
+body[data-view="resume"] .badge-button, body[data-view="project"] .badge-button, body[data-view="project"] .badge-button:hover { transform: rotate(-7deg); }
+.about-label { transform: rotate(7deg); }
+.project .number-normal, .project .number-active { transform: rotate(calc(-1 * var(--tilt))); }
+.project-page { position: absolute; left: 17.975%; top: 14.825%; width: 64.05%; height: 70.35%; transition: opacity 260ms cubic-bezier(.22,1,.36,1), transform 260ms cubic-bezier(.22,1,.36,1); }
+.project-detail .project-page .project-content { inset: 0; width: 100%; height: 100%; }
+.project-page.page-leaving { opacity: 0; transform: translateY(var(--page-shift)); }
+.project-page.page-entering { animation: page-arrive 260ms cubic-bezier(.22,1,.36,1) both; }
+@keyframes page-arrive { from { opacity: 0; transform: translateY(var(--page-enter)); } to { opacity: 1; transform: translateY(0); } }
+.page-controls { position: absolute; left: 86%; top: 44%; width: 4%; display: grid; gap: 1.5vh; }
+.page-button { position: relative; display: block; width: 100%; aspect-ratio: 1; border: 0; padding: 0; background: transparent; cursor: pointer; transition: transform var(--time) var(--ease), opacity var(--time) var(--ease); }
+.project-detail .page-button .art { inset: 0; width: 100%; height: 100%; }
+.page-button .image-placeholder { font-size: clamp(9px, .85vw, 16px); background: #f7f5efbb; }
+.page-button:hover:not(:disabled) { transform: translateY(-2px); }
+.page-button:active:not(:disabled) { transform: scale(.97); }
+.page-button:disabled { opacity: .35; cursor: default; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* Hover retains the original artwork; only the rest of the board is dimmed. */
+.shade { background: rgba(31, 28, 31, .48); }
+.project.is-hovered .card-normal, .project.is-hovered .number-normal,
+.project.is-hovered .card-normal + .image-placeholder,
+.project.is-hovered .number-normal + .image-placeholder { opacity: 1; }
+
+/* The resume is a single finished composition, centered without cropping. */
+.resume-detail .resume-full { left: 18%; top: 0%; width: 67%; height: auto; max-width: none; object-fit: contain; transform: none; aspect-ratio: auto; }
+.resume-full + .image-placeholder { background: #f7f5ef; }

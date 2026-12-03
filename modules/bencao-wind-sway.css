@@ -1,0 +1,15 @@
+.popout-stage[data-module="bencaoAtlasPage"] { --popout-glass: #ffffffa6; }
+.bencao-stage { position: absolute; inset: 0; display: grid; place-items: center; overflow: auto; background: transparent; }
+.bencao-content { width: min(84vw, 180vh); max-width: 100%; }
+.bencao-heading { position: relative; isolation: isolate; width: max-content; max-width: 100%; margin: 0 0 12px; padding-left: .9em; font: 900 clamp(24px, 2.7vw, 35px) / 1.15 'STSong', '华文宋体', 'Songti SC', serif; color: #73bd00; }
+.bencao-heading::before { content: ''; position: absolute; z-index: -1; left: 0; top: 50%; width: .72em; height: .72em; border-radius: 50%; background: radial-gradient(circle at 50% 75%, rgba(115,189,0,.85) 0 24%, rgba(115,189,0,.42) 50%, rgba(115,189,0,0) 78%); filter: blur(2px); transform: translateY(-50%); }
+/* 以下图鉴样式直接沿用旧版，维持图片叠放、根部遮盖与呼吸光圈。 */
+.herbal-atlas { position: relative; width: 100%; aspect-ratio: 2048 / 864; background: transparent; overflow: visible; touch-action: pan-y; }
+.herbal-atlas-background { position: absolute; inset: 0; z-index: 1; display: block; width: 100%; height: 100%; pointer-events: none; }
+.atlas-artwork { position: absolute; inset: 0 auto 0 0; width: 104%; height: 100%; overflow: visible; pointer-events: none; }
+.atlas-stems { fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; opacity: .85; }
+.atlas-ring-set { transform-box: fill-box; transform-origin: center; animation: atlas-ring-breathe 4.5s ease-in-out infinite; }
+[data-atlas-plant]:nth-child(3n) .atlas-ring-set { animation-delay: -1.5s; }
+[data-atlas-plant]:nth-child(3n + 1) .atlas-ring-set { animation-delay: -3s; }
+@keyframes atlas-ring-breathe { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.055); } }
+@media (prefers-reduced-motion: reduce) { .atlas-ring-set { animation: none; } }

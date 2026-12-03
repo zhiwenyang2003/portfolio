@@ -1,0 +1,25 @@
+.popout-stage[hidden], .special-reopen[hidden] { display: none !important; }
+.popout-stage { position: fixed; inset: 0; z-index: 100; isolation: isolate; }
+.popout-backdrop { position: absolute; inset: 0; background: transparent; backdrop-filter: blur(26px) saturate(1.1); -webkit-backdrop-filter: blur(26px) saturate(1.1); opacity: 0; transition: opacity 320ms cubic-bezier(.22,1,.36,1); }
+.popout-stage.is-open .popout-backdrop { opacity: 1; }
+.popout-panel { position: absolute; inset: 0; overflow: hidden; background: var(--popout-glass, #ffffffbf); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); transform-origin: top left; box-shadow: 0 18px 70px #0007; }
+/* 大屏动效后方保留原毛毡板和项目卡片，不显示详情纸板与灰色压暗层。 */
+body:has(#popout-stage.is-open) .shade,
+body:has(#popout-stage.is-open) .project-detail { opacity: 0; visibility: hidden; }
+.popout-content { position: absolute; inset: 0; overflow: hidden; }
+.popout-actions { position: absolute; z-index: 30; right: 22px; top: 18px; display: flex; gap: 8px; }
+.popout-actions button, .special-reopen { border: 1px solid #ffffff80; border-radius: 999px; padding: 9px 15px; background: #231f1dcc; color: white; cursor: pointer; font-size: 13px; }
+.popout-actions button:hover, .special-reopen:hover { background: #a6382e; }
+.popout-actions button:focus-visible, .special-reopen:focus-visible { outline: 3px solid #ffcf6b; outline-offset: 2px; }
+.image-control .control-image { display: none; height: 38px; width: auto; max-width: min(22vw, 160px); object-fit: contain; }
+.image-control.has-control-image { border: 0; padding: 0; background: transparent; border-radius: 0; }
+.image-control.has-control-image .control-fallback { display: none; }
+.image-control.has-control-image .control-image { display: block; }
+.image-control.has-control-image:hover { background: transparent; }
+.image-control.has-control-image .button-hover-image { display: none; }
+.image-control.has-control-image.has-hover-image:hover .button-hover-image,
+.image-control.has-control-image.has-hover-image:focus-visible .button-hover-image { display: block; }
+.image-control.has-control-image.has-hover-image:hover .control-image:not(.button-hover-image),
+.image-control.has-control-image.has-hover-image:focus-visible .control-image:not(.button-hover-image) { display: none; }
+.special-reopen { position: absolute; z-index: 5; left: 50%; top: 50%; transform: translate(-50%,-50%); white-space: nowrap; }
+@media (max-width: 600px) { .popout-actions { top: auto; bottom: 12px; right: 50%; transform: translateX(50%); white-space: nowrap; } .popout-actions button { padding: 7px 10px; } .popout-actions .image-control.has-control-image { padding: 0; } }

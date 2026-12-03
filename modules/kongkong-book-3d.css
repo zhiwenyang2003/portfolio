@@ -1,0 +1,16 @@
+.popout-stage[data-module="kongkong3DPage"] { --popout-glass: #152c5999; }
+.kongkong-stage { position: absolute; inset: 0; display: grid; place-items: center; overflow: hidden; background: transparent; perspective: 900px; perspective-origin: 50% 50%; touch-action: none; }
+/* 单页原图为 3860×5460；整本展开宽高比为 7720:5460。尺寸对应中央红框。 */
+.kongkong-book { position: relative; width: min(82vw, 66vh); aspect-ratio: 7720 / 5460; transform-style: preserve-3d; will-change: transform; }
+.kongkong-spine { position: absolute; z-index: 45; left: calc(50% - .5px); top: 0; width: 1px; height: 100%; background: #ddd; pointer-events: none; }
+.kongkong-sheet { position: absolute; left: 50%; top: 0; width: 50%; height: 100%; padding: 0; border: 0; background: transparent; transform-origin: left center; transform-style: preserve-3d; transform: rotateY(var(--sheet-angle)); transition: transform 300ms cubic-bezier(.22,1,.36,1); pointer-events: none; }
+.kongkong-sheet-front, .kongkong-sheet-back { position: absolute; inset: 0; display: block; overflow: hidden; background: #fff; backface-visibility: hidden; box-shadow: 1px 3px 7px #0005; }
+.kongkong-sheet-back { transform: rotateY(180deg); }
+.kongkong-sheet img { display: block; width: 100%; height: 100%; object-fit: contain; pointer-events: none; user-select: none; }
+.kongkong-hit { position: absolute; z-index: 80; top: 0; width: 50%; height: 100%; padding: 0; border: 0; background: transparent; cursor: pointer; }
+.kongkong-hit-left { left: 0; }
+.kongkong-hit-right { right: 0; }
+.kongkong-hit:focus-visible { outline: 3px solid #58bef9; outline-offset: 4px; }
+.kongkong-controls { position: absolute; z-index: 90; bottom: 20px; left: 50%; display: flex; align-items: center; gap: 13px; transform: translateX(-50%); color: #fff; font: 14px Arial, sans-serif; white-space: nowrap; }
+@media (max-width: 700px) { .kongkong-book { width: min(86vw, 48vh); } .kongkong-controls { bottom: 70px; gap: 7px; font-size: 12px; } }
+@media (prefers-reduced-motion: reduce) { .kongkong-sheet { transition-duration: .01ms; } }

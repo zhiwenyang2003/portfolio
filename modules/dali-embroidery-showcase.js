@@ -2,19 +2,19 @@
 const DALI_SHOWCASE = Object.freeze({
   images: [
     // size 是相对视口宽度；depth 控制轻微的鼠标视差。
-    { file: '1.png',  size: .25, depth: .72, ratio: 1500 / 1650 },
-    { file: '2.png',  size: .23, depth: 1.18, ratio: 1500 / 1650 },
-    { file: '3.png',  size: .31, depth: .88, ratio: 2250 / 750 },
-    { file: '4.png',  size: .28, depth: .72, ratio: 1512 / 972 },
-    { file: '5.png',  size: .34, depth: 1.08, ratio: 2076 / 750 },
-    { file: '6.png',  size: .29, depth: .82, ratio: 1500 / 750 },
-    { file: '7.png',  size: .36, depth: 1.32, ratio: 2250 / 750 },
-    { file: '8.png',  size: .23, depth: 1.25, ratio: 1500 / 1650 },
-    { file: '9.png',  size: .28, depth: .76, ratio: 1512 / 972 },
-    { file: '10.png', size: .24, depth: 1.12, ratio: 1500 / 1650 },
-    { file: '11.png', size: .28, depth: .70, ratio: 2250 / 750 },
-    { file: '12.png', size: .27, depth: 1.35, ratio: 1512 / 972 },
-    { file: '13.png', size: .29, depth: .95, ratio: 1500 / 750 },
+    { file: '1.webp',  size: .25, depth: .72, ratio: 1500 / 1650 },
+    { file: '2.webp',  size: .23, depth: 1.18, ratio: 1500 / 1650 },
+    { file: '3.webp',  size: .31, depth: .88, ratio: 2250 / 750 },
+    { file: '4.webp',  size: .28, depth: .72, ratio: 1512 / 972 },
+    { file: '5.webp',  size: .34, depth: 1.08, ratio: 2076 / 750 },
+    { file: '6.webp',  size: .29, depth: .82, ratio: 1500 / 750 },
+    { file: '7.webp',  size: .36, depth: 1.32, ratio: 2250 / 750 },
+    { file: '8.webp',  size: .23, depth: 1.25, ratio: 1500 / 1650 },
+    { file: '9.webp',  size: .28, depth: .76, ratio: 1512 / 972 },
+    { file: '10.webp', size: .24, depth: 1.12, ratio: 1500 / 1650 },
+    { file: '11.webp', size: .28, depth: .70, ratio: 2250 / 750 },
+    { file: '12.webp', size: .27, depth: 1.35, ratio: 1512 / 972 },
+    { file: '13.webp', size: .29, depth: .95, ratio: 1500 / 750 },
   ],
   imageScale: .8,       // 所有图片统一等比缩放；1 为上一版大小
   // 与 images 一一对应。x 相对视口宽，y 相对视口高；y > 1 表示下一个画面。

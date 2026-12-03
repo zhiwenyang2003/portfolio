@@ -9,7 +9,7 @@ const content = document.querySelector('#project-content');
 let contentRequest = 0;
 const stage = document.querySelector('.board-stage');
 const arrow = document.querySelector('.hover-arrow');
-const hoverImages = ['hover-about.png', ...Array.from({ length: 6 }, (_, i) => `hover-project-${i + 1}.png`)];
+const hoverImages = ['hover-about.webp', ...Array.from({ length: 6 }, (_, i) => `hover-project-${i + 1}.webp`)];
 const hoverImageCache = new Map(hoverImages.map(file => {
   const src = `assets/images/shared/${file}`;
   const image = new Image();
@@ -173,8 +173,8 @@ function hoverTarget(type, target) {
   clearHover();
   hovered = target;
   const source = type === 'about'
-    ? 'assets/images/shared/hover-about.png'
-    : `assets/images/shared/hover-project-${target.dataset.project}.png`;
+    ? 'assets/images/shared/hover-about.webp'
+    : `assets/images/shared/hover-project-${target.dataset.project}.webp`;
   arrow.classList.add('is-loading-label');
   arrow.src = source;
   arrow.title = `图片文件：${arrow.getAttribute('src')}`;

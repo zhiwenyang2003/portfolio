@@ -1,6 +1,6 @@
 /* 挂链微调入口：位置、独立透明图的位置、热区、动效与卡片图片都在这里。坐标以原图百分比计。 */
 const KEYCHAIN_CONFIG = {
-  image: 'assets/images/shared/keychain.png', // 原文件 assets/images/72 1.png，1115 × 1635，透明背景
+  image: 'assets/images/shared/keychain.webp', // 原文件 assets/images/72 1.webp，1115 × 1635，透明背景
   right: '2%',
   bottom: '3%',
   width: 'min(17vw, 31vh)',
@@ -14,25 +14,25 @@ const KEYCHAIN_CONFIG = {
   groups: {
     beads: {
       label: '左侧两个拼豆',
-      cardImage: 'assets/images/keychain/card-beads.png',
+      cardImage: 'assets/images/keychain/card-beads.webp',
       // 请提供紧贴图案裁切的透明 PNG；left/top/width 用于与完整挂链图对齐。
       layers: [
-        { image: 'assets/images/keychain/beads-upper.png', left: '10%', top: '34%', width: '36%', origin: '85% 20%', hit: 'polygon(11% 33%, 44% 33%, 47% 48%, 35% 54%, 8% 51%)' },
-        { image: 'assets/images/keychain/beads-lower.png', left: '5%', top: '58%', width: '34%', origin: '85% 15%', hit: 'polygon(5% 57%, 34% 57%, 36% 69%, 32% 80%, 4% 76%)' }
+        { image: 'assets/images/keychain/beads-upper.webp', left: '10%', top: '34%', width: '36%', origin: '85% 20%', hit: 'polygon(11% 33%, 44% 33%, 47% 48%, 35% 54%, 8% 51%)' },
+        { image: 'assets/images/keychain/beads-lower.webp', left: '5%', top: '58%', width: '34%', origin: '85% 15%', hit: 'polygon(5% 57%, 34% 57%, 36% 69%, 32% 80%, 4% 76%)' }
       ]
     },
     reading: {
       label: '中间蓝白毛绒吊坠',
-      cardImage: 'assets/images/keychain/card-reading.png',
+      cardImage: 'assets/images/keychain/card-reading.webp',
       layers: [
-        { image: 'assets/images/keychain/reading-pendant.png', left: '34%', top: '64%', width: '33%', origin: '50% 0%', hit: 'polygon(38% 63%, 63% 63%, 67% 73%, 64% 85%, 54% 89%, 33% 84%)' }
+        { image: 'assets/images/keychain/reading-pendant.webp', left: '34%', top: '64%', width: '33%', origin: '50% 0%', hit: 'polygon(38% 63%, 63% 63%, 67% 73%, 64% 85%, 54% 89%, 33% 84%)' }
       ]
     },
     racket: {
       label: '右侧粉色羽毛球拍',
-      cardImage: 'assets/images/keychain/card-racket.png',
+      cardImage: 'assets/images/keychain/card-racket.webp',
       layers: [
-        { image: 'assets/images/keychain/badminton-racket.png', left: '63%', top: '34%', width: '37%', origin: '35% 5%', hit: 'polygon(63% 34%, 88% 34%, 96% 48%, 100% 88%, 86% 91%, 78% 58%)' }
+        { image: 'assets/images/keychain/badminton-racket.webp', left: '63%', top: '34%', width: '37%', origin: '35% 5%', hit: 'polygon(63% 34%, 88% 34%, 96% 48%, 100% 88%, 86% 91%, 78% 58%)' }
       ]
     }
   }

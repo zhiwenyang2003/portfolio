@@ -1,6 +1,6 @@
 window.mountKongkongBook3D = host => {
   const base = 'assets/interactives/kongkong/';
-  const image = page => page === 0 ? `${base}cover.png` : page === 29 ? `${base}back-cover.png` : `${base}page-${String(page).padStart(2, '0')}.webp`;
+  const image = page => page === 0 ? `${base}cover.webp` : page === 29 ? `${base}back-cover.webp` : `${base}page-${String(page).padStart(2, '0')}.webp`;
   const pageName = page => page === 0 ? '封面' : page === 29 ? '封底' : `第 ${String(page).padStart(2, '0')} 页`;
   const sheetCount = 15;
   const step = 360 / sheetCount;

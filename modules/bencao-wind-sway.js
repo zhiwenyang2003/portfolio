@@ -151,9 +151,9 @@ window.mountBencaoWindSway = host => {
       const plantKey=key+'-'+number;
       const stems=stemGeometry[plantKey].map(d=>'<path d="'+d+'"/>').join('');
       const motif=(x,y,s,file,isDetail)=>'<g class="atlas-motif"><g class="atlas-ring-set">'+rings(x,y,s,isDetail)+'</g><image href="'+file+'" x="'+(x-s/2)+'" y="'+(y-s/2)+'" width="'+s+'" height="'+s+'" preserveAspectRatio="xMidYMid meet"/></g>';
-      return '<g data-atlas-plant data-anchor-x="'+bx+'" data-anchor-y="'+by+'" data-crown-x="'+fx+'" data-crown-y="'+fy+'" style="color:'+color+'"><title>'+name+'第'+(i+1)+'株</title><g class="atlas-stems">'+stems+'</g>'+motif(fx,fy,size,base+'-final.png',false)+small.map(([x,y,s],j)=>motif(x,y,s,base+'-'+files[j]+'.png',true)).join('')+'</g>';
+      return '<g data-atlas-plant data-anchor-x="'+bx+'" data-anchor-y="'+by+'" data-crown-x="'+fx+'" data-crown-y="'+fy+'" style="color:'+color+'"><title>'+name+'第'+(i+1)+'株</title><g class="atlas-stems">'+stems+'</g>'+motif(fx,fy,size,base+'-final.webp',false)+small.map(([x,y,s],j)=>motif(x,y,s,base+'-'+files[j]+'.webp',true)).join('')+'</g>';
     })).join('');
-    return '<div class="herbal-atlas" data-herbal-atlas role="img" aria-label="六种草药的交互生长图鉴，移动鼠标使植物随风摆动"><svg class="atlas-artwork" viewBox="0 0 2112 864" aria-hidden="true"><g transform="scale(.99158653846 1)">'+parts+'</g></svg><img class="herbal-atlas-background" src="assets/interactives/bencao/atlas-background.png" alt="" loading="lazy" decoding="async"></div>';
+    return '<div class="herbal-atlas" data-herbal-atlas role="img" aria-label="六种草药的交互生长图鉴，移动鼠标使植物随风摆动"><svg class="atlas-artwork" viewBox="0 0 2112 864" aria-hidden="true"><g transform="scale(.99158653846 1)">'+parts+'</g></svg><img class="herbal-atlas-background" src="assets/interactives/bencao/atlas-background.webp" alt="" loading="lazy" decoding="async"></div>';
   };
 
   host.innerHTML = '<div class="bencao-stage"><div class="bencao-content"><h2 class="bencao-heading">草药生长图鉴</h2>' + atlas() + '</div></div>';

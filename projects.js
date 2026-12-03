@@ -13,15 +13,15 @@ window.SPECIAL_PROJECTS = Object.freeze({
   daliEmbroideryPage: 6,
 });
 
-// 各项目实际页数集中配置；说明图命名为 detail/project-N-page-M.png。
+// 各项目实际页数集中配置；说明图命名为 detail/project-N-page-M.webp。
 window.PROJECT_PAGE_COUNTS = Object.freeze({ 1: 19, 2: 14, 3: 4, 4: 5, 5: 5, 6: 3 });
 
-// 普通页继续使用 detail/project-N-page-M.png；动效页也保留对应纸面说明图。
+// 普通页继续使用 detail/project-N-page-M.webp；动效页也保留对应纸面说明图。
 window.PORTFOLIO_PAGES = Object.fromEntries(
   Array.from({ length: 6 }, (_, index) => {
     const id = index + 1;
     const length = window.PROJECT_PAGE_COUNTS[id];
     return [id, Array.from({ length }, (_, page) =>
-      `assets/images/detail/project-${id}-page-${page + 1}.png`)];
+      `assets/images/detail/project-${id}-page-${page + 1}.webp`)];
   })
 );

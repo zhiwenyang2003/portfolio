@@ -6,13 +6,13 @@ window.mountPotalaInteractiveSim = host => {
   host = instance;
   const folder = 'assets/interactives/potala/';
   const screens = [
-    ['home','首页','01-home.png'],['booking','预约购票','02-booking.png'],
-    ['map','地图全景','03-map-overview.png'],['map-list','全景列表','04-map-list.png'],
-    ['palace','红宫介绍','05-palace-detail.png'],['culture','文创首页','06-culture.png'],
-    ['culture-product','商品详情','06-culture-product.png'],['notice','参观须知','07-visit-notice.png'],
-    ['blessing','云端祈福','08-blessing.png'],['blessing-info','祈福介绍','09-blessing-intro.png'],
-    ['floors','分层地图','10-layer-map.png'],['activities','游玩项目','11-map-activities.png'],
-    ['profile','个人页','12-profile.png']
+    ['home','首页','01-home.webp'],['booking','预约购票','02-booking.webp'],
+    ['map','地图全景','03-map-overview.webp'],['map-list','全景列表','04-map-list.webp'],
+    ['palace','红宫介绍','05-palace-detail.webp'],['culture','文创首页','06-culture.webp'],
+    ['culture-product','商品详情','06-culture-product.webp'],['notice','参观须知','07-visit-notice.webp'],
+    ['blessing','云端祈福','08-blessing.webp'],['blessing-info','祈福介绍','09-blessing-intro.webp'],
+    ['floors','分层地图','10-layer-map.webp'],['activities','游玩项目','11-map-activities.webp'],
+    ['profile','个人页','12-profile.webp']
   ].map(([id,title,file])=>({id,title,file}));
   const byId=Object.fromEntries(screens.map(s=>[s.id,s]));
   // Hit boxes use percentages of the ORIGINAL 1760 × 3824 export.
@@ -44,13 +44,13 @@ window.mountPotalaInteractiveSim = host => {
   const hit=([action,label,x,y,w,h],extra='')=>`<button type="button" class="potala-hotspot" data-action="${action}" aria-label="${esc(label)}" style="${box(x,y,w,h)}" ${extra}></button>`;
   // Reuse original pixels for fixed controls and map labels, without redrawing them.
   const crop=(file,[x,y,w,h])=>`<svg viewBox="${x*17.6} ${y*38.24} ${w*17.6} ${h*38.24}" preserveAspectRatio="none" aria-hidden="true"><image href="${folder+file}" width="1760" height="3824"/></svg>`;
-  const fileFor=()=>current==='floors'?floor===1?'10-layer-map.png':`10-layer-map-0${floor}.png`:current==='blessing'?'iPhone 16 Pro Max - 60.png':byId[current].file;
+  const fileFor=()=>current==='floors'?floor===1?'10-layer-map.webp':`10-layer-map-0${floor}.webp`:current==='blessing'?'iPhone 16 Pro Max - 60.webp':byId[current].file;
   function tell(message){status=message;const n=host.querySelector('.potala-toast');if(n)n.textContent=message;}
   const detailLoading=new Set();
   const loadFloorDetail=n=>{
     if(detailAssets[n]||detailLoading.has(n))return;
     detailLoading.add(n);
-    const file=`10-layer-map-0${n}-detail.jpg`,image=new Image();
+    const file=`10-layer-map-0${n}-detail.webp`,image=new Image();
     image.onload=()=>{detailAssets[n]={url:folder+file,ratio:image.naturalWidth/image.naturalHeight};detailLoading.delete(n);if(current==='floors'&&floor===n)render();};
     image.onerror=()=>detailLoading.delete(n);
     image.src=folder+file;
@@ -69,7 +69,7 @@ window.mountPotalaInteractiveSim = host => {
     {id:'fort',name:'西大堡',x:12,y:13,load:4}
   ];
   const marker=p=>`<button type="button" class="potala-map-marker" data-action="place-${p.id}" aria-label="${p.name}，客流量${p.load}格" style="left:${p.x}%;top:${p.y/0.79}%;"><span class="potala-place-name">${p.name}</span><span class="potala-traffic"><span>人流量</span><span class="potala-traffic-bars">${[1,2,3,4,5].map(n=>`<i class="${n<=p.load?'is-filled':''}"></i>`).join('')}</span></span></button>`;
-  const wheelFiles=['Group 1756.png','Group 1757.png','Group 1758.png'];
+  const wheelFiles=['Group 1756.webp','Group 1757.webp','Group 1758.webp'];
   const wheelMarkup=()=>current==='blessing'?`<div class="potala-wheel-stage" aria-hidden="true">${wheelFiles.map((name,i)=>`<img class="potala-wheel-object" data-wheel-index="${i+1}" src="${folder+encodeURIComponent(name)}" alt="" loading="lazy" decoding="async" draggable="false">`).join('')}</div>`:'';
   function setWheelProgress(progress){
     const stage=host.querySelector('.potala-wheel-stage');if(!stage)return;
@@ -87,11 +87,11 @@ window.mountPotalaInteractiveSim = host => {
     });
   }
   function mapMarkup(file){
-    if(current==='map')return `<div class="potala-map-viewport" data-gesture="map" style="top:10%;height:81.4%"><div class="potala-map-world"><img class="potala-map-art" src="${folder}image%20126.png" alt="布达拉宫完整全景地图" loading="lazy" decoding="async" draggable="false">${mapPlaces.map(marker).join('')}</div></div><div class="potala-map-switch" aria-hidden="true">${crop(file,[38.47,86.4,22.9,2.04])}</div>`;
+    if(current==='map')return `<div class="potala-map-viewport" data-gesture="map" style="top:10%;height:81.4%"><div class="potala-map-world"><img class="potala-map-art" src="${folder}image%20126.webp" alt="布达拉宫完整全景地图" loading="lazy" decoding="async" draggable="false">${mapPlaces.map(marker).join('')}</div></div><div class="potala-map-switch" aria-hidden="true">${crop(file,[38.47,86.4,22.9,2.04])}</div>`;
     if(current==='floors'){
       const height=drawer?68:81.5;
       const art=detailAssets[floor]?`<img class="potala-map-art potala-floor-detail-art" src="${detailAssets[floor].url}" alt="红宫${floor}层高清地图" loading="lazy" decoding="async" draggable="false">`:crop(file,[0,18,100,height]);
-      const panel=`<div class="potala-floor-panel${drawer?' is-open':''}" style="${box(0,drawer?74:82,100,drawer?26:18)}"><img class="potala-drawer-closed" src="${folder}10-layer-map.png" alt="" draggable="false"><img class="potala-drawer-open" src="${folder}10-layer-map-04-alternative.png" alt="楼层信息卡" draggable="false"></div>`;
+      const panel=`<div class="potala-floor-panel${drawer?' is-open':''}" style="${box(0,drawer?74:82,100,drawer?26:18)}"><img class="potala-drawer-closed" src="${folder}10-layer-map.webp" alt="" draggable="false"><img class="potala-drawer-open" src="${folder}10-layer-map-04-alternative.webp" alt="楼层信息卡" draggable="false"></div>`;
       const header=`<div class="potala-floor-header" style="${box(0,0,100,18)}">${crop(file,[0,0,100,18])}</div>`;
       const controls=`<div class="potala-floor-controls"><div class="potala-floor-status">${crop(file,[72,8,24,6])}</div><div class="potala-floor-buttons">${crop(file,[84,15.5,13,15])}</div>${spots.floors.map(s=>hit(s)).join('')}</div>`;
       return `${header}<div class="potala-map-viewport potala-floor-viewport" data-gesture="map" style="top:12%;height:${height}%"><div class="potala-map-world">${art}</div></div>${controls}${panel}<div class="potala-drawer-gesture" data-gesture="drawer" role="button" tabindex="0" aria-label="${drawer?'向下滑动收起信息卡':'向上滑动查看信息卡'}" style="${box(0,drawer?74:82,100,drawer?26:18)}"></div>`;

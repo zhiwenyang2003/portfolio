@@ -177,7 +177,6 @@ function hoverTarget(type, target) {
     : `assets/images/shared/hover-project-${target.dataset.project}.webp`;
   arrow.classList.add('is-loading-label');
   arrow.src = source;
-  arrow.title = `图片文件：${arrow.getAttribute('src')}`;
   const tagLabel = type === 'about' ? '工牌悬停标签' : `项目 ${target.dataset.project} 悬停标签`;
   arrow.dataset.placeholder = tagLabel;
   if (arrow.nextElementSibling?.classList.contains('image-placeholder')) arrow.nextElementSibling.textContent = tagLabel;
@@ -328,7 +327,6 @@ document.querySelectorAll('img.art').forEach(img => {
   const label = document.createElement('span');
   label.className = 'image-placeholder';
   label.textContent = img.dataset.placeholder || '';
-  img.title = `图片文件：${img.getAttribute('src')}`;
   label.setAttribute('aria-hidden', 'true');
   img.insertAdjacentElement('afterend', label);
   function positionLabel() {

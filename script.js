@@ -68,6 +68,7 @@ function renderPage() {
   previousPage.disabled = pageIndex === 0;
   nextPage.disabled = pageIndex === pages.length - 1;
   document.querySelector('#page-status').textContent = `${content.alt}，共 ${pages.length} 页`;
+  document.querySelector('#project-page-count').textContent = `${pageIndex + 1}/${pages.length}`;
 }
 
 async function turnPage(direction) {

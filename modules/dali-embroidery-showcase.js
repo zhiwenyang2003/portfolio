@@ -2,7 +2,7 @@
 // 正常翻页顺序只在这里维护。更换图片时修改 src；调整顺序时移动整条记录。
 const DALI_PAGE_ORDER = Object.freeze(Array.from({ length: 19 }, (_, index) => ({
   id: `dali-page-${index + 1}`,
-  src: `assets/images/dali-embroidery/fullscreen/${index + 1}.webp`,
+  src: `assets/images/dali-embroidery/fullscreen/${index + 1}.webp?v=20261205-new-gallery`,
   pageLabel: `第 ${index + 1} 张`,
 })));
 const DALI_MOTION_TO_PAGE = Object.freeze([1, 2, 4, 5, 7, 8, 9, 10, 12, 14, 16, 17, 19]);

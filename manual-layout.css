@@ -176,6 +176,7 @@ body[data-view="contact"] .contact-detail { opacity:1; visibility:visible; trans
   font-size: clamp(9px, .9vw, 15px);
 }
 .project-detail .page-controls { z-index: 3; }
+.project-page-count { position:absolute; z-index:5; right:13%; bottom:10%; padding:5px 11px; border-radius:999px; background:#4d382dba; color:#fff; font-size:clamp(12px,1.1vw,18px); line-height:1.3; pointer-events:none; }
 .page-button .button-hover-image { opacity: 0; pointer-events: none; }
 .page-button:hover:not(:disabled) .button-hover-image:not(.asset-missing),
 .page-button:focus-visible:not(:disabled) .button-hover-image:not(.asset-missing) { opacity: 1; }

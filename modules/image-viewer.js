@@ -4,7 +4,8 @@
   const closeButton=document.querySelector('#image-viewer-close');
   const count=document.querySelector('#image-viewer-count');
   let images=[],index=0,lastTurn=0;
-  const show=()=>{const page=images[index];root.removeAttribute('data-orientation');art.src=typeof page==='string'?page:page.src;art.alt=page.pageLabel||`第 ${index+1} 张，共 ${images.length} 张`;count.textContent=`${index+1}/${images.length}`;};
+  const source=page=>typeof page==='string'?page:page?.src;
+  const show=()=>{const page=images[index];root.removeAttribute('data-orientation');art.src=source(page);art.alt=page.pageLabel||`第 ${index+1} 张，共 ${images.length} 张`;count.textContent=`${index+1}/${images.length}`;[images[index-1],images[index+1]].forEach(page=>window.prefetchPortfolioImage?.(source(page)));};
   art.addEventListener('load',()=>{root.dataset.orientation=art.naturalWidth>=art.naturalHeight?'landscape':'portrait';});
   const close=()=>{root.hidden=true;root.removeAttribute('data-kind');art.removeAttribute('src');images=[];};
   const turn=direction=>{const now=performance.now();if(now-lastTurn<380)return;lastTurn=now;index=Math.max(0,Math.min(images.length-1,index+direction));show();};

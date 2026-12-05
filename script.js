@@ -60,6 +60,7 @@ function renderPage() {
     content.classList.remove('is-image-loading');
   };
   image.src = source;
+  [pages[pageIndex - 1], pages[pageIndex + 1]].forEach(window.prefetchPortfolioImage);
   content.alt = `项目 ${id} 第 ${pageIndex + 1} 页说明图`;
   content.dataset.placeholder = content.alt;
   const placeholder = content.nextElementSibling;
@@ -317,7 +318,7 @@ function updateNav() {
   const activeRow = nav.querySelector(`.nav-row[data-nav="${active}"]`);
   if (activeRow) nav.style.setProperty('--active-y', `${activeRow.offsetTop + activeRow.offsetHeight / 2}px`);
 }
-document.querySelectorAll('.nav-row').forEach(row => row.addEventListener('click', () => {
+document.querySelectorAll('.nav-row[data-nav]').forEach(row => row.addEventListener('click', () => {
   const target = row.dataset.nav;
   if (target === 'home') { setView('board'); return; }
   if (target === 'resume') { setView('resume'); return; }
@@ -325,6 +326,14 @@ document.querySelectorAll('.nav-row').forEach(row => row.addEventListener('click
   pageIndex = 0;
   renderPage();
   setView('project');
+}));
+const navInfoButtons = [...document.querySelectorAll('[data-nav-info]')];
+navInfoButtons.forEach(button => button.addEventListener('click', async event => {
+  event.stopPropagation();
+  if (view !== 'board') await setView('board');
+  if (button.dataset.navInfo === 'hobbies') window.openKeychainGroup('beads');
+  if (button.dataset.navInfo === 'contact') contactTrigger.click();
+  if (button.dataset.navInfo === 'about') document.querySelector('#qa-trigger').click();
 }));
 updateNav();
 window.addEventListener('resize', updateNav);

@@ -104,6 +104,9 @@
 .nav-row-project-5 { --row-offset: 25%; }
 .nav-row-project-6 { --row-offset: 30%; }
 .nav-row-resume { --row-offset: 35%; }
+.nav-row-hobbies { --row-offset: 40%; }
+.nav-row-contact { --row-offset: 45%; }
+.nav-row-about { --row-offset: 50%; }
 .nav-current-dot {
   position: absolute; z-index: 2;
   left: var(--dot-x, var(--nav-dot-left));
@@ -129,6 +132,25 @@
 .back-nav { transform: translateX(-73%) rotate(5deg) scale(.95); transform-origin: left center; }
 .back-nav:hover, .back-nav:focus-within { transform: translateX(4%) rotate(5deg) scale(.95); }
 .back-nav > .art { transform: none; }
+
+/* 导航标签与导航图同属 .back-nav，随整组展开。以下变量可单独微调。 */
+.back-nav {
+  --nav-label-width: 15%;
+  --nav-label-right: 10%;
+  --nav-label-top: -5%;
+  --nav-label-angle: -3deg;
+}
+.back-nav > .nav-sticker {
+  position: absolute; z-index: 3;
+  right: var(--nav-label-right); top: var(--nav-label-top);
+  width: var(--nav-label-width); height: auto;
+  transform: rotate(var(--nav-label-angle));
+  transform-origin: center;
+  filter: drop-shadow(2px 5px 5px rgba(35, 26, 38, .35));
+  pointer-events: none;
+}
+.nav-row[data-nav-info]:hover,
+.nav-row[data-nav-info]:focus-visible { background: rgba(95, 79, 156, .17); }
 
 /* 右下角联系方式图标：为挂链腾出空间；left 越小越靠左。 */
 .chat-icon { left: 74%; }

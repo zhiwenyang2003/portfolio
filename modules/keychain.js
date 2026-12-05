@@ -170,6 +170,10 @@ const KEYCHAIN_CONFIG = {
       sync();
     }
   };
+  // 侧边导航只增加一个入口，继续使用原挂链的卡片和开合逻辑。
+  window.openKeychainGroup = group => {
+    if (document.body.dataset.view === 'board' && config.groups[group]) toggle(group);
+  };
 
   hits.forEach(hit => {
     hit.addEventListener('pointerenter', () => { hoveredGroup = hit.dataset.group; sync(); });

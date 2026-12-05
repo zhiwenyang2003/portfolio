@@ -95,6 +95,11 @@ async function turnPage(direction) {
 }
 previousPage.addEventListener('click', () => turnPage(-1));
 nextPage.addEventListener('click', () => turnPage(1));
+content.addEventListener('click', event => {
+  event.stopPropagation();
+  if (view === 'project' && !window.popoutStage.isOpen)
+    window.imageViewer.open(window.PORTFOLIO_PAGES[detail.dataset.project], pageIndex, 'project');
+});
 stage.addEventListener('click', event => {
   if (!['project', 'resume', 'qa', 'contact'].includes(view) || window.popoutStage.isOpen) return;
   if (event.target.closest('#site-nav, .page-controls, .special-reopen')) return;
@@ -207,6 +212,7 @@ function pressAndOpen(target, next, projectNumber) {
 
 document.querySelector('#enter-board').addEventListener('click', enterBoard);
 window.addEventListener('wheel', event => {
+  if (window.imageViewer.isOpen) { event.preventDefault(); return; }
   if (view === 'contact') { event.preventDefault(); return; }
   if (view === 'qa') {
     event.preventDefault();
@@ -249,6 +255,7 @@ window.addEventListener('touchend', event => {
   touchStartY = null;
 }, { passive: true });
 window.addEventListener('keydown', event => {
+  if (window.imageViewer.isOpen) return;
   if (window.popoutStage.isOpen) {
     if (event.key === 'Escape') { event.preventDefault(); window.popoutStage.close(); return; }
     if (['ArrowDown', 'PageDown', 'ArrowUp', 'PageUp'].includes(event.key)) {

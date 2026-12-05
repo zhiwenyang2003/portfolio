@@ -4,7 +4,7 @@
 .dali-showcase { position: absolute; inset: 0; overflow: hidden; isolation: isolate; touch-action: none; cursor: grab; }
 .dali-showcase.is-dragging { cursor: grabbing; }
 .dali-motion-field { position: absolute; inset: 0; pointer-events: none; }
-.dali-artwork { position: absolute; left: 0; top: 0; display: block; height: auto; max-width: none; object-fit: contain; user-select: none; will-change: transform; visibility: hidden; filter: drop-shadow(0 14px 20px #16242334); }
+.dali-artwork { position: absolute; left: 0; top: 0; display: block; height: auto; max-width: none; object-fit: contain; user-select: none; will-change: transform; visibility: hidden; filter: drop-shadow(0 14px 20px #16242334); pointer-events: auto; }
 .dali-fixed-title { position: absolute; z-index: 20; left: 50%; top: 50%; width: min(82vw, 850px); transform: translate(-50%,-50%); text-align: center; pointer-events: none; color: #fff; mix-blend-mode: difference; }
 .dali-fixed-title h2 { margin: .08em 0; font: 400 clamp(37.33px, 6vw, 98.67px)/1.12 "FZNiNanSongS Local","FZNiNanSongS","Songti SC",serif; letter-spacing: .12em; -webkit-text-stroke: 4px currentColor; paint-order: stroke fill; }
 .dali-kicker { margin: 0; font: 400 clamp(11.33px, 1.333vw, 21.33px)/1.4 "Abigail Local","Abigail",serif; letter-spacing: .08em; }

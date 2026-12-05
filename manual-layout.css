@@ -126,8 +126,8 @@
   pointer-events: none;
 }
 /* 图片、热点和圆点一起倾斜，保证点击位置始终与图片上的行对齐。 */
-.back-nav { transform: translateX(-80%) rotate(5deg) scale(.95); transform-origin: left center; }
-.back-nav:hover, .back-nav:focus-within { transform: translateX(-3%) rotate(5deg) scale(.95); }
+.back-nav { transform: translateX(-73%) rotate(5deg) scale(.95); transform-origin: left center; }
+.back-nav:hover, .back-nav:focus-within { transform: translateX(4%) rotate(5deg) scale(.95); }
 .back-nav > .art { transform: none; }
 
 /* 右下角联系方式图标：为挂链腾出空间；left 越小越靠左。 */

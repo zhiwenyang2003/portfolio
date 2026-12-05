@@ -86,7 +86,8 @@ const KEYCHAIN_CONFIG = {
       cutout.setAttribute('aria-hidden', 'true');
       Object.assign(cutout.style, { left: layer.left, top: layer.top, width: layer.width, transformOrigin: layer.origin });
       cutout.addEventListener('load', () => { cutout.classList.add('is-loaded'); piece.hidden = true; });
-      cutout.src = layer.image;
+      // Set useCutout: true after the matching transparent WebP has been supplied.
+      if (layer.useCutout) cutout.src = layer.image;
       picture.append(cutout);
 
       const hit = document.createElement('button');

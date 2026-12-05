@@ -1,20 +1,26 @@
 // 大荔刺绣：所有可调参数集中在这里。图片按原始比例完整显示，不裁边、不拉伸。
+// 正常翻页顺序只在这里维护。更换图片时修改 src；调整顺序时移动整条记录。
+const DALI_PAGE_ORDER = Object.freeze(Array.from({ length: 13 }, (_, index) => ({
+  id: `dali-${index + 1}`,
+  src: `assets/images/dali-embroidery/${index + 1}.webp`,
+  pageLabel: `第 ${index + 1} 张`,
+})));
 const DALI_SHOWCASE = Object.freeze({
   images: [
     // size 是相对视口宽度；depth 控制轻微的鼠标视差。
-    { file: '1.webp',  size: .25, depth: .72, ratio: 1500 / 1650 },
-    { file: '2.webp',  size: .23, depth: 1.18, ratio: 1500 / 1650 },
-    { file: '3.webp',  size: .31, depth: .88, ratio: 2250 / 750 },
-    { file: '4.webp',  size: .28, depth: .72, ratio: 1512 / 972 },
-    { file: '5.webp',  size: .34, depth: 1.08, ratio: 2076 / 750 },
-    { file: '6.webp',  size: .29, depth: .82, ratio: 1500 / 750 },
-    { file: '7.webp',  size: .36, depth: 1.32, ratio: 2250 / 750 },
-    { file: '8.webp',  size: .23, depth: 1.25, ratio: 1500 / 1650 },
-    { file: '9.webp',  size: .28, depth: .76, ratio: 1512 / 972 },
-    { file: '10.webp', size: .24, depth: 1.12, ratio: 1500 / 1650 },
-    { file: '11.webp', size: .28, depth: .70, ratio: 2250 / 750 },
-    { file: '12.webp', size: .27, depth: 1.35, ratio: 1512 / 972 },
-    { file: '13.webp', size: .29, depth: .95, ratio: 1500 / 750 },
+    { id: 'dali-1',  size: .25, depth: .72, ratio: 1500 / 1650 },
+    { id: 'dali-2',  size: .23, depth: 1.18, ratio: 1500 / 1650 },
+    { id: 'dali-3',  size: .31, depth: .88, ratio: 2250 / 750 },
+    { id: 'dali-4',  size: .28, depth: .72, ratio: 1512 / 972 },
+    { id: 'dali-5',  size: .34, depth: 1.08, ratio: 2076 / 750 },
+    { id: 'dali-6',  size: .29, depth: .82, ratio: 1500 / 750 },
+    { id: 'dali-7',  size: .36, depth: 1.32, ratio: 2250 / 750 },
+    { id: 'dali-8',  size: .23, depth: 1.25, ratio: 1500 / 1650 },
+    { id: 'dali-9',  size: .28, depth: .76, ratio: 1512 / 972 },
+    { id: 'dali-10', size: .24, depth: 1.12, ratio: 1500 / 1650 },
+    { id: 'dali-11', size: .28, depth: .70, ratio: 2250 / 750 },
+    { id: 'dali-12', size: .27, depth: 1.35, ratio: 1512 / 972 },
+    { id: 'dali-13', size: .29, depth: .95, ratio: 1500 / 750 },
   ],
   imageScale: .8,       // 所有图片统一等比缩放；1 为上一版大小
   // 与 images 一一对应。x 相对视口宽，y 相对视口高；y > 1 表示下一个画面。
@@ -65,12 +71,13 @@ function mountDaliEmbroideryShowcase(host) {
   const signal = abort.signal;
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const items = [];
+  let pressedArtwork = null, pressX = 0, pressY = 0, moved = false;
   // 3×3 个相同单元围住视口；相机偏移按单元宽高取模后重复，无边界死角。
   for (let ty = -1; ty <= 1; ty++) for (let tx = -1; tx <= 1; tx++) {
     cfg.images.forEach((asset, index) => {
       const image = document.createElement('img');
       image.className = 'dali-artwork';
-      image.src = `assets/images/dali-embroidery/${asset.file}`;
+      image.src = DALI_PAGE_ORDER.find(page => page.id === asset.id).src;
       image.alt = '';
       image.draggable = false;
       image.decoding = 'async';
@@ -168,6 +175,8 @@ function mountDaliEmbroideryShowcase(host) {
 
   root.addEventListener('pointerdown', event => {
     if (event.button !== 0 || event.target.closest('button')) return;
+    pressedArtwork = event.target.closest('.dali-artwork');
+    pressX = event.clientX; pressY = event.clientY; moved = false;
     state.dragging = true;
     state.vx = state.vy = 0;
     state.lastX = event.clientX;
@@ -177,6 +186,7 @@ function mountDaliEmbroideryShowcase(host) {
     root.classList.add('is-dragging');
   }, { signal });
   root.addEventListener('pointermove', event => {
+    if (state.dragging && Math.hypot(event.clientX-pressX,event.clientY-pressY)>7) moved=true;
     const bounds = root.getBoundingClientRect();
     state.pointerX = clamp((event.clientX - bounds.left) / bounds.width * 2 - 1, 1);
     state.pointerY = clamp((event.clientY - bounds.top) / bounds.height * 2 - 1, 1);
@@ -199,7 +209,16 @@ function mountDaliEmbroideryShowcase(host) {
     root.classList.remove('is-dragging');
     wake();
   };
-  root.addEventListener('pointerup', endDrag, { signal });
+  root.addEventListener('pointerup', event => {
+    const selected = pressedArtwork;
+    const dragged = moved || Math.hypot(event.clientX-pressX,event.clientY-pressY)>7;
+    endDrag(); pressedArtwork = null;
+    if (selected && !dragged) {
+      const id = items.find(item => item.image === selected)?.asset.id;
+      const pageIndex = DALI_PAGE_ORDER.findIndex(page => page.id === id);
+      if (pageIndex >= 0) window.imageViewer.open(DALI_PAGE_ORDER, pageIndex, 'dali');
+    }
+  }, { signal });
   root.addEventListener('pointercancel', endDrag, { signal });
   window.addEventListener('resize', measure, { signal });
   measure();

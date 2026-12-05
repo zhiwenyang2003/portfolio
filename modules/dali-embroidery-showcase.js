@@ -1,10 +1,11 @@
 // 大荔刺绣：所有可调参数集中在这里。图片按原始比例完整显示，不裁边、不拉伸。
 // 正常翻页顺序只在这里维护。更换图片时修改 src；调整顺序时移动整条记录。
-const DALI_PAGE_ORDER = Object.freeze(Array.from({ length: 13 }, (_, index) => ({
-  id: `dali-${index + 1}`,
-  src: `assets/images/dali-embroidery/${index + 1}.webp`,
+const DALI_PAGE_ORDER = Object.freeze(Array.from({ length: 19 }, (_, index) => ({
+  id: `dali-page-${index + 1}`,
+  src: `assets/images/dali-embroidery/fullscreen/${index + 1}.webp`,
   pageLabel: `第 ${index + 1} 张`,
 })));
+const DALI_MOTION_TO_PAGE = Object.freeze([1, 2, 4, 5, 7, 8, 9, 10, 12, 14, 16, 17, 19]);
 const DALI_SHOWCASE = Object.freeze({
   images: [
     // size 是相对视口宽度；depth 控制轻微的鼠标视差。
@@ -77,7 +78,7 @@ function mountDaliEmbroideryShowcase(host) {
     cfg.images.forEach((asset, index) => {
       const image = document.createElement('img');
       image.className = 'dali-artwork';
-      image.src = DALI_PAGE_ORDER.find(page => page.id === asset.id).src;
+      image.src = `assets/images/dali-embroidery/${index + 1}.webp`;
       image.alt = '';
       image.draggable = false;
       image.decoding = 'async';
@@ -215,7 +216,8 @@ function mountDaliEmbroideryShowcase(host) {
     endDrag(); pressedArtwork = null;
     if (selected && !dragged) {
       const id = items.find(item => item.image === selected)?.asset.id;
-      const pageIndex = DALI_PAGE_ORDER.findIndex(page => page.id === id);
+      const motionIndex = cfg.images.findIndex(asset => asset.id === id);
+      const pageIndex = DALI_MOTION_TO_PAGE[motionIndex] - 1;
       if (pageIndex >= 0) window.imageViewer.open(DALI_PAGE_ORDER, pageIndex, 'dali');
     }
   }, { signal });

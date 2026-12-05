@@ -24,6 +24,7 @@ class PopOutFullscreenStage {
     this.cleanup = null;
     this.busy = false;
     this.onTurn = null;
+    this.onClose = null;
     this.lastFocus = null;
     this.root.querySelector('#popout-close').addEventListener('click', () => this.close());
     this.root.querySelector('#popout-previous').addEventListener('click', () => this.onTurn?.(-1));
@@ -81,6 +82,7 @@ class PopOutFullscreenStage {
     this.root.hidden = true;
     this.activeKey = null;
     this.busy = false;
+    this.onClose?.();
     this.lastFocus?.focus?.({ preventScroll: true });
   }
 }

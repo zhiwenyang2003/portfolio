@@ -40,7 +40,29 @@ function openCurrentSpecial() {
   if (view === 'project' && key) window.popoutStage.open(key, pageFrame.getBoundingClientRect());
 }
 specialReopen.addEventListener('click', openCurrentSpecial);
-window.popoutStage.onTurn = direction => turnPage(direction);
+let viewerSpecialOpen = false;
+window.imageViewer.onPageChange = (index, kind) => {
+  if (kind !== 'project' || view !== 'project') return;
+  pageIndex = index;
+  renderPage();
+  const key = currentSpecialKey();
+  if (!key || viewerSpecialOpen) return;
+  viewerSpecialOpen = true;
+  const origin = document.querySelector('#image-viewer-art').getBoundingClientRect();
+  window.popoutStage.open(key, origin);
+  window.imageViewer.suspend();
+};
+window.popoutStage.onClose = () => {
+  if (!viewerSpecialOpen) return;
+  viewerSpecialOpen = false;
+  window.imageViewer.resume();
+};
+window.popoutStage.onTurn = async direction => {
+  if (viewerSpecialOpen) {
+    await window.popoutStage.close();
+    window.imageViewer.turn(direction);
+  } else turnPage(direction);
+};
 
 function renderPage() {
   const id = detail.dataset.project || '1';

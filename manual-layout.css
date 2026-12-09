@@ -209,11 +209,16 @@ body[data-view="contact"] .contact-detail { opacity:1; visibility:visible; trans
 .project-detail .project-paper, .project-paper + .image-placeholder { z-index: 0; }
 .project-detail .project-page { z-index: 1; }
 .project-detail .clipboard-clip {
-  left: 4.5%; top: 30%; width: 20%; height: 35%;
+  left: 0%; top: 30%; width: 20%; height: 35%;
   object-fit: contain; z-index: 4; pointer-events: none;
   filter: drop-shadow(3px 5px 5px rgba(25, 18, 12, .42));
   transform: scale(1.1);
 }
+/* 项目说明页：整个详情层高于导航栏，夹子才能真正盖在导航图上。
+   详情透明区域不挡住导航点击；说明图和翻页按钮仍可交互。 */
+body[data-view="project"] .back-nav { z-index: 5; }
+body[data-view="project"] .project-detail { z-index: 6; pointer-events: none; }
+body[data-view="project"] .project-detail :is(.project-page, .page-controls) { pointer-events: auto; }
 .clipboard-clip + .image-placeholder {
   z-index: 4; border: 1px dashed #696d70;
   background: #dce0e3d9; color: #30373b;

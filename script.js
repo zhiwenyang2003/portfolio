@@ -17,6 +17,7 @@ const hoverImageCache = new Map(hoverImages.map(file => {
   return [src, image];
 }));
 let view = 'intro';
+let boardEntranceTimer;
 let hovered = null;
 let touchStartY = null;
 let lastNavigation = 0;
@@ -133,6 +134,7 @@ stage.addEventListener('click', event => {
 // 简历中的兴趣卡片和 Q&A 等交互内容应阻止点击事件冒泡，空白处点击则返回画板。
 
 async function setView(next) {
+  const previousView = view;
   clearTimeout(specialTimer);
   if (next !== 'project' && window.popoutStage.isOpen) await window.popoutStage.close(pageFrame.getBoundingClientRect());
   clearTimeout(pageTimer);
@@ -142,15 +144,40 @@ async function setView(next) {
   view = next;
   lastNavigation = performance.now();
   body.dataset.view = next;
+  clearTimeout(boardEntranceTimer);
+  board.classList.remove('just-entered');
+  if (next === 'board' && previousView === 'intro') {
+    board.classList.add('just-entered');
+    boardEntranceTimer = setTimeout(() => board.classList.remove('just-entered'), 4700);
+  }
   updateNav();
   resume.setAttribute('aria-hidden', String(next !== 'resume'));
   detail.setAttribute('aria-hidden', String(next !== 'project'));
   qaDetail.setAttribute('aria-hidden', String(next !== 'qa'));
   document.querySelector('#contact-detail').setAttribute('aria-hidden', String(next !== 'contact'));
+  if (next === 'contact') requestAnimationFrame(positionContactCard);
   if (next === 'board') clearHover();
 }
 window.setPortfolioView = setView;
 const contactTrigger = document.querySelector('#contact-trigger');
+const contactCard = document.querySelector('.contact-card');
+// 尖角落在气泡图标附近；移动图标后卡片会自动重新定位。
+const CONTACT_CARD_ANCHOR = { tipX: .82, tipY: .96, offsetX: 0, offsetY: 0 };
+function positionContactCard() {
+  const icon = contactTrigger.getBoundingClientRect();
+  const boardRect = stage.getBoundingClientRect();
+  const width = contactCard.getBoundingClientRect().width;
+  const image = contactCard.querySelector('img');
+  const height = contactCard.getBoundingClientRect().height ||
+    (image.naturalWidth ? width * image.naturalHeight / image.naturalWidth : width * .5);
+  const x = icon.left - boardRect.left + icon.width / 2 - width * CONTACT_CARD_ANCHOR.tipX + CONTACT_CARD_ANCHOR.offsetX;
+  const y = icon.top - boardRect.top - height * CONTACT_CARD_ANCHOR.tipY + CONTACT_CARD_ANCHOR.offsetY;
+  contactCard.style.left = `${Math.max(8, Math.min(x, stage.clientWidth - width - 8))}px`;
+  contactCard.style.top = `${Math.max(8, Math.min(y, stage.clientHeight - height - 8))}px`;
+  window.dispatchEvent(new Event('image-layout'));
+}
+window.addEventListener('resize', positionContactCard);
+contactCard.querySelector('img').addEventListener('load', positionContactCard);
 function focusContact() {
   if (view !== 'board') return;
   clearHover();
@@ -167,6 +194,7 @@ document.querySelector('#contact-trigger').addEventListener('click', event => {
   event.stopPropagation();
   if (view === 'board') setView('contact');
 });
+// 侧边导航也走 setView('contact')，因此由视图切换统一更新位置。
 document.querySelector('.contact-card').addEventListener('click', event => event.stopPropagation());
 
 function positionArrow() {

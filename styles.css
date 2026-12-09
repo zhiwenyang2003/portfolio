@@ -217,7 +217,7 @@ body[data-view="resume"] .badge-button, body[data-view="project"] .badge-button,
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
 /* Hover retains the original artwork; only the rest of the board is dimmed. */
-.shade { background: rgba(31, 28, 31, .48); }
+.shade { background: rgba(31, 28, 31, .55); }
 .project.is-hovered .card-normal, .project.is-hovered .number-normal,
 .project.is-hovered .card-normal + .image-placeholder,
 .project.is-hovered .number-normal + .image-placeholder { opacity: 1; }

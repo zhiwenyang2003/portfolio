@@ -6,12 +6,12 @@
 
 /* 一、下滑后的主画板：left/top 相对于整个页面，定位图片框左上角。 */
 .badge-button { left: 2.5%; top: -1%; width: 20%; }
-.project-1 { left: 22%; top: 9%; width: 20%; }
-.project-2 { left: 44%; top: 17.5%; width: 24%; }
+.project-1 { left: 22%; top: 9%; width: 23%; }
+.project-2 { left: 44%; top: 17.5%; width: 25%; }
 .project-3 { left: 68%; top: 0%; width: 24%; }
-.project-4 { left: 21%; top: 45%; width: 22%; }
-.project-5 { left: 43%; top: 55%; width: 25%; }
-.project-6 { left: 70%; top: 26%; width: 19%; }
+.project-4 { left: 21%; top: 45%; width: 18%; }
+.project-5 { left: 43%; top: 55%; width: 21%; }
+.project-6 { left: 68%; top: 26%; width: 22.5%; }
 
 /* 主画板图片框的宽高比例（宽 / 高）。只有新图的画布比例与旧图不同时才改。
    例如项目 1 的原图若是 1600×1000，改成 aspect-ratio: 1600 / 1000。
@@ -33,7 +33,7 @@
 .project-3 .number-normal { left: -8%; top: 15%; width: 5.5vw; }
 .project-4 .number-normal { left: 85%; top: 55%; width: 5.5vw; }
 .project-5 .number-normal { left: 15%; top: 10%; width: 4.7vw; }
-.project-6 .number-normal { left: 44%; top: 73%; width: 5.2vw; }
+.project-6 .number-normal { left: 10%; top: 10%; width: 5.2vw; }
 
 /* 三、悬停标签：每个目标可以单独调整。
    --label-width：标签占整个页面的宽度。
@@ -161,13 +161,13 @@
 body:not([data-view="board"]) .chat-icon { pointer-events:none; }
 body[data-view="contact"] .shade { opacity:1; }
 body[data-view="contact"] .contact-detail { opacity:1; visibility:visible; transform:none; pointer-events:auto; }
-/* 联系卡片：只改 width 等比缩放；left/top 控制位置。 */
+/* 联系卡片：只改 width 等比缩放；位置由 script.js 的 positionContactCard 跟随气泡计算。 */
 .contact-card { position:absolute; left:60%; top:58%; width:20%; }
 .contact-detail .contact-card > .art { position:relative; width:100%; height:auto; }
 .contact-card > .image-placeholder { min-height:140px; background:#f4f2f8; }
 
 /* 七、主画板的八组装饰：按参考草图放置，left/top/width 可独立微调。 */
-.board-decor { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
+.board-decor { position: absolute; inset: 0; z-index: auto; pointer-events: none; }
 .board-decoration { position: absolute; }
 .board-decoration > .art { width: 100%; height: 100%; object-fit: contain; }
 .board-decoration > .image-placeholder {
@@ -178,8 +178,10 @@ body[data-view="contact"] .contact-detail { opacity:1; visibility:visible; trans
 .decor-voyage { left: 36%; top: 0%; width: 10%; aspect-ratio: 1.25; }
 .decor-coffee-camera { left: 47%; top: 0%; width: 15%; aspect-ratio: 2.2; }
 .decor-travel { left: 90%; top: 21%; width: 13%; aspect-ratio: 1.1; }
-.decor-books { left: 69%; top: 26%; width: 9%; aspect-ratio: 1.1; }
-.decor-stamp { left: 38%; top: 40%; width: 6%; aspect-ratio: 1; }
+/* 书本贴纸：与项目 6 联动；悬停其他目标时留在遮罩下方。 */
+.decor-books { left: 76%; top: 67%; width: 7%; aspect-ratio: 1.1; z-index: 1; }
+.board:has(.project-6.is-hovered) .decor-books { z-index: 4; }
+.decor-stamp { left: 43%; top: 40%; width: 6%; aspect-ratio: 1; }
 .decor-blue-tape { left: 17%; top: 43%; width: 10%; aspect-ratio: 1.9; }
 .decor-silver-tape { left: 65%; top: 60%; width: 10%; aspect-ratio: 2; }
 .decor-adventure { left: 25%; top: 65%; width: 18%; aspect-ratio: .78; }
@@ -188,9 +190,10 @@ body[data-view="contact"] .contact-detail { opacity:1; visibility:visible; trans
 .project-detail .project-paper, .project-paper + .image-placeholder { z-index: 0; }
 .project-detail .project-page { z-index: 1; }
 .project-detail .clipboard-clip {
-  left: 6.5%; top: 30%; width: 20%; height: 35%;
+  left: 4.5%; top: 30%; width: 20%; height: 35%;
   object-fit: contain; z-index: 4; pointer-events: none;
   filter: drop-shadow(3px 5px 5px rgba(25, 18, 12, .42));
+  transform: scale(1.1);
 }
 .clipboard-clip + .image-placeholder {
   z-index: 4; border: 1px dashed #696d70;
@@ -198,6 +201,48 @@ body[data-view="contact"] .contact-detail { opacity:1; visibility:visible; trans
   font-size: clamp(9px, .9vw, 15px);
 }
 .project-detail .page-controls { z-index: 3; }
+.project-detail .project-paper { transform: scale(1.1); }
+.project-detail .project-page { transform: scale(1.144); }
+.project-detail .project-page.page-leaving { transform: translateY(var(--page-shift)) scale(1.144); }
+.project-detail .project-page.page-entering { animation: detail-page-arrive 260ms cubic-bezier(.22,1,.36,1) both; }
+@keyframes detail-page-arrive {
+  from { opacity: 0; transform: translateY(var(--page-enter)) scale(1.144); }
+  to { opacity: 1; transform: scale(1.144); }
+}
+.project-detail .page-controls { left: 90%; }
+.project-detail .project-page-count { right: 9%; bottom: 6%; }
+/* 项目详情背景遮罩：最后一个数字 .64 越大越暗。 */
+body[data-view="project"] .shade { background: rgba(20, 16, 18, .64); }
+
+/* 项目卡片阴影：只改 --card-shadow-opacity，.25 = 25%。
+   近处轮廓与远处柔和投影叠加，透明底卡片在毛毡上更容易看见。 */
+.project { --card-shadow-opacity: .25; }
+.project .card-normal {
+  filter:
+    drop-shadow(0 7px 4px rgb(31 22 20 / var(--card-shadow-opacity)))
+    drop-shadow(0 18px 16px rgb(31 22 20 / var(--card-shadow-opacity)));
+}
+
+/* 每次从开场下滑进入画板，工牌围绕顶部短暂摆动，数字依次发光。 */
+.board.just-entered .badge-button { animation: badge-settle 1575ms ease-out both; }
+@keyframes badge-settle {
+  0%, 100% { transform: rotate(0deg); }
+  16% { transform: rotate(-4deg); }
+  37% { transform: rotate(2.8deg); }
+  59% { transform: rotate(-1.5deg); }
+  78% { transform: rotate(.6deg); }
+}
+.board.just-entered .project .number-normal { animation: number-glow 480ms ease-in-out both; }
+.board.just-entered .project-1 .number-normal { animation-delay: 1625ms; }
+.board.just-entered .project-2 .number-normal { animation-delay: 2125ms; }
+.board.just-entered .project-3 .number-normal { animation-delay: 2625ms; }
+.board.just-entered .project-4 .number-normal { animation-delay: 3125ms; }
+.board.just-entered .project-5 .number-normal { animation-delay: 3625ms; }
+.board.just-entered .project-6 .number-normal { animation-delay: 4125ms; }
+@keyframes number-glow {
+  0%, 100% { filter: drop-shadow(0 0 0 transparent); }
+  50% { filter: drop-shadow(0 0 14px #fff) drop-shadow(0 0 32px #ffe96c) drop-shadow(0 0 42px #ffdf59); }
+}
 .project-page-count { position:absolute; z-index:5; right:13%; bottom:10%; padding:5px 11px; border-radius:999px; background:#4d382dba; color:#fff; font-size:clamp(12px,1.1vw,18px); line-height:1.3; pointer-events:none; }
 .page-button .button-hover-image { opacity: 0; pointer-events: none; }
 .page-button:hover:not(:disabled) .button-hover-image:not(.asset-missing),

@@ -223,7 +223,7 @@ body[data-view="project"] .shade { background: rgba(20, 16, 18, .64); }
     drop-shadow(0 18px 16px rgb(31 22 20 / var(--card-shadow-opacity)));
 }
 
-/* 每次从开场下滑进入画板，工牌围绕顶部短暂摆动，数字依次发光。 */
+/* 每次从开场下滑进入画板，工牌围绕顶部短暂摆动，整张项目卡片依次发光。 */
 .board.just-entered .badge-button { animation: badge-settle 1575ms ease-out both; }
 @keyframes badge-settle {
   0%, 100% { transform: rotate(0deg); }
@@ -232,16 +232,16 @@ body[data-view="project"] .shade { background: rgba(20, 16, 18, .64); }
   59% { transform: rotate(-1.5deg); }
   78% { transform: rotate(.6deg); }
 }
-.board.just-entered .project .number-normal { animation: number-glow 480ms ease-in-out both; }
-.board.just-entered .project-1 .number-normal { animation-delay: 1625ms; }
-.board.just-entered .project-2 .number-normal { animation-delay: 2125ms; }
-.board.just-entered .project-3 .number-normal { animation-delay: 2625ms; }
-.board.just-entered .project-4 .number-normal { animation-delay: 3125ms; }
-.board.just-entered .project-5 .number-normal { animation-delay: 3625ms; }
-.board.just-entered .project-6 .number-normal { animation-delay: 4125ms; }
-@keyframes number-glow {
-  0%, 100% { filter: drop-shadow(0 0 0 transparent); }
-  50% { filter: drop-shadow(0 0 14px #fff) drop-shadow(0 0 32px #ffe96c) drop-shadow(0 0 42px #ffdf59); }
+.board.just-entered .project .card-normal { animation: card-glow 480ms ease-in-out both; }
+.board.just-entered .project-1 .card-normal { animation-delay: 1625ms; }
+.board.just-entered .project-2 .card-normal { animation-delay: 2125ms; }
+.board.just-entered .project-3 .card-normal { animation-delay: 2625ms; }
+.board.just-entered .project-4 .card-normal { animation-delay: 3125ms; }
+.board.just-entered .project-5 .card-normal { animation-delay: 3625ms; }
+.board.just-entered .project-6 .card-normal { animation-delay: 4125ms; }
+@keyframes card-glow {
+  0%, 100% { filter: drop-shadow(0 7px 4px rgb(31 22 20 / var(--card-shadow-opacity))) drop-shadow(0 18px 16px rgb(31 22 20 / var(--card-shadow-opacity))); }
+  50% { filter: drop-shadow(0 7px 4px rgb(31 22 20 / var(--card-shadow-opacity))) drop-shadow(0 18px 16px rgb(31 22 20 / var(--card-shadow-opacity))) drop-shadow(0 0 13px #fff7d7) drop-shadow(0 0 26px #ffd86c); }
 }
 .project-page-count { position:absolute; z-index:5; right:13%; bottom:10%; padding:5px 11px; border-radius:999px; background:#4d382dba; color:#fff; font-size:clamp(12px,1.1vw,18px); line-height:1.3; pointer-events:none; }
 .page-button .button-hover-image { opacity: 0; pointer-events: none; }

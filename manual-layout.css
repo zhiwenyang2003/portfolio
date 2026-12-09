@@ -4,14 +4,17 @@
    1vw = 浏览器页面宽度的 1%，1vh = 页面高度的 1%。
 */
 
-/* 一、下滑后的主画板：left/top 相对于整个页面，定位图片框左上角。 */
+/* 一、下滑后的主画板：left/top 定位置，width 等比缩放，--card-angle 调旋转角度。 */
 .badge-button { left: 2.5%; top: -1%; width: 20%; }
-.project-1 { left: 22%; top: 9%; width: 23%; }
-.project-2 { left: 44%; top: 17.5%; width: 25%; }
-.project-3 { left: 68%; top: 0%; width: 24%; }
-.project-4 { left: 21%; top: 45%; width: 18%; }
-.project-5 { left: 43%; top: 55%; width: 21%; }
-.project-6 { left: 68%; top: 26%; width: 22.5%; }
+.project-1 { left: 22%; top: 5%; width: 23%; --card-angle: 3.54deg; }
+.project-2 { left: 47%; top: 4.5%; width: 25%; --card-angle: 7.16deg; }
+.project-3 { left: 73%; top: 4.5%; width: 24%; --card-angle: 4.24deg; }
+.project-4 { left: 23%; top: 45%; width: 24%; --card-angle: -7.83deg; }
+.project-5 { left: 43%; top: 40%; width: 27%; --card-angle: 9.64deg; }
+.project-6 { left: 67%; top: 35%; width: 22.5%; --card-angle: -8.75deg; }
+.project { transform: rotate(var(--card-angle)); transform-origin: center; }
+.project:hover, .project:focus-visible, .project.is-hovered { transform: translateY(-4px) rotate(var(--card-angle)); }
+.project.is-pressed { transform: translateY(-4px) rotate(var(--card-angle)) scale(.97); }
 
 /* 主画板图片框的宽高比例（宽 / 高）。只有新图的画布比例与旧图不同时才改。
    例如项目 1 的原图若是 1600×1000，改成 aspect-ratio: 1600 / 1000。
@@ -25,15 +28,20 @@
 .project-5 { aspect-ratio: 1823 / 1713; }
 .project-6 { aspect-ratio: 1523 / 1717; }
 
-/* 二、项目编号：left/top 相对于所属项目卡片，负数表示移出卡片左侧或上侧。
-   修改卡片位置时，编号会一起移动；这里只控制编号相对卡片的位置。
+/* 二、项目编号：六张统一用 --number-width 控制大小，不跟随卡片 width 缩放。
+   left/top 相对于所属卡片；卡片移动时编号位置一起移动，编号保持正向。
 */
-.project-1 .number-normal { left: -12%; top: -12%; width: 4.7vw; }
-.project-2 .number-normal { left: -3%; top: -5%; width: 5.5vw; }
-.project-3 .number-normal { left: -8%; top: 15%; width: 5.5vw; }
-.project-4 .number-normal { left: 85%; top: 55%; width: 5.5vw; }
-.project-5 .number-normal { left: 15%; top: 10%; width: 4.7vw; }
-.project-6 .number-normal { left: 10%; top: 10%; width: 5.2vw; }
+.project-1 .number-normal { left: -10%; top: 7%; }
+.project-2 .number-normal { left: -3%; top: 10%; }
+.project-3 .number-normal { left: -3%; top: 13%; }
+.project-4 .number-normal { left: -5%; top: 2%; }
+.project-5 .number-normal { left: 15%; top: 14%; }
+.project-6 .number-normal { left: 10%; top: 10%; }
+.project { --number-width: 4vw; }
+.project .number-normal {
+  width: var(--number-width); height: auto; aspect-ratio: auto;
+  transform: rotate(calc(-1 * var(--card-angle))); transform-origin: center;
+}
 
 /* 三、悬停标签：每个目标可以单独调整。
    --label-width：标签占整个页面的宽度。
@@ -152,8 +160,8 @@
 .nav-row[data-nav-info]:hover,
 .nav-row[data-nav-info]:focus-visible { background: rgba(95, 79, 156, .17); }
 
-/* 右下角联系方式图标：为挂链腾出空间；left 越小越靠左。 */
-.chat-icon { left: 74%; }
+/* 双对话气泡整组定位：只改这三个值；弹出的联系方式卡片在 script.js 中自动跟随。 */
+.chat-icon { left: 88.5%; top: 80%; width: 6%; height: auto; }
 .chat-icon { position:absolute; padding:0; border:0; background:none; cursor:pointer; }
 .chat-icon > .art { width:100%; height:auto; }
 .board[data-hover="contact"] .shade { opacity:1; }
@@ -169,6 +177,7 @@ body[data-view="contact"] .contact-detail { opacity:1; visibility:visible; trans
 /* 七、主画板的八组装饰：按参考草图放置，left/top/width 可独立微调。 */
 .board-decor { position: absolute; inset: 0; z-index: auto; pointer-events: none; }
 .board-decoration { position: absolute; }
+.board-decoration:not(.decor-adventure) { display: none; }
 .board-decoration > .art { width: 100%; height: 100%; object-fit: contain; }
 .board-decoration > .image-placeholder {
   display: grid; place-items: center; padding: 4px;

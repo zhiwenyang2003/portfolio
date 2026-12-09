@@ -1,8 +1,9 @@
-/* 挂链微调入口：位置、独立透明图的位置、热区、动效与卡片图片都在这里。坐标以原图百分比计。 */
+/* 整组挪动只改 KEYCHAIN_CONFIG 的 right / bottom：挂链和三张弹出卡片共用同一容器。
+   cardGap / cardBottom 仅调整卡片相对挂链的位置，不影响整组锚点。 */
 const KEYCHAIN_CONFIG = {
   image: 'assets/images/shared/keychain.webp', // 原文件 assets/images/72 1.webp，1115 × 1635，透明背景
-  right: '2%',
-  bottom: '3%',
+  right: '0%',
+  bottom: '25%',
   width: 'min(17vw, 31vh)',
   dimBrightness: 0.52,
   swingDegrees: 4,

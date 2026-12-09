@@ -2,16 +2,16 @@
    cardGap / cardBottom 仅调整卡片相对挂链的位置，不影响整组锚点。 */
 const KEYCHAIN_CONFIG = {
   image: 'assets/images/shared/keychain.webp', // 原文件 assets/images/72 1.webp，1115 × 1635，透明背景
-  right: '0%',
-  bottom: '25%',
-  width: 'min(17vw, 31vh)',
+  right: '2%',
+  bottom: '35%',
+  width: 'min(10vw, 31vh)', // 只改这里可等比缩放挂链本体；三个 cardImage 的大小由 cardWidth 独立控制
   dimBrightness: 0.52,
   swingDegrees: 4,
   liftPixels: 5,
   racketScale: 1.08,
   cardGap: '14px',
   cardBottom: '19%',
-  cardWidth: 'clamp(220px, 21vw, 340px)',
+  cardWidth: 'clamp(220px, 21vw, 340px)', // 三张弹出卡片共用此宽度，不跟随上方 width
   groups: {
     beads: {
       label: '左侧两个拼豆',

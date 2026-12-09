@@ -1,0 +1,57 @@
+/* 手机端独立布局。此文件在所有桌面样式之后加载；只在窄屏生效。
+   调整卡片位置请改下方 .project-1 ~ .project-6 的 left/top/width。
+   桌面端的位置仍在 manual-layout.css，不受这里影响。 */
+.mobile-nav { display: none; }
+
+@media (max-width: 700px) {
+  :root { --mobile-nav-height: 58px; }
+  .site { height: 100dvh; min-height: 0; }
+  .intro-stage, .board-stage { inset: 0; width: 100%; height: 100%; }
+
+  /* 开场按手机纵向画布重新铺排。 */
+  .intro-frame { left: 4%; top: 23%; width: 92%; height: 50%; }
+  .intro-title { left: 16%; top: 34%; width: 68%; height: 18%; }
+  .intro-badge { left: 7%; top: 3%; width: 28%; }
+  .intro-stage .scrap-1 { left: 6%; top: 47%; width: 31%; }
+  .intro-stage .scrap-2 { left: 51%; top: 15%; width: 42%; }
+  .intro-stage .scrap-3 { left: 54%; top: 54%; width: 41%; }
+  .intro-stage .scrap-4 { left: 4%; top: 70%; width: 47%; }
+  .intro-stage .scrap-5 { left: 42%; top: 73%; width: 29%; }
+  .intro-stage .scrap-6 { left: 59%; top: 38%; width: 34%; }
+  .scroll-hint { left: 50%; bottom: 3%; width: 37%; height: auto; min-height: 44px; }
+
+  /* 画板：六个项目排成错落的两列，编号仍跟随各自卡片。 */
+  .badge-button { left: 5%; top: 2%; width: 25%; }
+  .project { min-width: 0; }
+  .project-1 { left: 8%; top: 23%; width: 39%; }
+  .project-2 { left: 53%; top: 18%; width: 40%; }
+  .project-3 { left: 7%; top: 46%; width: 41%; }
+  .project-4 { left: 54%; top: 43%; width: 39%; }
+  .project-5 { left: 9%; top: 68%; width: 38%; }
+  .project-6 { left: 55%; top: 65%; width: 37%; }
+  .project { --number-width: 10vw; }
+  .board-decoration { display: none !important; }
+  .back-nav { display: none; }
+  .chat-icon { left: 71%; top: 84%; width: 11%; }
+  .qa-stack { display: none; }
+  #keychain-mount .keychain { width: min(16vw, 10vh); right: 2%; bottom: 10%; }
+  .keychain-card { width: min(54vw, 260px); }
+
+  /* 详情：说明图以手机视口为基准，底板、夹子保留。 */
+  .project-detail .project-paper { left: 3%; top: 18%; width: 94%; height: 63%; transform: none; }
+  .project-detail .project-page { left: 10%; top: 24%; width: 80%; height: 51%; transform: none; }
+  .project-detail .project-page.page-leaving { transform: translateY(var(--page-shift)); }
+  .project-detail .project-page.page-entering { animation: page-arrive 260ms cubic-bezier(.22,1,.36,1) both; }
+  .project-detail .clipboard-clip { left: -3%; top: 38%; width: 22%; height: 22%; transform: none; }
+  .project-detail .page-controls { left: auto; right: 7%; top: 83%; width: 13%; display: flex; gap: 14px; }
+  .project-detail .page-button { flex: 0 0 44px; width: 44px; }
+  .project-detail .project-page-count { right: 8%; bottom: 18%; }
+  .resume-detail .resume-full { left: 3%; top: 6%; width: 94%; max-height: 82%; object-fit: contain; }
+  .contact-card { width: 70%; }
+
+  /* 手机端固定导航，沿用现有的导航点击逻辑。 */
+  body:not([data-view="intro"]) .mobile-nav { display: flex; }
+  .mobile-nav { position: fixed; z-index: 30; left: 0; right: 0; bottom: 0; height: calc(var(--mobile-nav-height) + env(safe-area-inset-bottom)); padding: 6px 8px calc(6px + env(safe-area-inset-bottom)); gap: 4px; background: rgba(36,31,33,.88); backdrop-filter: blur(14px); }
+  .mobile-nav .nav-row { position: static !important; flex: 1; width: auto !important; height: auto !important; min-width: 0; border: 0; border-radius: 12px; background: transparent; color: white; font-size: 13px; white-space: nowrap; }
+  .mobile-nav .nav-row:active, .mobile-nav .nav-row:focus-visible { background: rgba(255,255,255,.22); }
+}

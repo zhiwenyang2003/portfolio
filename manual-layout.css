@@ -12,6 +12,16 @@
 .project-4 { left: 23%; top: 45%; width: 24%; --card-angle: -7.83deg; }
 .project-5 { left: 43%; top: 40%; width: 27%; --card-angle: 9.64deg; }
 .project-6 { left: 67%; top: 35%; width: 22.5%; --card-angle: -8.75deg; }
+/* PC 可点击热区：以下四边是相对各自按钮盒子的百分比，只限制悬停/点击，不改变图片。
+   left 增大→左边往右；top 增大→上边往下；right 减小→右边往左；bottom 减小→下边往上。
+   图片透明像素仍由 script.js 排除。修改某一行即可独立调整对应项目。 */
+.badge-button { --hit-left: 10%; --hit-top: 10%; --hit-right: 85%; --hit-bottom: 85%; }
+.project-1 { --hit-left: 10%; --hit-top: 10%; --hit-right: 85%; --hit-bottom: 85%; }
+.project-2 { --hit-left: 10%; --hit-top: 10%; --hit-right: 85%; --hit-bottom: 85%; }
+.project-3 { --hit-left: 10%; --hit-top: 10%; --hit-right: 85%; --hit-bottom: 85%; }
+.project-4 { --hit-left: 10%; --hit-top: 10%; --hit-right: 85%; --hit-bottom: 85%; }
+.project-5 { --hit-left: 10%; --hit-top: 10%; --hit-right: 85%; --hit-bottom: 79%; }
+.project-6 { --hit-left: 10%; --hit-top: 10%; --hit-right: 85%; --hit-bottom: 85%; }
 .project { transform: rotate(var(--card-angle)); transform-origin: center; }
 .project:hover, .project:focus-visible, .project.is-hovered { transform: translateY(-4px) rotate(var(--card-angle)); }
 .project.is-pressed { transform: translateY(-4px) rotate(var(--card-angle)) scale(.97); }
@@ -193,7 +203,7 @@ body[data-view="contact"] .contact-detail { opacity:1; visibility:visible; trans
 .decor-stamp { left: 43%; top: 40%; width: 6%; aspect-ratio: 1; }
 .decor-blue-tape { left: 17%; top: 43%; width: 10%; aspect-ratio: 1.9; }
 .decor-silver-tape { left: 65%; top: 60%; width: 10%; aspect-ratio: 2; }
-.decor-adventure { left: 25%; top: 65%; width: 18%; aspect-ratio: .78; }
+.decor-adventure { left: 25%; top: 77%; width: 11%; height: auto; aspect-ratio: .78; } /* 路牌大小只改 width，图片等比缩放 */
 
 /* 八、详情页图层：底板 → 当前页说明图 → 左侧夹子。 */
 .project-detail .project-paper, .project-paper + .image-placeholder { z-index: 0; }

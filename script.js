@@ -325,17 +325,56 @@ window.addEventListener('keydown', event => {
   if (view !== 'intro' && ['ArrowUp', 'PageUp', 'Home'].includes(event.key)) { event.preventDefault(); setView('intro'); }
 });
 
-about.addEventListener('pointerenter', () => hoverTarget('about', about));
-about.addEventListener('pointerleave', () => { if (hovered === about) clearHover(); });
-about.addEventListener('focus', () => hoverTarget('about', about));
-about.addEventListener('blur', () => { if (hovered === about) clearHover(); });
-about.addEventListener('click', () => pressAndOpen(about, 'resume'));
+// 透明底素材的按钮盒子比图案大：按图片 alpha 判定鼠标，避免空白处误触。
+const hitCanvases = new WeakMap();
+function hitsVisibleArt(target, event) {
+  if (!event || event.pointerType === 'touch') return true;
+  const bounds = getComputedStyle(target);
+  const bottom = parseFloat(bounds.getPropertyValue('--hit-bottom'));
+  if (Number.isFinite(bottom)) {
+    const rect = target.getBoundingClientRect();
+    const left = parseFloat(bounds.getPropertyValue('--hit-left')) || 0;
+    const top = parseFloat(bounds.getPropertyValue('--hit-top')) || 0;
+    const right = parseFloat(bounds.getPropertyValue('--hit-right')) || 100;
+    const x = (event.clientX - rect.left) / rect.width * 100;
+    const y = (event.clientY - rect.top) / rect.height * 100;
+    if (x < left || x > right || y < top || y > bottom) return false;
+  }
+  return [...target.querySelectorAll('img.art')].some(img => {
+    if (!img.complete || !img.naturalWidth) return true;
+    let canvas = hitCanvases.get(img);
+    if (!canvas) {
+      canvas = document.createElement('canvas');
+      canvas.width = Math.min(img.naturalWidth, 320);
+      canvas.height = Math.max(1, Math.round(canvas.width * img.naturalHeight / img.naturalWidth));
+      canvas.getContext('2d', { willReadFrequently: true }).drawImage(img, 0, 0, canvas.width, canvas.height);
+      hitCanvases.set(img, canvas);
+    }
+    const rect = img.getBoundingClientRect();
+    const x = (event.clientX - rect.left) / rect.width;
+    const y = (event.clientY - rect.top) / rect.height;
+    if (x < 0 || x > 1 || y < 0 || y > 1) return false;
+    try {
+      const px = Math.max(0, Math.min(canvas.width - 1, Math.floor(x * canvas.width)));
+      const py = Math.max(0, Math.min(canvas.height - 1, Math.floor(y * canvas.height)));
+      return canvas.getContext('2d').getImageData(px, py, 1, 1).data[3] > 24;
+    } catch { return true; }
+  });
+}
+function bindArtHit(target, type, projectNumber) {
+  target.addEventListener('pointerenter', event => { if (hitsVisibleArt(target, event)) hoverTarget(type, target); });
+  target.addEventListener('pointermove', event => {
+    if (hitsVisibleArt(target, event)) { if (hovered !== target) hoverTarget(type, target); }
+    else if (hovered === target) clearHover();
+  });
+  target.addEventListener('pointerleave', () => { if (hovered === target) clearHover(); });
+  target.addEventListener('focus', () => hoverTarget(type, target));
+  target.addEventListener('blur', () => { if (hovered === target) clearHover(); });
+  target.addEventListener('click', event => { if (hitsVisibleArt(target, event)) pressAndOpen(target, type === 'about' ? 'resume' : 'project', projectNumber); });
+}
+bindArtHit(about, 'about');
 projects.forEach(project => {
-  project.addEventListener('pointerenter', () => hoverTarget('project', project));
-  project.addEventListener('pointerleave', () => { if (hovered === project) clearHover(); });
-  project.addEventListener('focus', () => hoverTarget('project', project));
-  project.addEventListener('blur', () => { if (hovered === project) clearHover(); });
-  project.addEventListener('click', () => pressAndOpen(project, 'project', project.dataset.project));
+  bindArtHit(project, 'project', project.dataset.project);
 });
 function updateNav() {
   const active = view === 'project' ? `project-${detail.dataset.project}` : view === 'resume' ? 'resume' : 'home';

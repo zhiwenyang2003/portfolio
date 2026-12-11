@@ -27,7 +27,7 @@
   .intro-title-bottom { left: 69%; top: 58%; width: 50%; }
   /* 标题阴影：x/y 改方向与距离，blur 改范围，opacity 改深浅。 */
   .intro-stage { --title-shadow-x: 2px; --title-shadow-y: 5px; --title-shadow-blur: 6px; --title-shadow-opacity: .35; }
-  .intro-title, .intro-title-part { filter: drop-shadow(var(--title-shadow-x) var(--title-shadow-y) var(--title-shadow-blur) rgba(25, 15, 28, var(--title-shadow-opacity))); }
+  .intro-title, .intro-title-part { z-index: 10; pointer-events: none; filter: drop-shadow(var(--title-shadow-x) var(--title-shadow-y) var(--title-shadow-blur) rgba(25, 15, 28, var(--title-shadow-opacity))); }
   .intro-badge { left: 13%; top: -1%; width: 43%; height: auto; }
   .intro-badge { aspect-ratio: 572 / 839; }
   .intro-stage .intro-project-1 { aspect-ratio: 609 / 450; }
@@ -38,8 +38,8 @@
   .intro-stage .intro-project-6 { aspect-ratio: 571 / 644; }
   .intro-stage .intro-project-1 { left: 78%; top: 16%; width: 50%; height: auto; }
   .intro-stage .intro-project-2 { left: 77%; top: 80%; width: 58%; height: auto; }
-  .intro-stage .intro-project-3 { left: 81%; top: 34%; width: 82%; height: auto; }
-  .intro-stage .intro-project-4 { left: 24%; top: 62%; width: 90%; height: auto; }
+  .intro-stage .intro-project-3 { left: 72%; top: 34%; width: 55%; height: auto; }
+  .intro-stage .intro-project-4 { left: 28%; top: 62%; width: 50%; height: auto; }
   .intro-stage .intro-project-5 { left: 20%; top: 81%; width: 56%; height: auto; }
   .intro-stage .intro-project-6 { left: 23%; top: 40%; width: 45%; height: auto; }
   /* 按项目编号命名的移动端入口；项目 3、4、6 位于红线框（z-index: 2）之上。 */

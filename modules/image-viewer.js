@@ -3,12 +3,34 @@
   const art=document.querySelector('#image-viewer-art');
   const closeButton=document.querySelector('#image-viewer-close');
   const count=document.querySelector('#image-viewer-count');
-  let images=[],index=0,lastTurn=0,swipeStart=null;
+  let images=[],index=0,lastTurn=0,swipeStart=null,loading=false,requestId=0;
   const source=page=>typeof page==='string'?page:page?.src;
-  const show=()=>{const page=images[index];root.removeAttribute('data-orientation');art.src=source(page);art.alt=page.pageLabel||`第 ${index+1} 张，共 ${images.length} 张`;count.textContent=`${index+1}/${images.length}`;[images[index-1],images[index+1]].forEach(page=>window.prefetchPortfolioImage?.(source(page)));window.imageViewer?.onPageChange?.(index,root.dataset.kind);};
+  const load=src=>new Promise((resolve,reject)=>{const image=new Image();image.onload=()=>resolve(image);image.onerror=reject;image.src=src;});
+  const show=async(target=index)=>{
+    const request=++requestId,page=images[target],desired=source(page);
+    if(!desired)return;
+    loading=true;
+    let image,displaySource=desired;
+    try{image=await load(desired)}catch(error){
+      // 手机高清图未同步到线上时，使用仍在的 PC 说明图，不让旧页画面滞留。
+      const fallback=desired.replace('assets/images/detail-mobile/','assets/images/detail/');
+      if(fallback===desired){if(request===requestId)loading=false;return}
+      try{image=await load(fallback);displaySource=fallback}catch{if(request===requestId)loading=false;return}
+    }
+    if(image.decode)try{await image.decode()}catch{}
+    if(request!==requestId||root.hidden)return;
+    index=target;
+    root.dataset.orientation=image.naturalWidth>=image.naturalHeight?'landscape':'portrait';
+    art.src=displaySource;
+    art.alt=page.pageLabel||`第 ${index+1} 张，共 ${images.length} 张`;
+    count.textContent=`${index+1}/${images.length}`;
+    loading=false;
+    [images[index-1],images[index+1]].forEach(item=>window.prefetchPortfolioImage?.(source(item)));
+    window.imageViewer?.onPageChange?.(index,root.dataset.kind);
+  };
   art.addEventListener('load',()=>{root.dataset.orientation=art.naturalWidth>=art.naturalHeight?'landscape':'portrait';});
-  const close=()=>{root.hidden=true;root.removeAttribute('data-kind');art.removeAttribute('src');images=[];};
-  const turn=direction=>{const now=performance.now();if(now-lastTurn<380)return;lastTurn=now;index=Math.max(0,Math.min(images.length-1,index+direction));show();};
+  const close=()=>{requestId++;loading=false;root.hidden=true;root.removeAttribute('data-kind');art.removeAttribute('src');images=[];};
+  const turn=direction=>{const now=performance.now();if(loading||now-lastTurn<300)return;const next=Math.max(0,Math.min(images.length-1,index+direction));if(next===index)return;lastTurn=now;show(next);};
   root.addEventListener('wheel',event=>{event.preventDefault();event.stopPropagation();const delta=Math.abs(event.deltaY)>=Math.abs(event.deltaX)?event.deltaY:event.deltaX;if(Math.abs(delta)>8)turn(Math.sign(delta));},{passive:false});
   root.addEventListener('touchstart',event=>{if(event.touches.length!==1||event.target.closest('button'))return;swipeStart={x:event.touches[0].clientX,y:event.touches[0].clientY};},{passive:true});
   root.addEventListener('touchmove',event=>{if(swipeStart&&event.touches.length===1)event.preventDefault();},{passive:false});

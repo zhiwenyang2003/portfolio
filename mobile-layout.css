@@ -82,10 +82,10 @@
 
   /* 项目说明图：连续纵向滚动，只有最后一张之后才给底部导航留空间。 */
   .project-detail > :not(.mobile-project-gallery) { display: none !important; }
-  .project-detail .mobile-project-gallery { display: block; position: absolute; inset: 0; z-index: 8; overflow-y: auto; overscroll-behavior: contain; touch-action: none; pointer-events: auto; background: #fff; padding-bottom: calc(var(--mobile-nav-height) + env(safe-area-inset-bottom)); }
+  .project-detail .mobile-project-gallery { display: block; position: absolute; inset: 0; z-index: 8; overflow: auto; overscroll-behavior: contain; touch-action: none; pointer-events: auto; background: #fff; padding-bottom: calc(var(--mobile-nav-height) + env(safe-area-inset-bottom)); }
+  .mobile-project-pages { transform-origin: top left; }
   .mobile-project-sheet { position: relative; margin: 0; padding: 0; line-height: 0; }
   .mobile-project-sheet img { display: block; width: 100%; height: auto; margin: 0; cursor: zoom-in; touch-action: none; }
-  .mobile-project-sheet img.is-pinch-zoomed { position: relative; z-index: 10; touch-action: none; will-change: transform; }
   .mobile-experience-button { position: absolute; left: 50%; bottom: 12px; transform: translateX(-50%); min-height: 44px; padding: 8px 18px; border: 0; border-radius: 999px; background: #35252be8; color: #fff; font-size: 14px; white-space: nowrap; box-shadow: 0 3px 12px #0005; }
   /* 图片放大：宽度撑满手机屏幕，保持原始比例。 */
   .image-viewer[data-kind="mobile-project"] { overflow: auto; }

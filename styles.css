@@ -5,6 +5,7 @@ body { overflow: hidden; font-family: Arial, "Microsoft YaHei", sans-serif; colo
 button { font: inherit; }
 .site { position: relative; width: 100vw; height: 100vh; min-height: 540px; isolation: isolate; overflow: hidden; }
 .felt-background { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -1; }
+.felt-background > img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .scene { position: absolute; inset: 0; transition: opacity var(--time) var(--ease), transform var(--time) var(--ease), visibility var(--time); }
 .intro-stage, .board-stage { position: absolute; width: min(100vw, 177.78vh); height: min(100vh, 56.25vw); left: 50%; top: 50%; transform: translate(-50%, -50%); }
 .intro { opacity: 1; visibility: visible; }

@@ -64,10 +64,13 @@
     });
     gallery.scrollTop = 0;
   }
-  // 双指缩放当前说明图；放大后单指可横向及纵向拖动，未放大时保留原生上下翻页。
+  // 连续浏览的图片由此容器接管触摸：原生竖向滚动会取消双指手势，
+  // 因而未放大时也在 touchmove 中滚动，放大后则拖动当前图片。
   gallery.addEventListener('touchstart', event => {
+    if (event.target.closest?.('button')) return;
     if (event.touches.length === 2) {
-      const image = event.target.closest?.('.mobile-project-sheet img') || zoomedImage;
+      const image = zoomedImage || event.target.closest?.('.mobile-project-sheet')?.querySelector('img') ||
+        document.elementFromPoint(event.touches[0].clientX, event.touches[0].clientY)?.closest?.('.mobile-project-sheet')?.querySelector('img');
       if (!image) return;
       if (zoomedImage && zoomedImage !== image) resetZoom();
       zoomedImage = image;
@@ -75,31 +78,36 @@
       pinchZoom = zoom;
       ignoreClickUntil = performance.now() + 500;
       event.preventDefault();
-    } else if (event.touches.length === 1 && zoom > 1.01 && zoomedImage) {
+    } else if (event.touches.length === 1) {
       lastX = event.touches[0].clientX; lastY = event.touches[0].clientY;
-      event.preventDefault();
     }
   }, { passive: false });
   gallery.addEventListener('touchmove', event => {
-    if (!zoomedImage) return;
-    if (event.touches.length === 2) {
+    if (event.touches.length === 2 && zoomedImage) {
       event.preventDefault();
       zoom = Math.max(1, Math.min(4, pinchZoom * distance(event.touches) / Math.max(1, pinchDistance)));
       clampPan();
       ignoreClickUntil = performance.now() + 500;
-    } else if (event.touches.length === 1 && zoom > 1.01) {
+    } else if (event.touches.length === 1) {
       event.preventDefault();
-      panX += event.touches[0].clientX - lastX;
-      panY += event.touches[0].clientY - lastY;
-      lastX = event.touches[0].clientX; lastY = event.touches[0].clientY;
-      clampPan();
-      ignoreClickUntil = performance.now() + 500;
+      const x = event.touches[0].clientX, y = event.touches[0].clientY;
+      const rotated = document.body.classList.contains('mobile-virtual-landscape');
+      if (zoom > 1.01 && zoomedImage) {
+        panX += rotated ? y - lastY : x - lastX;
+        panY += rotated ? lastX - x : y - lastY;
+        clampPan();
+        ignoreClickUntil = performance.now() + 500;
+      } else {
+        gallery.scrollTop += rotated ? x - lastX : lastY - y;
+      }
+      lastX = x; lastY = y;
     }
   }, { passive: false });
   gallery.addEventListener('touchend', event => {
     if (event.touches.length === 1) { lastX = event.touches[0].clientX; lastY = event.touches[0].clientY; }
     if (!event.touches.length && zoom <= 1.01) resetZoom();
   });
+  gallery.addEventListener('touchcancel', resetZoom);
   gallery.addEventListener('click', event => event.stopPropagation());
   new MutationObserver(render).observe(document.body, { attributes: true, attributeFilter: ['data-view'] });
   new MutationObserver(render).observe(detail, { attributes: true, attributeFilter: ['data-project'] });

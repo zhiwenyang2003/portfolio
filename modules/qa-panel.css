@@ -4,6 +4,7 @@
 /* Q&A 热区独立于三张图片。以 .qa-stack 为基准：left/top 调位置，width/height 调大小。 */
 .qa-stack { --hit-left: -23%; --hit-top: 0%; --hit-width: 79%; --hit-height: 100%; }
 .qa-card { position:absolute; display:block; width:100%; height:auto; background:none; transform:none; transition:transform 300ms cubic-bezier(.22,1,.36,1); }
+.qa-card picture { display:block; width:100%; }
 .qa-card img { display:block; width:100%; height:auto; }
 .qa-card-bottom { z-index:0; left:-20%; top:8%; width:70%; }
 .qa-card-back { z-index:1; left:-15%; top:0%; width:60%; }

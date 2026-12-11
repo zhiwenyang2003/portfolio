@@ -7,7 +7,7 @@
   <title>matchi · Portfolio</title>
   <link rel="stylesheet" href="styles.css?v=20261209-contact-anchor">
   <link rel="stylesheet" href="asset-layout.css?v=20261209-contact-anchor">
-  <link rel="stylesheet" href="manual-layout.css?v=20261209-clip-above-nav">
+  <link rel="stylesheet" href="manual-layout.css?v=20261210-contact-picture">
 </head>
 <body data-view="intro">
   <main class="site" aria-label="matchi 的作品集">
@@ -17,13 +17,15 @@
       <div class="intro-stage">
         <img class="art intro-frame" src="assets/images/intro/pinned-red-thread-frame.webp" alt="图钉与红线框" data-placeholder="图钉红线框">
         <img class="art intro-title" src="assets/images/intro/portfolio-letters.webp" alt="Portfolio 拼贴字" data-placeholder="Portfolio 拼贴字">
+        <img class="art intro-title-part intro-title-top" data-split-src="assets/images/intro/portfolio-title-top.webp" alt="Portfolio 上半部分" hidden>
+        <img class="art intro-title-part intro-title-bottom" data-split-src="assets/images/intro/portfolio-title-bottom.webp" alt="Portfolio 下半部分" hidden>
         <img class="art intro-badge" src="assets/images/intro/id-badge.webp" alt="matchi 的工牌" data-placeholder="工牌">
-        <img class="art scrap scrap-1" src="assets/images/intro/project-6-intro.webp" alt="项目 6 首页卡片" data-placeholder="项目 6">
-        <img class="art scrap scrap-2" src="assets/images/intro/project-1-intro.webp" alt="项目 1 首页卡片" data-placeholder="项目 1">
-        <img class="art scrap scrap-3" src="assets/images/intro/project-3-intro.webp" alt="项目 3 首页卡片" data-placeholder="项目 3">
-        <img class="art scrap scrap-4" src="assets/images/intro/project-4-intro.webp" alt="项目 4 首页卡片" data-placeholder="项目 4">
-        <img class="art scrap scrap-5" src="assets/images/intro/project-5-intro.webp" alt="项目 5 首页卡片" data-placeholder="项目 5">
-        <img class="art scrap scrap-6" src="assets/images/intro/project-2-intro.webp" alt="项目 2 首页卡片" data-placeholder="项目 2">
+        <img class="art scrap scrap-1 intro-project-6" src="assets/images/intro/project-6-intro.webp" alt="项目 6 首页卡片" data-placeholder="项目 6">
+        <img class="art scrap scrap-2 intro-project-1" src="assets/images/intro/project-1-intro.webp" alt="项目 1 首页卡片" data-placeholder="项目 1">
+        <img class="art scrap scrap-3 intro-project-3" src="assets/images/intro/project-3-intro.webp" alt="项目 3 首页卡片" data-placeholder="项目 3">
+        <img class="art scrap scrap-4 intro-project-4" src="assets/images/intro/project-4-intro.webp" alt="项目 4 首页卡片" data-placeholder="项目 4">
+        <img class="art scrap scrap-5 intro-project-5" src="assets/images/intro/project-5-intro.webp" alt="项目 5 首页卡片" data-placeholder="项目 5">
+        <img class="art scrap scrap-6 intro-project-2" src="assets/images/intro/project-2-intro.webp" alt="项目 2 首页卡片" data-placeholder="项目 2">
       </div>
       <button class="scroll-hint" id="enter-board" type="button" aria-label="向下滚动，打开作品画板"><img class="art" src="assets/images/intro/scroll-hint.webp" alt="向下滚动" data-placeholder="下滑提示图片"></button>
     </section>
@@ -59,9 +61,9 @@
         <button class="chat-icon" id="contact-trigger" type="button" aria-label="查看联系方式"><img loading="eager" class="art" src="assets/images/shared/double-chat.webp" alt="联系方式" data-placeholder="双对话框"></button>
         <div id="keychain-mount"></div>
         <button class="qa-stack" id="qa-trigger" type="button" aria-label="打开设计问答">
-          <span class="qa-card qa-card-bottom"><img loading="eager" src="assets/images/qa/card-bottom.webp" alt="" aria-hidden="true"></span>
-          <span class="qa-card qa-card-back"><img loading="eager" src="assets/images/qa/card-back.webp" alt="" aria-hidden="true"></span>
-          <span class="qa-card qa-card-front"><img loading="eager" src="assets/images/qa/card-front.webp" alt="" aria-hidden="true"></span>
+          <span class="qa-card qa-card-bottom"><picture><source media="(max-width: 700px), (hover: none) and (pointer: coarse)" srcset="assets/images/qa/card-bottom-phone.webp"><img loading="eager" src="assets/images/qa/card-bottom.webp" alt="" aria-hidden="true"></picture></span>
+          <span class="qa-card qa-card-back"><picture><source media="(max-width: 700px), (hover: none) and (pointer: coarse)" srcset="assets/images/qa/card-back-phone.webp"><img loading="eager" src="assets/images/qa/card-back.webp" alt="" aria-hidden="true"></picture></span>
+          <span class="qa-card qa-card-front"><picture><source media="(max-width: 700px), (hover: none) and (pointer: coarse)" srcset="assets/images/qa/card-front-phone.webp"><img loading="eager" src="assets/images/qa/card-front.webp" alt="" aria-hidden="true"></picture></span>
         </button>
         <img loading="eager" class="art hover-arrow" src="assets/images/shared/hover-about.webp" alt="" data-placeholder="箭头">
 
@@ -84,10 +86,11 @@
 
         <section class="detail resume-detail" id="resume-detail" aria-label="个人简历" aria-hidden="true">
           <img loading="eager" class="art resume-full" src="assets/images/resume/resume-full.webp" alt="个人完整简历" data-placeholder="完整简历图片">
+          <img loading="lazy" class="art resume-full-mobile" src="assets/images/resume/resume-full-phone.webp" alt="手机版完整简历">
         </section>
 
         <section class="detail contact-detail" id="contact-detail" aria-label="联系方式" aria-hidden="true">
-          <div class="contact-card"><img loading="eager" class="art" src="assets/images/shared/contact-card.webp" alt="联系方式卡片" data-placeholder="联系方式卡片图片"></div>
+          <div class="contact-card"><picture><source media="(max-width: 700px), (hover: none) and (pointer: coarse)" srcset="assets/images/shared/contact-card-mobile.webp"><img loading="eager" class="art" src="assets/images/shared/contact-card.webp" alt="联系方式卡片" data-placeholder="联系方式卡片图片"></picture></div>
         </section>
 
         <section class="detail qa-detail" id="qa-detail" aria-label="设计问答" aria-hidden="true">
@@ -98,6 +101,7 @@
         </section>
 
         <section class="detail project-detail" id="project-detail" aria-label="项目详情" aria-hidden="true">
+          <div class="mobile-project-gallery" id="mobile-project-gallery" aria-label="项目说明图连续浏览"></div>
           <img loading="eager" class="art project-paper" src="assets/images/detail/board-base.webp" alt="项目展板底板" data-placeholder="项目展板底板">
           <div class="project-page" id="project-page">
             <img loading="eager" class="art project-content" id="project-content" src="assets/images/detail/project-1-page-1.webp" alt="项目 1 第 1 页说明图" data-placeholder="项目 1 第 1 页说明图">
@@ -137,6 +141,7 @@
     <span id="image-viewer-count" class="image-viewer-count" aria-live="polite"></span>
     <button id="image-viewer-close" type="button" aria-label="关闭全屏图片"><img src="assets/images/interactive-controls/collapse.webp" alt=""><span aria-hidden="true">×</span></button>
   </section>
+  <button id="mobile-rotate-toggle" class="mobile-rotate-toggle" type="button" aria-label="切换横屏显示" aria-pressed="false"><img src="assets/images/interactive-controls/rotate-screen.webp" alt=""></button>
   <script src="projects.js?v=20261209-contact-anchor"></script>
   <link rel="stylesheet" href="modules/popout-fullscreen-stage.css?v=20261209-contact-anchor">
   <link rel="stylesheet" href="modules/kongkong-book-3d.css?v=20261209-contact-anchor">
@@ -144,12 +149,12 @@
   <link rel="stylesheet" href="modules/potala-interactive-sim.css?v=20261209-contact-anchor">
   <link rel="stylesheet" href="modules/dali-embroidery-showcase.css?v=20261209-contact-anchor">
   <link rel="stylesheet" href="modules/keychain.css?v=20261209-contact-anchor">
-  <link rel="stylesheet" href="modules/qa-panel.css?v=20261209-adjustable-hits">
+  <link rel="stylesheet" href="modules/qa-panel.css?v=20261210-phone-picture">
   <link rel="stylesheet" href="modules/qa-original.css?v=20261209-contact-anchor">
-  <script src="modules/kongkong-book-3d.js?v=20261209-contact-anchor"></script>
-  <script src="modules/bencao-wind-sway.js?v=20261209-contact-anchor"></script>
+  <script src="modules/kongkong-book-3d.js?v=20261210-mobile-pointer"></script>
+  <script src="modules/bencao-wind-sway.js?v=20261210-mobile-circle-align"></script>
   <script src="modules/potala-interactive-sim.js?v=20261209-contact-anchor"></script>
-  <script src="modules/dali-embroidery-showcase.js?v=20261209-contact-anchor"></script>
+  <script src="modules/dali-embroidery-showcase.js?v=20261210-mobile-stagger"></script>
   <script src="modules/keychain.js?v=20261209-hit-areas"></script>
   <script src="modules/qa-content.js?v=20261209-contact-anchor"></script>
   <script src="modules/qa-panel.js?v=20261209-adjustable-hits"></script>
@@ -157,8 +162,11 @@
   <link rel="stylesheet" href="modules/image-viewer.css?v=20261209-contact-anchor">
   <script src="modules/image-viewer.js?v=20261209-contact-anchor"></script>
   <script src="modules/image-loading.js?v=20261209-contact-anchor"></script>
-  <script src="script.js?v=20261209-adjustable-hits"></script>
-  <link rel="stylesheet" href="mobile-layout.css?v=20261209-mobile-1">
+  <script src="script.js?v=20261210-mobile-no-hover-label"></script>
+  <script src="modules/mobile-project-gallery.js?v=20261210-potala-portrait"></script>
+  <script src="modules/mobile-orientation.js?v=20261210-shared-controls"></script>
+  <script src="modules/intro-title-split.js?v=20261210-split-title"></script>
+  <link rel="stylesheet" href="mobile-layout.css?v=20261211-hide-mobile-qa">
 </body>
 </html>
 

@@ -63,7 +63,7 @@ window.mountKongkongBook3D = host => {
   }
 
   const move = event => {
-    if (event.pointerType !== 'mouse') return;
+    // 移动端设备模拟器的鼠标也可能报告为 touch；两种指针都应驱动书本。
     if (lastPointerX !== null) targetYaw -= (event.clientX - lastPointerX) * yawSensitivity;
     lastPointerX = event.clientX;
     const rect = stage.getBoundingClientRect();
@@ -71,6 +71,10 @@ window.mountKongkongBook3D = host => {
     targetPitch = Math.max(-42, Math.min(8, -18 - vertical * pitchSensitivity));
   };
   const leave = () => { lastPointerX = null; };
+  const down = event => {
+    lastPointerX = event.clientX;
+    if (event.pointerType !== 'mouse') stage.setPointerCapture(event.pointerId);
+  };
   const turn = direction => { targetYaw -= direction * step; };
   const click = event => {
     if (event.target.closest('.kongkong-hit-left')) turn(-1);
@@ -83,7 +87,10 @@ window.mountKongkongBook3D = host => {
     }
   };
   stage.addEventListener('pointermove', move);
+  stage.addEventListener('pointerdown', down);
   stage.addEventListener('pointerleave', leave);
+  stage.addEventListener('pointerup', leave);
+  stage.addEventListener('pointercancel', leave);
   stage.addEventListener('click', click);
   stage.addEventListener('wheel', wheel, { passive: false });
   stage.addEventListener('keydown', keydown);
@@ -91,7 +98,10 @@ window.mountKongkongBook3D = host => {
   return () => {
     cancelAnimationFrame(frame);
     stage.removeEventListener('pointermove', move);
+    stage.removeEventListener('pointerdown', down);
     stage.removeEventListener('pointerleave', leave);
+    stage.removeEventListener('pointerup', leave);
+    stage.removeEventListener('pointercancel', leave);
     stage.removeEventListener('click', click);
     stage.removeEventListener('wheel', wheel);
     stage.removeEventListener('keydown', keydown);

@@ -41,6 +41,13 @@ const DALI_SHOWCASE = Object.freeze({
     { x: .62, y: 1.62 }, // 12
     { x: .72, y: 1.92 }, // 13：完整落在右侧标注区域内
   ],
+  // 手机竖屏单独错落排布。仅改位置，不改变上面的图片大小与原有循环逻辑。
+  mobilePortraitPositions: [
+    [.02, .03], [.51, .15], [.035, .28], [.50, .40],
+    [.01, .53], [.52, .66], [.04, .79], [.505, .91],
+    [.015, 1.04], [.515, 1.16], [.03, 1.29], [.50, 1.41],
+    [.005, 1.54],
+  ],
   tileWidth: 1.03,      // 水平循环周期略大于视口，左右不显示同图的副本
   tileHeight: 2.45,     // 垂直循环周期；调整位置时须给最后一张保留间距
   maxImageHeight: .48,   // 单图最大高度 = 视口高度 × 此值
@@ -62,7 +69,7 @@ function mountDaliEmbroideryShowcase(host) {
   root.innerHTML = `
     <div class="dali-motion-field" aria-hidden="true"></div>
     <div class="dali-fixed-title">
-      <p class="dali-kicker">DALi EMBROIDERY · BOOK DESIGN</p>
+      <p class="dali-kicker">DALi EMBROIDERY<span class="dali-kicker-suffix"> · BOOK DESIGN</span></p>
       <h2>锦绣大荔</h2>
     </div>`;
   host.append(root);
@@ -71,6 +78,8 @@ function mountDaliEmbroideryShowcase(host) {
   const abort = new AbortController();
   const signal = abort.signal;
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const mobileLayout = () => matchMedia('(max-width: 700px), (hover: none) and (pointer: coarse)').matches;
+  const mobilePortrait = () => matchMedia('(max-width: 700px) and (orientation: portrait)').matches && !document.body.classList.contains('mobile-virtual-landscape');
   const items = [];
   let pressedArtwork = null, pressX = 0, pressY = 0, moved = false;
   // 3×3 个相同单元围住视口；相机偏移按单元宽高取模后重复，无边界死角。
@@ -102,10 +111,11 @@ function mountDaliEmbroideryShowcase(host) {
   function measure() {
     state.width = root.clientWidth;
     state.height = root.clientHeight;
-    state.tileW = state.width * cfg.tileWidth;
-    state.tileH = state.height * cfg.tileHeight;
+    state.tileW = state.width * (mobilePortrait() ? 1 : mobileLayout() ? 1.25 : cfg.tileWidth);
+    state.tileH = state.height * (mobilePortrait() ? 1.78 : mobileLayout() ? 2.8 : cfg.tileHeight);
     const sizes = cfg.images.map(asset => {
-      const width = Math.min(state.width * asset.size, state.height * cfg.maxImageHeight * asset.ratio) * cfg.imageScale;
+      const scaled = Math.min(state.width * asset.size, state.height * cfg.maxImageHeight * asset.ratio) * cfg.imageScale * (mobilePortrait() ? 3 : mobileLayout() ? 1.1 : 1);
+      const width = mobilePortrait() ? Math.min(scaled, state.width * .48, state.height * .21 * asset.ratio) : scaled;
       return { width, height: width / asset.ratio };
     });
     items.forEach(item => {
@@ -115,10 +125,10 @@ function mountDaliEmbroideryShowcase(host) {
       const position = cfg.positions[index];
       const attached = position.attachRightOf;
       item.slot = {
-        x: attached
+        x: mobilePortrait() ? cfg.mobilePortraitPositions[index][0] * state.width : attached
           ? cfg.positions[attached - 1].x * state.width + sizes[attached - 1].width
           : position.x * state.width,
-        y: position.y * state.height,
+        y: mobilePortrait() ? cfg.mobilePortraitPositions[index][1] * state.height : position.y * state.height,
       };
       image.style.width = `${item.width}px`;
     });
@@ -141,19 +151,21 @@ function mountDaliEmbroideryShowcase(host) {
     state.y += (state.targetY - state.y) * follow;
     state.smoothX += (state.pointerX - state.smoothX) * pointerFollow;
     state.smoothY += (state.pointerY - state.smoothY) * pointerFollow;
+    if (mobilePortrait()) { state.targetX = state.x = state.vx = 0; state.smoothX = 0; }
 
     const offsetX = wrap(state.x, state.tileW);
     const offsetY = wrap(state.y, state.tileH);
     for (const item of items) {
       const { image, asset, slot, tx, ty, width, height } = item;
       const px = tx * state.tileW + slot.x - offsetX
-        + state.smoothX * cfg.pointerRange * asset.depth;
+        + (mobilePortrait() ? 0 : state.smoothX * cfg.pointerRange * asset.depth);
       const py = ty * state.tileH + slot.y - offsetY
         + state.smoothY * cfg.pointerRange * asset.depth * .7;
       image.style.transform = `translate3d(${px}px,${py}px,0)`;
       // 左右图片必须完整入屏；上下由容器自然裁切，不做透明度过渡。
-      const insideHorizontally = px >= cfg.edgeMargin
-        && px + width <= state.width - cfg.edgeMargin;
+      const margin = mobilePortrait() ? 0 : cfg.edgeMargin;
+      const insideHorizontally = px >= margin
+        && px + width <= state.width - margin;
       const touchesViewportVertically = py < state.height && py + height > 0;
       image.style.visibility = insideHorizontally && touchesViewportVertically
         ? 'visible' : 'hidden';

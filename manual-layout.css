@@ -22,6 +22,8 @@
 .project-4 { --hit-left: 10%; --hit-top: 10%; --hit-right: 85%; --hit-bottom: 85%; }
 .project-5 { --hit-left: 10%; --hit-top: 10%; --hit-right: 85%; --hit-bottom: 79%; }
 .project-6 { --hit-left: 10%; --hit-top: 10%; --hit-right: 85%; --hit-bottom: 85%; }
+/* 六张卡片的可点区域在以上手动边界内再居中缩为 80%；热区不跟着卡片旋转。 */
+.project { --hit-scale: .8; }
 .project { transform: rotate(var(--card-angle)); transform-origin: center; }
 .project:hover, .project:focus-visible, .project.is-hovered { transform: translateY(-4px) rotate(var(--card-angle)); }
 .project.is-pressed { transform: translateY(-4px) rotate(var(--card-angle)) scale(.97); }
@@ -181,7 +183,8 @@ body[data-view="contact"] .shade { opacity:1; }
 body[data-view="contact"] .contact-detail { opacity:1; visibility:visible; transform:none; pointer-events:auto; }
 /* 联系卡片：只改 width 等比缩放；位置由 script.js 的 positionContactCard 跟随气泡计算。 */
 .contact-card { position:absolute; left:60%; top:58%; width:20%; }
-.contact-detail .contact-card > .art { position:relative; width:100%; height:auto; }
+.contact-detail .contact-card picture { display:block; }
+.contact-detail .contact-card .art { position:relative; width:100%; height:auto; }
 .contact-card > .image-placeholder { min-height:140px; background:#f4f2f8; }
 
 /* 七、主画板的八组装饰：按参考草图放置，left/top/width 可独立微调。 */

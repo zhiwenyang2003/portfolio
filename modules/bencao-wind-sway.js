@@ -166,6 +166,49 @@ window.mountBencaoWindSway = host => {
     x: +el.dataset.crownX, y: +el.dataset.crownY,
     angle: 0, velocity: 0, target: 0
   }));
+  // 竖屏按“植物种类”分为六个完整视图；直接移动原 SVG 节点，圆圈与枝干仍由同一株联动。
+  const originalArt = herbalAtlas.querySelector('.atlas-artwork');
+  const originalGroup = originalArt.querySelector('g');
+  const mobileList = document.createElement('div');
+  mobileList.className = 'bencao-mobile-list';
+  herbalAtlas.append(mobileList);
+  const mobilePortrait = () => matchMedia('(max-width: 700px) and (orientation: portrait)').matches && !document.body.classList.contains('mobile-virtual-landscape');
+  // 三列原图的首株根部不在同一相对 x；移动端裁切时分别平移视窗，让六组首株左对齐。
+  const mobileColumnOffset = [0, 50, 81];
+  let reflowed = false;
+  function layoutPlants() {
+    if (mobilePortrait() === reflowed) return;
+    reflowed = mobilePortrait();
+    if (reflowed) {
+      for (let groupIndex = 0; groupIndex < 6; groupIndex++) {
+        const column = groupIndex % 3, row = Math.floor(groupIndex / 3);
+        const block = document.createElement('div');
+        block.className = 'bencao-mobile-group';
+        block.dataset.group = String(groupIndex);
+        const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+        const viewX = column * 704 + mobileColumnOffset[column];
+        block.dataset.viewX = String(viewX);
+        svg.setAttribute('viewBox', `${viewX} ${row * 432} 704 432`);
+        const background = document.createElementNS('http://www.w3.org/2000/svg', 'image');
+        background.setAttribute('href', 'assets/interactives/bencao/atlas-background.webp');
+        background.setAttribute('width', '2112'); background.setAttribute('height', '864');
+        // 原底图比 SVG 画布略窄；从左侧对齐后，底部圆图中心与枝干终点重合。
+        background.setAttribute('preserveAspectRatio', 'xMinYMid meet');
+        const artwork = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+        artwork.setAttribute('transform', 'scale(.99158653846 1)');
+        plants.slice(groupIndex * 4, groupIndex * 4 + 4).forEach(plant => artwork.append(plant.el));
+        // 圆图盖住枝干末端，与桌面端的前后层级一致。
+        svg.append(artwork, background); block.append(svg); mobileList.append(block);
+      }
+    } else {
+      plants.forEach(plant => originalGroup.append(plant.el));
+      mobileList.replaceChildren();
+    }
+  }
+  layoutPlants();
+  window.addEventListener('resize', layoutPlants);
+  const layoutObserver = new MutationObserver(layoutPlants);
+  layoutObserver.observe(document.body, { attributes: true, attributeFilter: ['class'] });
   let frame = 0, last = 0, previousX = null;
   const animate = time => {
     const dt = Math.min((time - last) / 1000 || 1 / 60, 1 / 30); last = time;
@@ -182,9 +225,11 @@ window.mountBencaoWindSway = host => {
   const start = () => { if (!frame) { last = 0; frame = requestAnimationFrame(animate); } };
   const move = event => {
     if (reduced.matches) return;
-    const r = herbalAtlas.getBoundingClientRect();
-    const x = (event.clientX - r.left) / r.width * 2048;
-    const y = (event.clientY - r.top) / r.height * 864;
+    const block = event.target.closest?.('.bencao-mobile-group');
+    const r = (block || herbalAtlas).getBoundingClientRect();
+    const groupIndex = block ? Number(block.dataset.group) : -1;
+    const x = (event.clientX - r.left) / r.width * (block ? 704 : 2048) + (block ? Number(block.dataset.viewX) : 0);
+    const y = (event.clientY - r.top) / r.height * (block ? 432 : 864) + (block ? Math.floor(groupIndex / 3) * 432 : 0);
     const speed = previousX === null ? 0 : Math.max(-35, Math.min(35, x - previousX));
     previousX = x;
     for (const p of plants) {
@@ -201,12 +246,23 @@ window.mountBencaoWindSway = host => {
     }
   };
   herbalAtlas.addEventListener('pointermove', move, { passive: true });
+  // 触屏滑动时浏览器可能发出 pointercancel；touchmove 仍持续驱动整株晃动。
+  const touchMove = event => {
+    const touch = event.touches[0];
+    if (touch) move({ clientX: touch.clientX, clientY: touch.clientY, target: event.target });
+  };
+  herbalAtlas.addEventListener('touchmove', touchMove, { passive: true });
+  herbalAtlas.addEventListener('touchend', release, { passive: true });
   herbalAtlas.addEventListener('pointerleave', release);
   herbalAtlas.addEventListener('pointercancel', release);
   document.addEventListener('visibilitychange', visibility);
   return () => {
+    window.removeEventListener('resize', layoutPlants);
+    layoutObserver.disconnect();
     cancelAnimationFrame(frame);
     herbalAtlas.removeEventListener('pointermove', move);
+    herbalAtlas.removeEventListener('touchmove', touchMove);
+    herbalAtlas.removeEventListener('touchend', release);
     herbalAtlas.removeEventListener('pointerleave', release);
     herbalAtlas.removeEventListener('pointercancel', release);
     document.removeEventListener('visibilitychange', visibility);

@@ -1,4 +1,5 @@
 const body = document.body;
+const mobileProjectLayout = () => matchMedia('(max-width: 700px), (hover: none) and (pointer: coarse)').matches;
 const board = document.querySelector('.board');
 const about = document.querySelector('#about-trigger');
 const projects = [...document.querySelectorAll('.project')];
@@ -43,6 +44,7 @@ function openCurrentSpecial() {
 specialReopen.addEventListener('click', openCurrentSpecial);
 let viewerSpecialOpen = false;
 window.imageViewer.onPageChange = (index, kind) => {
+  if (mobileProjectLayout()) return;
   if (kind !== 'project' || view !== 'project') return;
   pageIndex = index;
   renderPage();
@@ -114,7 +116,7 @@ async function turnPage(direction) {
     pageTimer = setTimeout(() => {
       pageFrame.classList.remove('page-entering');
       pageBusy = false;
-      if (currentSpecialKey()) specialTimer = setTimeout(openCurrentSpecial, 70);
+      if (currentSpecialKey() && !mobileProjectLayout()) specialTimer = setTimeout(openCurrentSpecial, 70);
     }, 260);
   }, 260);
 }
@@ -168,9 +170,12 @@ function positionContactCard() {
   const boardRect = stage.getBoundingClientRect();
   const width = contactCard.getBoundingClientRect().width;
   const image = contactCard.querySelector('img');
+  // 手机图的尖角位于左下，桌面图的尖角位于右下；两端各自对准对话图标。
+  const mobileImage = matchMedia('(max-width: 700px), (hover: none) and (pointer: coarse)').matches;
+  const tipX = mobileImage ? .18 : CONTACT_CARD_ANCHOR.tipX;
   const height = contactCard.getBoundingClientRect().height ||
     (image.naturalWidth ? width * image.naturalHeight / image.naturalWidth : width * .5);
-  const x = icon.left - boardRect.left + icon.width / 2 - width * CONTACT_CARD_ANCHOR.tipX + CONTACT_CARD_ANCHOR.offsetX;
+  const x = icon.left - boardRect.left + icon.width / 2 - width * tipX + CONTACT_CARD_ANCHOR.offsetX;
   const y = icon.top - boardRect.top - height * CONTACT_CARD_ANCHOR.tipY + CONTACT_CARD_ANCHOR.offsetY;
   contactCard.style.left = `${Math.max(8, Math.min(x, stage.clientWidth - width - 8))}px`;
   contactCard.style.top = `${Math.max(8, Math.min(y, stage.clientHeight - height - 8))}px`;
@@ -229,6 +234,12 @@ function hoverTarget(type, target) {
   if (view !== 'board') return;
   clearHover();
   hovered = target;
+  // 移动端直接聚焦卡片，省去悬停标签图片的加载和显示步骤。
+  if (matchMedia('(max-width: 700px), (hover: none) and (pointer: coarse)').matches) {
+    board.dataset.hover = type;
+    if (type === 'project') target.classList.add('is-hovered');
+    return;
+  }
   const source = type === 'about'
     ? 'assets/images/shared/hover-about.webp'
     : `assets/images/shared/hover-project-${target.dataset.project}.webp`;
@@ -275,6 +286,7 @@ window.addEventListener('wheel', event => {
   }
   if (window.popoutStage.isOpen) return;
   if (view === 'project') {
+    if (mobileProjectLayout()) return;
     event.preventDefault();
     if (performance.now() - lastNavigation >= 400 && Math.abs(event.deltaY) > 8) {
       turnPage(event.deltaY > 0 ? 1 : -1);
@@ -298,6 +310,7 @@ window.addEventListener('touchend', event => {
   if (window.popoutStage.isOpen) { touchStartY = null; return; }
   const endY = event.changedTouches[0]?.clientY;
   if (view === 'project' && touchStartY != null && endY != null) {
+    if (mobileProjectLayout()) { touchStartY = null; return; }
     if (Math.abs(touchStartY - endY) > 35) turnPage(touchStartY > endY ? 1 : -1);
     touchStartY = null;
     return;
@@ -328,18 +341,28 @@ window.addEventListener('keydown', event => {
 // 透明底素材的按钮盒子比图案大：按图片 alpha 判定鼠标，避免空白处误触。
 const hitCanvases = new WeakMap();
 function hitsVisibleArt(target, event) {
-  if (!event || event.pointerType === 'touch') return true;
+  if (!event || (event.type === 'click' && event.detail === 0)) return true;
   const bounds = getComputedStyle(target);
   const bottom = parseFloat(bounds.getPropertyValue('--hit-bottom'));
   if (Number.isFinite(bottom)) {
-    const rect = target.getBoundingClientRect();
+    // 项目卡片有视觉旋转，但可点击矩形始终使用画板上的未旋转坐标。
+    const isProject = target.classList.contains('project');
+    const parentRect = isProject ? target.offsetParent.getBoundingClientRect() : null;
+    const rect = isProject
+      ? { left: parentRect.left + target.offsetLeft, top: parentRect.top + target.offsetTop,
+          width: target.offsetWidth, height: target.offsetHeight }
+      : target.getBoundingClientRect();
     const left = parseFloat(bounds.getPropertyValue('--hit-left')) || 0;
     const top = parseFloat(bounds.getPropertyValue('--hit-top')) || 0;
     const right = parseFloat(bounds.getPropertyValue('--hit-right')) || 100;
     const x = (event.clientX - rect.left) / rect.width * 100;
     const y = (event.clientY - rect.top) / rect.height * 100;
-    if (x < left || x > right || y < top || y > bottom) return false;
+    const scale = isProject ? parseFloat(bounds.getPropertyValue('--hit-scale')) || 1 : 1;
+    const xInset = (right - left) * (1 - scale) / 2;
+    const yInset = (bottom - top) * (1 - scale) / 2;
+    if (x < left + xInset || x > right - xInset || y < top + yInset || y > bottom - yInset) return false;
   }
+  if (event.pointerType === 'touch' || event.sourceCapabilities?.firesTouchEvents) return true;
   return [...target.querySelectorAll('img.art')].some(img => {
     if (!img.complete || !img.naturalWidth) return true;
     let canvas = hitCanvases.get(img);

@@ -2,56 +2,198 @@
    调整卡片位置请改下方 .project-1 ~ .project-6 的 left/top/width。
    桌面端的位置仍在 manual-layout.css，不受这里影响。 */
 .mobile-nav { display: none; }
+.intro-title-part { display: none; }
+.intro-title-part[hidden] { display: none !important; }
+.resume-full-mobile, .mobile-project-gallery { display: none; }
+.mobile-rotate-toggle { display: none; }
 
-@media (max-width: 700px) {
-  :root { --mobile-nav-height: 58px; }
-  .site { height: 100dvh; min-height: 0; }
+@media (max-width: 700px), (hover: none) and (pointer: coarse) {
+  :root { --mobile-nav-height: 58px; --mobile-nav-side-padding: 12px; --mobile-nav-gap: 8px; }
+  /* 导航圆角与动态视口底边露出时继续显示同一张毛毡底图。 */
+  html, body { min-height: 100vh; min-height: 100dvh; background: #b78a62 url('assets/images/felt-bg.webp') center / cover no-repeat; }
+  .site { height: 100dvh; min-height: 0; background: #b78a62 url('assets/images/felt-bg.webp') center / cover no-repeat; }
   .intro-stage, .board-stage { inset: 0; width: 100%; height: 100%; }
 
-  /* 开场按手机纵向画布重新铺排。 */
-  .intro-frame { left: 4%; top: 23%; width: 92%; height: 50%; }
-  .intro-title { left: 16%; top: 34%; width: 68%; height: 18%; }
-  .intro-badge { left: 7%; top: 3%; width: 28%; }
-  .intro-stage .scrap-1 { left: 6%; top: 47%; width: 31%; }
-  .intro-stage .scrap-2 { left: 51%; top: 15%; width: 42%; }
-  .intro-stage .scrap-3 { left: 54%; top: 54%; width: 41%; }
-  .intro-stage .scrap-4 { left: 4%; top: 70%; width: 47%; }
-  .intro-stage .scrap-5 { left: 42%; top: 73%; width: 29%; }
-  .intro-stage .scrap-6 { left: 59%; top: 38%; width: 34%; }
-  .scroll-hint { left: 50%; bottom: 3%; width: 37%; height: auto; min-height: 44px; }
+  /* 移动端首页专用。left/top 是图片中心位置，width 控制大小，height 自动保持原图比例。
+     红线框单独顺时针旋转 90°；以下值不会修改 PC 端的 manual-layout.css。 */
+  .intro-frame { left: 50%; top: 49%; width: 150%; height: auto; transform: translate(-50%, -50%) rotate(90deg); }
+  .intro-title { left: 58%; top: 50%; width: 100%; height: auto; }
+  .intro-stage.has-split-title .intro-title { display: none; }
+  .intro-stage.has-split-title .intro-title-part { display: block; }
+  /* 两张新标题图片各自独立调位置、宽度；left/top 是图片中心。 */
+  .intro-title-top, .intro-title-bottom { position: absolute; z-index: 3; height: auto; transform: translate(-50%, -50%); }
+  .intro-title-top { left: 69%; top: 46%; width: 40%; }
+  .intro-title-bottom { left: 69%; top: 58%; width: 50%; }
+  /* 标题阴影：x/y 改方向与距离，blur 改范围，opacity 改深浅。 */
+  .intro-stage { --title-shadow-x: 2px; --title-shadow-y: 5px; --title-shadow-blur: 6px; --title-shadow-opacity: .35; }
+  .intro-title, .intro-title-part { filter: drop-shadow(var(--title-shadow-x) var(--title-shadow-y) var(--title-shadow-blur) rgba(25, 15, 28, var(--title-shadow-opacity))); }
+  .intro-badge { left: 13%; top: -1%; width: 43%; height: auto; }
+  .intro-stage .intro-project-1 { left: 78%; top: 16%; width: 50%; height: auto; }
+  .intro-stage .intro-project-2 { left: 77%; top: 80%; width: 58%; height: auto; }
+  .intro-stage .intro-project-3 { left: 81%; top: 34%; width: 82%; height: auto; }
+  .intro-stage .intro-project-4 { left: 24%; top: 62%; width: 90%; height: auto; }
+  .intro-stage .intro-project-5 { left: 20%; top: 81%; width: 56%; height: auto; }
+  .intro-stage .intro-project-6 { left: 23%; top: 40%; width: 45%; height: auto; }
+  /* 按项目编号命名的移动端入口；项目 3、4、6 位于红线框（z-index: 2）之上。 */
+  .intro-stage .intro-project-1 { z-index: 1; }
+  .intro-stage .intro-project-2 { z-index: 1; }
+  .intro-stage .intro-project-3 { z-index: 3; }
+  .intro-stage .intro-project-4 { z-index: 3; }
+  .intro-stage .intro-project-5 { z-index: 1; }
+  .intro-stage .intro-project-6 { z-index: 3; }
+  .scroll-hint { left: 50%; bottom: 5%; width: 20%; height: auto; min-height: 44px; }
 
   /* 画板：六个项目排成错落的两列，编号仍跟随各自卡片。 */
-  .badge-button { left: 5%; top: 2%; width: 25%; }
+  .badge-button { left: 1%; top: -2%; width: 40%; }
   .project { min-width: 0; }
-  .project-1 { left: 8%; top: 23%; width: 39%; }
-  .project-2 { left: 53%; top: 18%; width: 40%; }
-  .project-3 { left: 7%; top: 46%; width: 41%; }
-  .project-4 { left: 54%; top: 43%; width: 39%; }
-  .project-5 { left: 9%; top: 68%; width: 38%; }
-  .project-6 { left: 55%; top: 65%; width: 37%; }
-  .project { --number-width: 10vw; }
+  .project-1 { left: 43%; top: 5%; width: 52%; }
+  .project-2 { left: 25%; top: 22%; width: 62%; }
+  .project-3 { left: 7%; top: 42%; width: 50%; }
+  .project-4 { left: 45%; top: 54%; width: 50%; }
+  .project-5 { left: -2%; top: 60%; width: 57%; }
+  .project-6 { left: 50%; top: 65%; width:54%; }
+  /* 手机端各编号相对于所属卡片的坐标；改这里不会影响 PC 端。 */
+  .project-1 .number-normal { left: -10%; top: 7%; }
+  .project-2 .number-normal { left: -3%; top: 10%; }
+  .project-3 .number-normal { left: -3%; top: 13%; }
+  .project-4 .number-normal { left: -5%; top: 2%; }
+  .project-5 .number-normal { left: 15%; top: 14%; }
+  .project-6 .number-normal { left: 10%; top: 10%; }
+  .project { --number-width: 7vw; }
+  /* 手机热区在当前 0.8 的基础上再缩小至 0.8，即原始热区的 0.64。 */
+  .project { --hit-scale: .64; }
+  /* 手机端直接点卡片，不显示项目/工牌悬停标签及其缺图占位。 */
+  .board-stage > .hover-arrow, .board-stage > .hover-arrow + .image-placeholder { display: none !important; }
   .board-decoration { display: none !important; }
   .back-nav { display: none; }
-  .chat-icon { left: 71%; top: 84%; width: 11%; }
-  .qa-stack { display: none; }
-  #keychain-mount .keychain { width: min(16vw, 10vh); right: 2%; bottom: 10%; }
+  .chat-icon { left: 12%; top: 35%; width: 11%; }
+  /* 手机画板 Q&A 三层整组位置和大小。 */
+  .qa-stack { display: block; left: 25%; top: 76%; width: 42%; }
+  /* 手机 Q&A 三层独立于 PC：bottom 最底层，back 白纸，front 最上层。 */
+  .qa-card-bottom { left: -20%; top: 8%; width: 70%; --qa-angle: -5deg; transform: rotate(var(--qa-angle)); }
+  .qa-card-back { left: -15%; top: 0%; width: 60%; --qa-angle: -5deg; transform: rotate(var(--qa-angle)); }
+  .qa-card-front { left: -19%; top: 37%; width: 70%; --qa-angle: -5deg; transform: rotate(var(--qa-angle)); }
+  .qa-stack:hover .qa-card-back, .qa-stack:focus-visible .qa-card-back { transform: translateY(-8%) rotate(var(--qa-angle)); }
+  .qa-stack:active .qa-card-back { transform: translateY(-3%) rotate(var(--qa-angle)); }
+  /* 暂时隐藏手机画板的 Q&A 三层卡片，保留上述位置和角度以便恢复。 */
+  .qa-stack { display: none !important; }
+  #keychain-mount .keychain { width: min(20vw, 10vh); right: 8%; bottom: 45%; }
   .keychain-card { width: min(54vw, 260px); }
 
-  /* 详情：说明图以手机视口为基准，底板、夹子保留。 */
-  .project-detail .project-paper { left: 3%; top: 18%; width: 94%; height: 63%; transform: none; }
-  .project-detail .project-page { left: 10%; top: 24%; width: 80%; height: 51%; transform: none; }
-  .project-detail .project-page.page-leaving { transform: translateY(var(--page-shift)); }
-  .project-detail .project-page.page-entering { animation: page-arrive 260ms cubic-bezier(.22,1,.36,1) both; }
-  .project-detail .clipboard-clip { left: -3%; top: 38%; width: 22%; height: 22%; transform: none; }
-  .project-detail .page-controls { left: auto; right: 7%; top: 83%; width: 13%; display: flex; gap: 14px; }
-  .project-detail .page-button { flex: 0 0 44px; width: 44px; }
-  .project-detail .project-page-count { right: 8%; bottom: 18%; }
-  .resume-detail .resume-full { left: 3%; top: 6%; width: 94%; max-height: 82%; object-fit: contain; }
+  /* 项目说明图：连续纵向滚动，只有最后一张之后才给底部导航留空间。 */
+  .project-detail > :not(.mobile-project-gallery) { display: none !important; }
+  .project-detail .mobile-project-gallery { display: block; position: absolute; inset: 0; z-index: 8; overflow-y: auto; overscroll-behavior: contain; pointer-events: auto; background: #fff; padding-bottom: calc(var(--mobile-nav-height) + env(safe-area-inset-bottom)); }
+  .mobile-project-sheet { position: relative; margin: 0; padding: 0; line-height: 0; }
+  .mobile-project-sheet img { display: block; width: 100%; height: auto; margin: 0; cursor: zoom-in; }
+  .mobile-experience-button { position: absolute; left: 50%; bottom: 12px; transform: translateX(-50%); min-height: 44px; padding: 8px 18px; border: 0; border-radius: 999px; background: #35252be8; color: #fff; font-size: 14px; white-space: nowrap; box-shadow: 0 3px 12px #0005; }
+  /* 图片放大：宽度撑满手机屏幕，保持原始比例。 */
+  .image-viewer[data-kind="mobile-project"] { overflow: auto; }
+  .image-viewer[data-kind="mobile-project"] > img { width: 100vw; height: auto; max-width: none; max-height: none; object-fit: contain; }
+  /* 手机简历素材与位置。 */
+  .resume-detail { overflow-y: auto; overscroll-behavior: contain; padding-bottom: var(--mobile-nav-height); }
+  .resume-detail .resume-full { display: none; }
+  .resume-detail .resume-full-mobile { display: block; position: relative; left: 0; top: 0; width: 100%; height: auto; max-width: none; max-height: none; object-fit: contain; }
+  .resume-detail { display: flex; flex-direction: column; align-items: center; }
+  .resume-detail .resume-full-mobile { margin: auto 0; flex: none; }
+  /* 底部控件共用 48px 行高；只有一个时居中，两个都显示时并排居中。 */
+  .mobile-rotate-toggle { display: grid; place-items: center; position: fixed; z-index: 230; left: 50%; bottom: calc(16px + env(safe-area-inset-bottom)); width: 48px; height: 48px; padding: 0; transform: translateX(-50%); border: 0; border-radius: 0; background: transparent; box-shadow: none; }
+  .mobile-rotate-toggle img { display: block; width: 30.4px; height: 30.4px; object-fit: contain; }
+  .mobile-rotate-toggle[hidden] { display: none !important; }
+  .popout-actions .mobile-rotate-toggle { position: static; flex: none; inset: auto; transform: none; border: 0; background: transparent; box-shadow: none; }
+  .popout-actions .mobile-rotate-toggle:hover, .popout-actions .mobile-rotate-toggle:active { background: transparent; }
+  .popout-stage[data-module="potalaSimPage"] { --popout-glass: rgba(17, 16, 20, .78); }
+  /* 本草序手机横竖屏共用浅色遮罩，数值越高越不透明。 */
+  .popout-stage[data-module="bencaoAtlasPage"] { --popout-glass: rgba(255, 255, 255, .82); }
+  .dali-fixed-title h2 { -webkit-text-stroke: 0; }
+  .dali-kicker-suffix { display: none; }
+  .bencao-mobile-list { display: none; }
+  /* 动效底部关闭、旋转图标共用此容器；bottom 调整体上下位置。 */
+  .popout-actions { top: auto; bottom: calc(16px + env(safe-area-inset-bottom)); left: 50%; right: auto; align-items: center; gap: 8px; transform: translateX(-50%); }
+  #popout-previous, #popout-next { display: none !important; }
+  #popout-close { display: grid; place-items: center; width: 48px; min-width: 48px; height: 48px; min-height: 48px; }
+  /* 问答页面的纸张、问题、小标题和正文，始终横排。 */
+  .qa-paper { left: 0; top: 0; width: 100%; height: calc(100% - var(--mobile-nav-height)); padding: 22px 18px 36px; overflow-x: hidden; font-family: CenturyGothicLocal, AlibabaLocal, Arial, 'Microsoft YaHei', sans-serif; }
+  .qa-paper, .qa-paper * { writing-mode: horizontal-tb !important; text-orientation: mixed !important; }
+  .qa-paper :is(.about-accordion, .about-detail, .process-phases, .process-row, .process-examples, .capability-grid) { display: block; width: 100%; min-width: 0; }
+  .qa-paper :is(.process-list, .example-column, .capability-links) { display: block; width: 100%; min-width: 0; }
+  .qa-paper :is(.about-item, .process-phase, .capability-card, .example-card) { width: 100%; min-width: 0; max-width: 100%; }
+  .qa-paper .about-item summary { font-size: 22px; line-height: 1.35; white-space: normal; }
+  .qa-paper .about-detail { padding: 16px 0 24px; font-size: 15px; line-height: 1.6; overflow-wrap: anywhere; }
+  .qa-paper :is(h2, h3, .process-phase p) { font-size: 17px; line-height: 1.4; white-space: normal; }
+  .qa-paper :is(p, li, span) { max-width: 100%; white-space: normal; overflow-wrap: anywhere; }
+  /* 手机问答字号与图标尺寸：只改这里的数字，不影响 PC。 */
+  .qa-paper .qa-close { font-size: 30px; }
+  .qa-paper .about-triangle { border-top-width: 9px; border-bottom-width: 9px; border-left-width: 13px; }
+  .qa-paper .process-tools img { width: 30px; height: 30px; }
+  .qa-paper .capability-card header img { width: 56px; height: 56px; }
   .contact-card { width: 70%; }
 
   /* 手机端固定导航，沿用现有的导航点击逻辑。 */
   body:not([data-view="intro"]) .mobile-nav { display: flex; }
-  .mobile-nav { position: fixed; z-index: 30; left: 0; right: 0; bottom: 0; height: calc(var(--mobile-nav-height) + env(safe-area-inset-bottom)); padding: 6px 8px calc(6px + env(safe-area-inset-bottom)); gap: 4px; background: rgba(36,31,33,.88); backdrop-filter: blur(14px); }
-  .mobile-nav .nav-row { position: static !important; flex: 1; width: auto !important; height: auto !important; min-width: 0; border: 0; border-radius: 12px; background: transparent; color: white; font-size: 13px; white-space: nowrap; }
+  .mobile-nav { position: fixed; z-index: 30; isolation: isolate; left: 0; right: 0; bottom: 0; height: calc(var(--mobile-nav-height) + env(safe-area-inset-bottom)); padding: 6px var(--mobile-nav-side-padding) calc(6px + env(safe-area-inset-bottom)); gap: var(--mobile-nav-gap); background: transparent; backdrop-filter: none; }
+  /* 导航底图：横条跟随竖屏底栏，真实横屏时在下方规则中旋转到左侧。 */
+  .mobile-nav::before { content: ''; position: absolute; z-index: -1; inset: 0; pointer-events: none; background: url('assets/images/shared/mobile-nav-bg.webp') center / 100% 100% no-repeat; }
+  .mobile-nav .nav-row { position: static !important; flex: 1; width: auto !important; height: auto !important; min-width: 0; border: 0; border-radius: 12px; background: transparent; color: white; font-size: 12px; white-space: nowrap; }
+  /* 隐藏手机导航中的“问答”；其余四项用 flex: 1 均匀分布。 */
+  .mobile-nav .nav-row[data-nav-info="about"] { display: none !important; }
   .mobile-nav .nav-row:active, .mobile-nav .nav-row:focus-visible { background: rgba(255,255,255,.22); }
+}
+
+/* 真正横屏：说明图按屏幕高度完整展示，导航移到左侧。 */
+@media (orientation: landscape) and (hover: none) and (pointer: coarse) {
+  .project-detail .mobile-project-gallery { background: rgba(24, 21, 25, .50); }
+  .image-viewer[data-kind="mobile-project"] { background: rgba(24, 21, 25, .50); }
+  .image-viewer[data-kind="mobile-project"] > img { width: auto; height: 100dvh; max-width: 100vw; max-height: 100dvh; }
+  .mobile-project-sheet img { width: auto; height: 100dvh; max-width: none; margin: 0 auto; }
+  .project-detail .mobile-project-gallery { padding: 0 0 0 58px; }
+  body:not([data-view="intro"]) .mobile-nav { left: 0; right: auto; top: 0; bottom: 0; width: 58px; height: 100dvh; flex-direction: column; padding: var(--mobile-nav-side-padding) 4px; }
+  .mobile-nav::before { inset: auto; left: 58px; top: 0; width: 100dvh; height: 58px; transform-origin: top left; transform: rotate(90deg); }
+  /* 真横屏：两个图标沿右侧上下排列；只显示一个时仍位于右侧正中。 */
+  .popout-actions { left: auto; right: 12px; top: 50%; bottom: auto; flex-direction: column; transform: translateY(-50%); }
+  body > .mobile-rotate-toggle { left: auto; right: 12px; top: 50%; bottom: auto; transform: translateY(-50%); }
+  .popout-stage[data-module="kongkong3DPage"] .kongkong-controls { bottom: 8px; }
+}
+
+/* 设备不允许锁定横屏时，按钮旋转项目说明/动效画面。 */
+@media (max-width: 700px) and (orientation: portrait) {
+  /* 项目说明页旋转入口位于底部导航上方，保留原 48px 触控范围。 */
+  body[data-view="project"]:not(.mobile-virtual-landscape) > .mobile-rotate-toggle { bottom: calc(var(--mobile-nav-height) + 16px + env(safe-area-inset-bottom)); }
+  body.mobile-virtual-landscape .project-detail .mobile-project-gallery { background: rgba(24, 21, 25, .50); }
+  body.mobile-virtual-landscape .image-viewer[data-kind="mobile-project"] { background: rgba(24, 21, 25, .50); position: fixed; left: 100vw; top: 0; right: auto; bottom: auto; width: 100dvh; height: 100vw; transform-origin: top left; transform: rotate(90deg); }
+  body.mobile-virtual-landscape .image-viewer[data-kind="mobile-project"] > img { width: auto; height: 100vw; max-width: 100dvh; max-height: 100vw; }
+  body.mobile-virtual-landscape .project-detail .mobile-project-gallery,
+  body.mobile-virtual-landscape .popout-panel {
+    position: fixed; left: 100vw; top: 0; right: auto; bottom: auto;
+    width: 100dvh; height: 100vw; transform-origin: top left; transform: rotate(90deg);
+  }
+  body.mobile-virtual-landscape .mobile-project-sheet img { width: auto; height: 100vw; max-width: none; margin: 0 auto; }
+  /* 虚拟横屏的“左侧”对应手机物理屏幕的顶部。 */
+  body.mobile-virtual-landscape .mobile-nav { left: 0; right: 0; top: 0; bottom: auto; width: 100vw; height: 58px; flex-direction: row; padding: 6px var(--mobile-nav-side-padding); }
+  body.mobile-virtual-landscape .mobile-nav::before { inset: 0; width: auto; height: auto; transform: none; }
+  /* 虚拟横屏中，物理顶部就是横屏左边；文字也转向横屏阅读方向。 */
+  body.mobile-virtual-landscape .mobile-nav .nav-row { transform: rotate(90deg); }
+  /* 后备横屏：画面的右边对应手机物理底边；图标随画面旋转。 */
+  body.mobile-virtual-landscape > .mobile-rotate-toggle { left: 50%; right: auto; top: auto; bottom: 12px; transform: translateX(-50%) rotate(90deg); }
+  body.mobile-virtual-landscape .popout-actions { left: auto; right: 12px; top: 50%; bottom: auto; flex-direction: column; transform: translateY(-50%); }
+  body.mobile-virtual-landscape .popout-stage[data-module="kongkong3DPage"] .kongkong-controls { bottom: 18px; }
+}
+
+/* 本草序竖屏：六种植物逐组纵向排列；每组四阶段及圆圈/枝干整体保留。 */
+@media (max-width: 700px) and (orientation: portrait) {
+  .popout-stage[data-module="bencaoAtlasPage"] .bencao-stage { display: block; overflow-y: auto; }
+  .popout-stage[data-module="bencaoAtlasPage"] .bencao-content { width: 100%; max-width: none; padding: 32px 0 70px; }
+  .popout-stage[data-module="bencaoAtlasPage"] .bencao-heading { margin-left: 6%; margin-bottom: 24px; }
+  .popout-stage[data-module="bencaoAtlasPage"] .herbal-atlas { width: 100%; height: auto; aspect-ratio: auto; }
+  .popout-stage[data-module="bencaoAtlasPage"] .herbal-atlas > :is(.atlas-artwork, .herbal-atlas-background) { display: none; }
+  .popout-stage[data-module="bencaoAtlasPage"] .bencao-mobile-list { display: grid; gap: 64px; justify-items: start; }
+  /* 六组共享同一左边线；裁掉原整张图鉴和相邻植物超出各组视口的部分。 */
+  /* 六组植物整体横移只改这里的 margin-left。 */
+  .bencao-mobile-group { width: 65%; margin-left: 21.5%; margin-right: 0; overflow: hidden; }
+  .bencao-mobile-group svg { display: block; width: 100%; height: auto; transform: none; overflow: hidden; }
+  body.mobile-virtual-landscape .popout-stage[data-module="bencaoAtlasPage"] .bencao-stage { display: grid; overflow: auto; }
+  body.mobile-virtual-landscape .popout-stage[data-module="bencaoAtlasPage"] .bencao-content { width: min(84dvh, 180vw); padding: 0; }
+  body.mobile-virtual-landscape .popout-stage[data-module="bencaoAtlasPage"] .herbal-atlas { aspect-ratio: 2048 / 864; }
+  body.mobile-virtual-landscape .popout-stage[data-module="bencaoAtlasPage"] .herbal-atlas > :is(.atlas-artwork, .herbal-atlas-background) { display: block; }
+  body.mobile-virtual-landscape .popout-stage[data-module="bencaoAtlasPage"] .bencao-mobile-list { display: none; }
+  body.mobile-virtual-landscape .popout-stage[data-module="potalaSimPage"] .popout-panel { position: absolute; inset: 0; width: auto; height: auto; transform: none; }
 }

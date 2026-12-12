@@ -11,7 +11,7 @@ let contentRequest = 0;
 const stage = document.querySelector('.board-stage');
 const arrow = document.querySelector('.hover-arrow');
 const hoverImages = ['hover-about.webp', ...Array.from({ length: 6 }, (_, i) => `hover-project-${i + 1}.webp`)];
-const hoverImageCache = new Map(hoverImages.map(file => {
+const hoverImageCache = new Map((mobileProjectLayout() ? [] : hoverImages).map(file => {
   const src = `assets/images/shared/${file}`;
   const image = new Image();
   image.src = src;

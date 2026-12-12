@@ -12,6 +12,10 @@
   /* 导航圆角与动态视口底边露出时继续显示同一张毛毡底图。 */
   html, body { min-height: 100vh; min-height: 100dvh; background: #b78a62 url('assets/images/mobile-home/felt-bg.webp') center / cover no-repeat; }
   .site { height: 100dvh; min-height: 0; background: #b78a62 url('assets/images/mobile-home/felt-bg.webp') center / cover no-repeat; }
+  @media (orientation: portrait) {
+    html, body { background-image: url('assets/images/mobile-home/felt-bg-portrait.webp'); }
+    .site { background-image: url('assets/images/mobile-home/felt-bg-portrait.webp'); }
+  }
   .intro-stage, .board-stage { inset: 0; width: 100%; height: 100%; }
 
   /* 移动端首页专用。left/top 是图片中心位置，width 控制大小，height 自动保持原图比例。

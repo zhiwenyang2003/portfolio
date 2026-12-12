@@ -17,21 +17,21 @@
   <link rel="stylesheet" href="modules/qa-panel.css?v=20261210-phone-picture">
   <link rel="stylesheet" href="modules/qa-original.css?v=20261209-contact-anchor">
   <link rel="stylesheet" href="modules/image-viewer.css?v=20261211-group-zoom">
-  <link rel="stylesheet" href="mobile-layout.css?v=20261211-title-top-layer">
-  <link rel="preload" as="image" href="assets/images/mobile-home/felt-bg.webp" media="(max-width: 700px)">
+  <link rel="stylesheet" href="mobile-layout.css?v=20261212-portrait-felt">
+  <link rel="preload" as="image" href="assets/images/mobile-home/felt-bg-portrait.webp" media="(max-width: 700px) and (orientation: portrait), (hover: none) and (pointer: coarse) and (orientation: portrait)">
   <link rel="preload" as="image" href="assets/images/mobile-home/mobile-nav-bg.webp" media="(max-width: 700px)">
   <script src="modules/mobile-home-assets.js?v=20261211-mobile-first-paint" defer></script>
 </head>
 <body data-view="intro">
   <main class="site" aria-label="matchi 的作品集">
-    <picture class="felt-background" aria-hidden="true"><source media="(max-width: 700px), (hover: none) and (pointer: coarse)" srcset="assets/images/mobile-home/felt-bg.webp"><img src="assets/images/felt-bg.webp" alt="" width="2879" height="1619" fetchpriority="high"></picture>
+    <picture class="felt-background" aria-hidden="true"><source media="(max-width: 700px) and (orientation: portrait), (hover: none) and (pointer: coarse) and (orientation: portrait)" srcset="assets/images/mobile-home/felt-bg-portrait.webp"><source media="(max-width: 700px), (hover: none) and (pointer: coarse)" srcset="assets/images/mobile-home/felt-bg.webp"><img src="assets/images/felt-bg.webp" alt="" width="2879" height="1619" fetchpriority="high"></picture>
 
     <section class="intro scene" id="intro" aria-label="作品集开场">
       <div class="intro-stage">
         <img class="art intro-frame" src="assets/images/intro/pinned-red-thread-frame.webp" alt="图钉与红线框" data-placeholder="图钉红线框">
         <img class="art intro-title" src="assets/images/intro/portfolio-letters.webp" alt="Portfolio 拼贴字" data-placeholder="Portfolio 拼贴字" loading="lazy" width="1477" height="495">
-        <img class="art intro-title-part intro-title-top" src="assets/images/intro/portfolio-title-top.webp" alt="Portfolio 上半部分" fetchpriority="high" width="622" height="431">
-        <img class="art intro-title-part intro-title-bottom" src="assets/images/intro/portfolio-title-bottom.webp" alt="Portfolio 下半部分" fetchpriority="high" width="784" height="356">
+        <img class="art intro-title-part intro-title-top" src="assets/images/intro/portfolio-title-top.webp?v=20261211-q85" alt="Portfolio 上半部分" fetchpriority="high" width="622" height="431">
+        <img class="art intro-title-part intro-title-bottom" src="assets/images/intro/portfolio-title-bottom.webp?v=20261211-q85" alt="Portfolio 下半部分" fetchpriority="high" width="784" height="356">
         <img class="art intro-badge" src="assets/images/intro/id-badge.webp" alt="matchi 的工牌" data-placeholder="工牌">
         <img class="art scrap scrap-1 intro-project-6" src="assets/images/intro/project-6-intro.webp" alt="项目 6 首页卡片" data-placeholder="项目 6">
         <img class="art scrap scrap-2 intro-project-1" src="assets/images/intro/project-1-intro.webp" alt="项目 1 首页卡片" data-placeholder="项目 1">
@@ -99,7 +99,7 @@
 
         <section class="detail resume-detail" id="resume-detail" aria-label="个人简历" aria-hidden="true">
           <img loading="eager" class="art resume-full" src="assets/images/resume/resume-full.webp" alt="个人完整简历" data-placeholder="完整简历图片">
-          <img loading="lazy" class="art resume-full-mobile" src="assets/images/resume/resume-full-phone.webp" alt="手机版完整简历">
+          <img loading="lazy" class="art resume-full-mobile" src="assets/images/resume/resume-full-phone.webp?v=20261211-q85" alt="手机版完整简历">
         </section>
 
         <section class="detail contact-detail" id="contact-detail" aria-label="联系方式" aria-hidden="true">
@@ -166,7 +166,7 @@
   <script src="modules/popout-fullscreen-stage.js?v=20261209-contact-anchor"></script>
   <script src="modules/image-viewer.js?v=20261211-landscape-swipe"></script>
   <script src="modules/image-loading.js?v=20261209-contact-anchor"></script>
-  <script src="script.js?v=20261210-mobile-no-hover-label"></script>
+  <script src="script.js?v=20261211-mobile-no-hover-prefetch"></script>
   <script src="modules/mobile-project-gallery.js?v=20261211-group-zoom"></script>
   <script src="modules/mobile-orientation.js?v=20261210-shared-controls"></script>
   

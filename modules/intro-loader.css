@@ -1,0 +1,13 @@
+.intro-loader{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;padding:24px;background:#b78a62 url('../assets/images/felt-bg.webp') center/cover no-repeat;opacity:1;transition:opacity .55s ease;box-sizing:border-box}
+.intro-loader.is-done{opacity:0;pointer-events:none}
+@font-face{font-family:'WenQuanYi Loader';src:url('../assets/fonts/wenquanyi-bitmap-song-16px.ttf') format('truetype');font-display:swap}
+.intro-loader-inner{width:min(390px,86vw);padding:16px 18px 18px;background:#f9f9f7;box-shadow:5px 5px 0 #282522;border:3px solid #282522;box-sizing:border-box}
+.intro-loader-heading{font:normal clamp(18px,4vw,26px)/1.2 'WenQuanYi Loader',monospace;letter-spacing:1px;color:#191919;margin-bottom:12px;text-shadow:none}
+.intro-loader-track{display:flex;gap:3%;align-items:center;height:48px;padding:8px 11px;border:4px solid #191919;box-shadow:3px 3px 0 #191919,-3px -3px 0 #191919;background:#fff;box-sizing:border-box;clip-path:polygon(4% 0,96% 0,96% 10%,98% 10%,98% 22%,100% 22%,100% 78%,98% 78%,98% 90%,96% 90%,96% 100%,4% 100%,4% 90%,2% 90%,2% 78%,0 78%,0 22%,2% 22%,2% 10%,4% 10%)}
+.intro-loader-track span{flex:1;height:100%;background:#191919;clip-path:polygon(12% 0,76% 0,76% 14%,88% 14%,88% 29%,100% 29%,100% 71%,88% 71%,88% 86%,76% 86%,76% 100%,12% 100%,12% 80%,0 80%,0 20%,12% 20%);opacity:.08;transition:opacity .15s steps(1,end)}
+.intro-loader-track span.is-filled{opacity:1}
+.intro-loader-caption{min-height:2.8em;margin:15px 0 0;color:#24201c;font:normal clamp(15px,3.3vw,18px)/1.5 'WenQuanYi Loader',monospace;letter-spacing:0}
+.intro-loader-caption.is-changing{opacity:1}
+@media(max-width:700px),(hover:none) and (pointer:coarse){.intro-loader{background-image:url('../assets/images/mobile-home/felt-bg.webp')}}
+@media(max-width:700px) and (orientation:portrait),(hover:none) and (pointer:coarse) and (orientation:portrait){.intro-loader{background-image:url('../assets/images/mobile-home/felt-bg-portrait.webp')}}
+@media(prefers-reduced-motion:reduce){.intro-loader,.intro-loader-track span,.intro-loader-caption{transition:none}}
